@@ -39,6 +39,10 @@
       <a href="#lesson">Inside a lesson</a>
       <a href="#galli">The film</a>
     </nav>
+    <button class="music-btn music-btn--nav" type="button" data-music-toggle aria-pressed="false" aria-label="Background music">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-btn__label" data-music-label data-off="Music" data-on="Music">Music</span>
+    </button>
     <a class="btn btn--marigold btn--sm nav__cta" href="#join">Start free</a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span></span><span></span>
@@ -97,7 +101,11 @@
           <span>QuickLearnInSports presents <em>Lafangey Parindey</em></span>
         </p>
         <div class="hero__ctrl">
-          <span class="hero__time" data-timecode>00:00 / 00:31</span>
+          <button class="music-btn" type="button" data-music-toggle aria-pressed="false" aria-label="Background music">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="music-btn__label" data-music-label data-off="Play music" data-on="Music on">Play music</span>
+          </button>
+          <span class="hero__time" data-timecode>00:00 / 00:32</span>
           <span class="hero__progress" aria-hidden="true"><span data-progress></span></span>
           <button class="icon-btn" type="button" data-hero-toggle aria-label="Pause background video">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>

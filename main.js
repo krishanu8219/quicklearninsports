@@ -97,10 +97,100 @@
   }
 
   /* ---------- Film modal ---------- */
+  /* ---------- Background music ----------
+     An 8-bar loop of the film's track (120 BPM, exactly 16 s), off until the visitor asks.
+     Web Audio loops it sample-accurately and fades in/out; plain <audio> is the fallback. */
+  const MUSIC_SRC = 'assets/audio/hero-music.m4a';
+  const MUSIC_VOL = 0.85;
+  const musicBtns = $$('[data-music-toggle]');
+  const music = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ctx = null, gain = null, src = null, bufP = null, el = null;
+    let wanted = false;   // what the visitor asked for
+    let ducked = false;   // silenced while the full film plays
+    let offset = 0, startedAt = 0;
+
+    const ui = (state) => musicBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(state !== 'off'));
+      b.classList.toggle('is-loading', state === 'loading');
+      const label = $('[data-music-label]', b);
+      if (label) label.textContent = state === 'off' ? label.dataset.off : label.dataset.on;
+    });
+
+    const loadBuffer = () => bufP || (bufP = fetch(MUSIC_SRC)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej))));
+
+    const play = async () => {
+      if (AC) {
+        try {
+          if (!ctx) {
+            // iPhone: keep playing even when the ring/silent switch is on
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older iOS */ }
+            ctx = new AC();
+            gain = ctx.createGain();
+            gain.connect(ctx.destination);
+          }
+          if (ctx.state !== 'running') await ctx.resume();
+          const buf = await loadBuffer();
+          if (!wanted || ducked || src) return;
+          src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          src.connect(gain);
+          const t = ctx.currentTime;
+          gain.gain.cancelScheduledValues(t);
+          gain.gain.setValueAtTime(0, t);
+          gain.gain.linearRampToValueAtTime(MUSIC_VOL, t + 0.8);
+          src.start(t, offset % buf.duration);
+          startedAt = t - offset;
+          return;
+        } catch (e) {
+          bufP = null; // couldn't decode here — fall back to a plain <audio> element
+        }
+      }
+      el = el || Object.assign(new Audio(MUSIC_SRC), { loop: true, volume: MUSIC_VOL });
+      await el.play();
+    };
+
+    const stop = () => {
+      if (src) {
+        const t = ctx.currentTime;
+        const s = src;
+        src = null;
+        offset = (t - startedAt) % s.buffer.duration; // resume from the same spot next time
+        gain.gain.cancelScheduledValues(t);
+        gain.gain.setValueAtTime(gain.gain.value, t);
+        gain.gain.linearRampToValueAtTime(0, t + 0.35);
+        s.stop(t + 0.4);
+      }
+      if (el) el.pause();
+    };
+
+    const sync = async () => {
+      if (wanted && !ducked) {
+        ui('loading');
+        try { await play(); if (wanted) ui('on'); }
+        catch (e) { wanted = false; ui('off'); }
+      } else {
+        stop();
+        ui(wanted ? 'on' : 'off');
+      }
+    };
+
+    return {
+      toggle() { wanted = !wanted; sync(); },
+      duck(on) { ducked = on; if (wanted) sync(); },
+    };
+  })();
+  musicBtns.forEach((b) => b.addEventListener('click', () => music.toggle()));
+
+  /* ---------- Film modal ---------- */
   const dlg = $('[data-film]');
   const film = $('.film__video', dlg);
   $$('[data-film-open]').forEach((btn) => btn.addEventListener('click', () => {
     filmOpen = true;
+    music.duck(true); // the film has its own soundtrack
     vid.pause();
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     film.play().catch(() => {});
@@ -110,6 +200,7 @@
   dlg.addEventListener('close', () => {
     filmOpen = false;
     film.pause();
+    music.duck(false);
     const heroVisible = hero.getBoundingClientRect().bottom > 0;
     if (!userPaused && heroVisible) vid.play().catch(() => {});
   });

@@ -302,6 +302,32 @@ body.menu-open { overflow: hidden; }
 .icon-btn.is-paused .i-play { display: block; }
 .icon-btn.is-paused .i-pause { display: none; }
 
+/* Music toggle (nav + hero bar) — equaliser bars dance while the track plays */
+.music-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  height: 40px; padding: 0 1rem 0 .85rem; border-radius: 999px;
+  border: 1.5px solid rgba(243, 235, 221, .45);
+  background: rgba(12, 20, 18, .3);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-family: var(--f-display); font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+  font-size: 1.05rem; line-height: 1; color: var(--chalk); white-space: nowrap;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.music-btn:hover { border-color: var(--chalk); background: rgba(243, 235, 221, .1); }
+.music-btn[aria-pressed="true"] { border-color: var(--marigold); color: var(--marigold); background: rgba(255, 184, 28, .1); }
+.music-btn__label { padding-top: .16em; }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex: none; }
+.eq i { display: block; width: 3px; height: 28%; border-radius: 1px; background: currentColor; }
+.eq i:nth-child(2) { height: 45%; }
+.eq i:nth-child(3) { height: 22%; }
+.eq i:nth-child(4) { height: 36%; }
+.music-btn[aria-pressed="true"] .eq i { animation: eq .8s ease-in-out infinite alternate; }
+.music-btn[aria-pressed="true"] .eq i:nth-child(2) { animation-duration: .62s; animation-delay: -.3s; }
+.music-btn[aria-pressed="true"] .eq i:nth-child(3) { animation-duration: .9s; animation-delay: -.55s; }
+.music-btn[aria-pressed="true"] .eq i:nth-child(4) { animation-duration: .7s; animation-delay: -.15s; }
+.music-btn.is-loading .eq i { animation-duration: 1.6s; opacity: .55; }
+@keyframes eq { from { height: 16%; } to { height: 100%; } }
+
 /* =========================================================
    CROSSING BANNERS
    ========================================================= */
@@ -830,7 +856,8 @@ body.menu-open { overflow: hidden; }
 
 @media (max-width: 1100px) {
   .nav__links, .nav__cta { display: none; }
-  .nav__burger { display: block; }
+  .nav__burger { display: block; margin-left: 0; }
+  .music-btn--nav { margin-left: auto; }
 }
 
 @media (max-width: 900px) {
@@ -852,6 +879,9 @@ body.menu-open { overflow: hidden; }
   :root { --nav-h: 64px; }
   .brand__word { font-size: 1.5rem; }
   .brand__deva { font-size: .8rem; }
+  .nav { gap: .75rem; }
+  .music-btn--nav { width: 40px; padding: 0; }
+  .music-btn--nav .music-btn__label { display: none; }
   .shops { grid-template-columns: 1fr; }
   .shop { height: 440px; }
   .hero__ctas .btn { width: 100%; }
