@@ -12,6 +12,7 @@ episode: 4
 cover: story-fc-banaras
 cover_alt: "Coach Vivek of FC Banaras laughing beside a rail of club jerseys"
 og: /assets/og/fc-banaras.jpg
+thumb: thumb-fc-banaras
 duration: "1:03:29"
 duration_iso: PT1H3M29S
 ---

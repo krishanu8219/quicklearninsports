@@ -12,6 +12,7 @@ episode: 3
 cover: story-sumit-roy
 cover_alt: "Portrait of rugby player Sumit Kumar Roy in an RPL jersey"
 og: /assets/og/sumit-roy.jpg
+thumb: thumb-sumit-roy
 duration: "1:01:26"
 duration_iso: PT1H1M26S
 ---

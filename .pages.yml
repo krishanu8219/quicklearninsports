@@ -28,6 +28,7 @@ content:
       - { name: pull_quote, label: Pull quote, type: string }
       - { name: video, label: "YouTube video ID (the part after v=)", type: string }
       - { name: duration, label: "Episode length, e.g. 49:33", type: string }
+      - { name: thumb, label: "Episode thumbnail (16:9)", type: image }
       - { name: og, label: "Share image (1200x630)", type: image }
       - { name: description, label: "Search description (one line)", type: text }
       - { name: body, label: "Story (use Quote for the big quotes)", type: rich-text }

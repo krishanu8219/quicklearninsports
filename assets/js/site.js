@@ -43,23 +43,90 @@
   burger.addEventListener('click', () => setMenu(menu.hidden));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
-  matchMedia('(min-width: 1200px)').addEventListener('change', () => setMenu(false));
+  matchMedia('(min-width: 1280px)').addEventListener('change', () => setMenu(false));
 
-  /* ---------- hero + culture video ---------- */
+  /* ---------- black and white / colour ---------- */
+  const root = document.documentElement, toneBtn = $('[data-tone-btn]'), toneLab = $('[data-tone-label]');
+  const inColour = () => root.dataset.tone === 'colour';
+  const toneUi = () => {
+    toneLab.textContent = inColour() ? 'B&W' : 'Colour';
+    toneBtn.setAttribute('aria-label', inColour() ? 'Show the site in black and white' : 'Show the site in colour');
+  };
+  toneUi();
+  let onTone = () => {};
+  toneBtn.addEventListener('click', () => {
+    if (inColour()) delete root.dataset.tone; else root.dataset.tone = 'colour';
+    try { localStorage.setItem('qls-tone', inColour() ? 'colour' : 'bw'); } catch (e) { /* private mode */ }
+    toneUi(); onTone();
+    ev('tone_change', { tone: inColour() ? 'colour' : 'bw' });
+  });
+  addEventListener('storage', (e) => { // keep other open tabs in step
+    if (e.key !== 'qls-tone') return;
+    if (e.newValue === 'colour') root.dataset.tone = 'colour'; else delete root.dataset.tone;
+    toneUi(); onTone();
+  });
+
+  /* ---------- hero + culture video: a black-and-white cut, and a colour cut loaded only on request ---------- */
   const hero = $('[data-hero]'), hv = $('[data-hero-video]'), cv = $('[data-culture-video]');
   const pauseBtn = $('[data-pause]'), tc = $('[data-tc]');
   let userPaused = still, boxOpen = false;
   const go = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   if (hv) {
-    if (matchMedia('(max-width: 767px) and (orientation: portrait)').matches) hv.poster = hv.dataset.posterM;
-    const vis = new Map();
-    const apply = () => [hv, cv].forEach((v) => {
-      const on = vis.get(v) && !userPaused && !boxOpen && !document.hidden;
-      if (on && v.paused) go(v); else if (!on && !v.paused) v.pause();
+    const tall = matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
+    const stages = [hv, cv].map((bw) => ({ bw, c: null, seen: false, poster: tall ? bw.dataset.posterM : bw.getAttribute('poster') }));
+    const posters = () => stages.forEach((s) => {
+      s.bw.poster = inColour() ? (tall ? s.bw.dataset.colourPosterM : s.bw.dataset.colourPoster) : s.poster;
     });
+    posters();
+    const tick = (v) => {
+      const two = (n) => String(n).padStart(2, '0');
+      const t = v.currentTime || 0;
+      tc.textContent = `${two(Math.floor(t / 60))}:${two(Math.floor(t % 60))}:${two(Math.floor((t % 1) * 24))}`;
+      if (!v.paused) requestAnimationFrame(() => tick(v));
+    };
+    hv.addEventListener('play', () => tick(hv));
+    const addColour = (s) => {
+      const v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.className = `${s.bw.className} vc`.trim();
+      v.src = tall ? s.bw.dataset.colourM : s.bw.dataset.colour;
+      const show = () => { if (inColour()) { v.classList.add('on'); s.bw.pause(); } };
+      v.addEventListener('loadedmetadata', () => { if (s.bw.currentTime) v.currentTime = s.bw.currentTime; }, { once: true });
+      v.addEventListener('playing', show);
+      ['loadeddata', 'seeked'].forEach((n) => v.addEventListener(n, () => { if (userPaused) show(); }));
+      if (s.bw === hv) v.addEventListener('play', () => tick(v));
+      s.bw.after(v);
+      s.c = v;
+    };
+    const apply = () => stages.forEach((s) => {
+      const on = s.seen && !userPaused && !boxOpen && !document.hidden;
+      if (inColour()) {
+        if (on && !s.c) addColour(s);
+        if (s.c) { if (on && s.c.paused) go(s.c); else if (!on) s.c.pause(); }
+        if (!on) s.bw.pause();
+      } else {
+        if (on && s.bw.paused) go(s.bw); else if (!on) s.bw.pause();
+        if (s.c && (!on || !s.c.classList.contains('on'))) s.c.pause();
+      }
+    });
+    onTone = () => {
+      posters();
+      stages.forEach((s) => {
+        if (inColour()) {
+          if (!s.c && userPaused && s.bw.readyState) addColour(s); // paused mid-film: show the same frame in colour
+          else if (s.c && s.bw.readyState) s.c.currentTime = s.bw.currentTime;
+        } else if (s.c) {
+          const back = () => { if (!inColour()) { s.c.classList.remove('on'); s.c.pause(); } };
+          if (s.c.readyState) s.bw.currentTime = s.c.currentTime;
+          if (s.seen && !userPaused) s.bw.addEventListener('playing', back, { once: true }); else back();
+        }
+      });
+      apply();
+    };
     window.__qlsVideo = apply;
-    const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target, e.isIntersecting)); apply(); }, { rootMargin: '0px 0px 10% 0px' });
-    io.observe(hv); io.observe(cv);
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { stages.find((s) => s.bw === e.target).seen = e.isIntersecting; }); apply(); }, { rootMargin: '0px 0px 10% 0px' });
+    stages.forEach((s) => io.observe(s.bw));
     document.addEventListener('visibilitychange', apply);
     const label = () => {
       pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
@@ -68,13 +135,6 @@
     };
     label();
     pauseBtn.addEventListener('click', () => { userPaused = !userPaused; label(); apply(); });
-    const two = (n) => String(n).padStart(2, '0');
-    const clock = () => {
-      const t = hv.currentTime || 0;
-      tc.textContent = `${two(Math.floor(t / 60))}:${two(Math.floor(t % 60))}:${two(Math.floor((t % 1) * 24))}`;
-      if (!hv.paused) requestAnimationFrame(clock);
-    };
-    hv.addEventListener('play', clock);
   }
 
   /* ---------- reveal on scroll, colour reveal on touch ---------- */

@@ -12,6 +12,7 @@ episode: 2
 cover: story-gaurav-dutta
 cover_alt: "Colonel Gaurav Dutta in a World Rowing polo shirt"
 og: /assets/og/gaurav-dutta.jpg
+thumb: thumb-gaurav-dutta
 duration: "28:53"
 duration_iso: PT28M53S
 ---

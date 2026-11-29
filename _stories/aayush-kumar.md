@@ -12,6 +12,7 @@ episode: 5
 cover: story-aayush-kumar
 cover_alt: "Aayush Kumar smiling in a patterned football shirt"
 og: /assets/og/aayush-kumar.jpg
+thumb: thumb-aayush-kumar
 duration: "49:33"
 duration_iso: PT49M33S
 ---

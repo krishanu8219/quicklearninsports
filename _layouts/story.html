@@ -18,7 +18,7 @@ layout: default
   {%- if page.video %}
   <div class="story__vid wrap" data-r>
     <a class="yt yt--in" href="https://www.youtube.com/watch?v={{ page.video }}" data-yt-inline="{{ page.video }}" data-ev="podcast_play" aria-label="Play the episode with {{ page.guest | escape }}">
-      <img src="{{ page.og | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
+      {% assign th = page.thumb | default: page.og %}{% include pic.html name=th alt="" sizes="(min-width: 1300px) 1180px, 92vw" %}
       <span class="play">{% include play.html %}</span><span class="lab yt__t">Full episode{% if page.duration %} / {{ page.duration }}{% endif %}</span>
     </a>
   </div>

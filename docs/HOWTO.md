@@ -15,6 +15,10 @@ Without Pages CMS: copy any file in `_stories/` on github.com, change it and com
 
 Edit `_data/settings.yml` (headline, intro, stats, Lost Heroes line, links). Journey cards are in `_data/journeys.yml`, gallery photos in `_data/gallery.yml`.
 
+## Black and white, or colour
+
+Upload photos in colour. The site shows them in black and white, and the Colour button in the header switches every photo and the film to colour. The visitor's choice is remembered.
+
 ## Connect the forms
 
 Until this is done, the forms copy the message and open the Instagram DM.
@@ -25,7 +29,7 @@ Until this is done, the forms copy the message and open the Instagram DM.
 
 ## Turn on analytics
 
-Put the GA4 ID in `ga4_id` in `_config.yml`. Events already wired: `youtube_click`, `story_read`, `support_submit`, `contact_submit`, `teaser_play`, `film_play`, `podcast_play`, `journey_play`, `share`.
+Put the GA4 ID in `ga4_id` in `_config.yml`. Events already wired: `youtube_click`, `story_read`, `support_submit`, `contact_submit`, `teaser_play`, `film_play`, `podcast_play`, `journey_play`, `share`, `tone_change`.
 
 ## Move to your own domain
 

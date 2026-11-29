@@ -14,6 +14,9 @@
       <a href="{{ home }}#services">Services</a>
     </nav>
     <div class="hdr__act">
+      <button class="snd tone" type="button" data-tone-btn aria-label="Show the site in colour">
+        <span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><span class="tone__t" data-tone-label>Colour</span>
+      </button>
       {%- if page.home %}
       <button class="snd" type="button" data-music="{{ "/assets/audio/hero-music.m4a" | relative_url }}" aria-pressed="false" aria-label="Background music">
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd__t" data-music-label>Music</span>

@@ -5,7 +5,7 @@ title: Home
 ---
 {%- assign s = site.data.settings -%}
 <section class="hero" data-hero>
-  <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura, in black and white" data-hero-video>
+  <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura, in black and white" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-hero-video>
     <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
     <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
     <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
@@ -27,7 +27,7 @@ title: Home
 
 <section class="culture" data-culture aria-label="{{ s.culture.words | join: " " }}">
   <div class="culture__stick">
-    <video muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" aria-hidden="true" tabindex="-1" data-culture-video>
+    <video muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" aria-hidden="true" tabindex="-1" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-culture-video>
       <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
       <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
       <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">

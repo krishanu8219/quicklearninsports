@@ -12,6 +12,7 @@ episode: 1
 cover: story-ladakh-football
 cover_alt: "Tsering Angmo in conversation outdoors in Ladakh"
 og: /assets/og/ladakh-football.jpg
+thumb: thumb-ladakh-football
 duration: "1:02:39"
 duration_iso: PT1H2M39S
 ---
