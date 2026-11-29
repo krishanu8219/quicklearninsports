@@ -10,7 +10,7 @@
   /* ---------- header, ruler ---------- */
   const hdr = $('[data-hdr]'), ruler = $('[data-ruler]');
   const always = hdr.classList.contains('is-solid');
-  const culture = $('[data-culture]'), mask = $('[data-culture-mask]'), words = $$('[data-w]');
+  const culture = $('[data-culture]'), mask = $('[data-culture-mask]'), lift = $('[data-culture-lift]'), words = $$('[data-w]');
   let ticking = false;
   const frame = () => {
     ticking = false;
@@ -24,6 +24,7 @@
       const k = Math.min(1, Math.max(0, (p - 0.66) / 0.3));
       mask.style.transform = k ? `scale(${1 + k * k * 2.2})` : '';
       mask.style.opacity = String(1 - k * k);
+      lift.style.opacity = String(0.3 * (1 - k));
     }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
