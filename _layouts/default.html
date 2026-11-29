@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body{% if page.home %} class="is-home"{% endif %}>
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include lightbox.html %}
+</body>
+</html>

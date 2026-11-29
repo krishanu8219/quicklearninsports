@@ -1,0 +1,37 @@
+# How to run the site
+
+The site lives on GitHub Pages. Every save to `main` rebuilds it in about a minute.
+
+## Publish a story (no developer needed)
+
+1. Go to https://app.pagescms.org, sign in with GitHub and open `quicklearninsports`. The first time, the repo owner has to install the Pages CMS app on this repo and invite the team.
+2. Stories → Add. Fill in the fields, write the story, press Save.
+3. Keep titles under 6 words and paragraphs under 30. Use Quote for the big lines and drop in 3 to 6 photos.
+4. Wait a minute, then check the homepage. The three newest stories show there.
+
+Without Pages CMS: copy any file in `_stories/` on github.com, change it and commit.
+
+## Change homepage text and stats
+
+Edit `_data/settings.yml` (headline, intro, stats, Lost Heroes line, links). Journey cards are in `_data/journeys.yml`, gallery photos in `_data/gallery.yml`.
+
+## Connect the forms
+
+Until this is done, the forms copy the message and open the Instagram DM.
+
+1. Make a Google Sheet. Extensions → Apps Script. Paste `docs/forms-apps-script.gs` and set `TEAM_EMAIL`.
+2. Deploy → New deployment → Web app. Execute as: Me. Access: Anyone.
+3. Copy the web app URL into `form_endpoint` in `_config.yml`.
+
+## Turn on analytics
+
+Put the GA4 ID in `ga4_id` in `_config.yml`. Events already wired: `youtube_click`, `story_read`, `support_submit`, `contact_submit`, `teaser_play`, `film_play`, `podcast_play`, `journey_play`, `share`.
+
+## Move to your own domain
+
+1. GitHub repo → Settings → Pages → Custom domain.
+2. In `_config.yml` set `url` to the domain and `baseurl` to `""`.
+
+## Add Hindi later
+
+Make a `_stories_hi` collection with the same fields, and a `hi` copy of `_data/settings.yml`. Layouts need no change to their structure.

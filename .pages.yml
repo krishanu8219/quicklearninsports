@@ -1,0 +1,87 @@
+# Pages CMS (https://pagescms.org): lets the team edit stories, athletes, journeys and
+# homepage stats from a browser. Saving commits here, and GitHub Pages rebuilds the site.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image]
+content:
+  - name: stories
+    label: Stories
+    type: collection
+    path: _stories
+    filename: "{primary}.md"
+    view:
+      fields: [title, region, sport, date]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: "Title (under 6 words)", type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: episode, label: Episode no., type: number }
+      - { name: region, label: Region, type: string, required: true }
+      - { name: sport, label: Sport, type: select, options: { values: [Football, Boxing, Rugby, Para sport, Kudo, Other] } }
+      - { name: guest, label: Guest name, type: string, required: true }
+      - { name: role, label: Guest role, type: string }
+      - { name: cover, label: "Cover (4:5 portrait, 1600px tall)", type: image, required: true }
+      - { name: cover_alt, label: Cover description (say what is happening), type: string, required: true }
+      - { name: pull_quote, label: Pull quote, type: string }
+      - { name: video, label: "YouTube video ID (the part after v=)", type: string }
+      - { name: duration, label: "Episode length, e.g. 49:33", type: string }
+      - { name: og, label: "Share image (1200x630)", type: image }
+      - { name: description, label: "Search description (one line)", type: text }
+      - { name: body, label: "Story (use Quote for the big quotes)", type: rich-text }
+  - name: athletes
+    label: Athletes
+    type: collection
+    path: _athletes
+    filename: "{primary}.md"
+    view: { fields: [name, sport], primary: name }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: sport, label: Sport, type: string, required: true }
+      - { name: photo, label: "Photo (4:5 portrait)", type: image }
+      - { name: story, label: "Short story (under 30 words)", type: text }
+      - { name: para, label: Para athlete, type: boolean }
+      - { name: video, label: YouTube video ID, type: string }
+      - { name: order, label: Order, type: number }
+  - name: services
+    label: Services
+    type: collection
+    path: _services
+    filename: "{primary}.md"
+    view: { fields: [title, order], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: order, label: Order, type: number }
+      - { name: line, label: Card line, type: text }
+      - { name: description, label: Search description, type: text }
+      - { name: hero, label: Hero image, type: image }
+      - { name: hero_alt, label: Hero image description, type: string }
+      - { name: includes, label: "What's included", type: string, list: true }
+      - name: work
+        label: Selected work
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: video, label: YouTube video ID, type: string }
+          - { name: image, label: Image, type: image }
+  - name: journeys
+    label: The Journey
+    type: file
+    path: _data/journeys.yml
+    fields:
+      - { name: team, label: Team, type: string }
+      - name: chapters
+        label: Chapters
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: place, label: Place, type: string }
+          - { name: date, label: Date, type: string }
+          - { name: image, label: "Photo (square)", type: image }
+          - { name: alt, label: Photo description, type: string }
+          - { name: video, label: YouTube video ID, type: string }
+          - { name: start, label: Start at (seconds), type: number }

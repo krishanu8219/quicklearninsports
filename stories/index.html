@@ -1,0 +1,13 @@
+---
+layout: default
+title: Stories
+description: Podcast stories from every corner of Indian sport, from Ladakh to Kolkata.
+permalink: /stories/
+solid_header: true
+---
+{%- assign all = site.stories | sort: "date" | reverse -%}
+{%- assign sports = all | map: "sport" | uniq | sort -%}
+<section class="phead wrap"><p class="lab lab--n">01 / The Podcast</p><h1 class="h h--1">Stories</h1>
+  <div class="filt" data-filter="sport" role="group" aria-label="Filter by sport"><button type="button" class="lab" data-f="all" aria-pressed="true">All</button>{% for sp in sports %}<button type="button" class="lab" data-f="{{ sp | slugify }}" aria-pressed="false">{{ sp }}</button>{% endfor %}</div>
+</section>
+<section class="wrap pb"><div class="cards" data-items>{% for st in all %}{% include story-card.html s=st %}{% endfor %}</div><p class="lead" data-empty hidden>No stories here yet.</p></section>

@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<section class="shero">
+  {% include pic.html name=page.hero alt=page.hero_alt sizes="100vw" loading="eager" %}
+  <div class="shero__in"><p class="lab">{{ page.order | prepend: "0" | slice: -2, 2 }} / What we do</p><h1 class="h h--2">{{ page.title }}</h1><p class="lead">{{ page.line }}</p></div>
+</section>
+<section class="sec wrap two">
+  <h2 class="lab">What's included</h2>
+  <ul class="lines">{% for i in page.includes %}<li data-r>{{ i }}</li>{% endfor %}</ul>
+</section>
+{%- if page.work %}
+<section class="sec wrap two sec--line">
+  <h2 class="lab">Selected work</h2>
+  <div class="works">{% for w in page.work %}
+    <a class="yt" href="https://www.youtube.com/watch?v={{ w.video }}" data-yt="{{ w.video }}" data-ev="work_play" data-r>{% include pic.html name=w.image alt=w.title sizes="(min-width: 900px) 40vw, 100vw" %}<span class="play play--s">{% include play.html %}</span><span class="yt__t lab">{{ w.title }}</span></a>{% endfor %}
+  </div>
+</section>
+{%- endif %}
+<section class="sec sec--w"><div class="wrap two">
+  <div><h2 class="h h--3">Enquire</h2></div>
+  {% include form.html kind="service" service=page.slug %}
+</div></section>

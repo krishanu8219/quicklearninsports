@@ -1,0 +1,12 @@
+{%- comment -%} name: generated image (see _data/images.json) OR an uploaded path. {%- endcomment -%}
+{%- assign m = site.data.images[include.name] -%}
+{%- assign sz = include.sizes | default: "100vw" -%}
+{%- assign ld = include.loading | default: "lazy" -%}
+{%- if m -%}
+{%- assign base = "/assets/img/" | append: include.name -%}
+<picture><source type="image/webp" sizes="{{ sz }}" srcset="{% for w in m.w %}{{ base | append: "-" | append: w | append: ".webp" | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"><img src="{{ base | append: "-" | append: m.ow | append: ".jpg" | relative_url }}" sizes="{{ sz }}" srcset="{% for w in m.w %}{{ base | append: "-" | append: w | append: ".jpg" | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" width="{{ m.ow }}" height="{{ m.oh }}" loading="{{ ld }}" decoding="async" alt="{{ include.alt | escape }}"></picture>
+{%- elsif include.name contains "://" -%}
+<img src="{{ include.name }}" loading="{{ ld }}" decoding="async" alt="{{ include.alt | escape }}">
+{%- elsif include.name -%}
+<img src="{{ include.name | remove_first: site.baseurl | relative_url }}" loading="{{ ld }}" decoding="async" alt="{{ include.alt | escape }}">
+{%- endif -%}

@@ -1,0 +1,30 @@
+---
+layout: default
+title: The Lost Heroes
+description: A documentary on the unsung sportspeople of Mathura, directed by Abhishek Sachidanandan.
+permalink: /the-lost-heroes/
+film_schema: true
+---
+{%- assign l = site.data.settings.lost_heroes -%}
+<section class="lost lost--page">
+  {% include pic.html name=l.image alt=l.alt sizes="100vw" loading="eager" %}
+  <div class="lost__in wrap">
+    <p class="lab lab--n">05 / {{ l.status }}</p>
+    <h1 class="h lost__h">{{ l.title_top }}<br>{{ l.title_bottom }}</h1>
+    <div class="lost__row"><a class="play play--l" href="https://www.youtube.com/watch?v={{ l.video }}" data-yt="{{ l.video }}" data-ev="teaser_play" aria-label="{{ l.play_label }}">{% include play.html %}</a><p class="lab">{{ l.play_label }}<br>{{ l.status_detail }}</p></div>
+  </div>
+</section>
+<section class="sec wrap two">
+  <h2 class="lab">The film</h2>
+  <div class="syn"><p data-r>Mathura has more than a thousand temples. It also has runners, kabaddi, hockey and volleyball players who train every day and are rarely seen.</p><p data-r>The Lost Heroes is about them.</p></div>
+</section>
+<section class="sec wrap two sec--line">
+  <h2 class="lab">Credits</h2>
+  <dl class="cred">
+    <div data-r><dt class="lab">Direction, camera, colour, sound</dt><dd>Abhishek Sachidanandan</dd></div>
+    <div data-r><dt class="lab">Producer</dt><dd>Siddharth Tiwari</dd></div>
+    <div data-r><dt class="lab">Assistant directors</dt><dd>Mayur Krishna, Sarthak Singh</dd></div>
+    <div data-r><dt class="lab">Production team</dt><dd>Prem Prathap Singh, Niket Tiwari</dd></div>
+    <div data-r><dt class="lab">Sports partner</dt><dd>QuickLearnInSports</dd></div>
+  </dl>
+</section>

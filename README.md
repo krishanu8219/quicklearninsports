@@ -1,58 +1,35 @@
-# QuickLearnInSports — landing page (first draft)
+# QuickLearnInSports website
 
-Static site, no build step: `index.html`, `styles.css`, `main.js`.
+Live: https://krishanu8219.github.io/quicklearninsports/
 
-## Run it
+Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll, built by GitHub Pages on every push to `main`. No build step, no dependencies. Team guide: [docs/HOWTO.md](docs/HOWTO.md).
 
-```bash
-node serve.mjs
-```
+| Where | What |
+| --- | --- |
+| `index.html` | Home: hero, culture, 01 to 06 |
+| `_stories/`, `_athletes/`, `_services/` | Content the team edits |
+| `_data/settings.yml`, `journeys.yml`, `gallery.yml` | Homepage text, stats, cards, photos |
+| `_data/images.json` | Sizes of the prepared images (`_includes/pic.html` uses it) |
+| `assets/css/site.css`, `assets/js/site.js` | All styles and behaviour |
+| `.pages.yml` | Pages CMS set-up |
 
-Then open http://localhost:5180. `serve.mjs` is a tiny zero-dependency static server with HTTP Range support. Video looping and seeking need Range support, so opening `index.html` straight from disk is less reliable.
+## Media
 
-## Assets (all cut from `~/Downloads/final.mp4`)
+Cut from `final.mp4` (Lafangey Parindey) and graded to black and white:
 
-| File | What | Size |
-| --- | --- | --- |
-| `assets/video/hero-loop-1600.mp4` | Muted hero loop, desktop (≥901px) | ~7.5 MB |
-| `assets/video/hero-loop-960.mp4` | Muted hero loop, mobile | ~3.6 MB |
-| `assets/video/film.mp4` | Full film with sound, opened by "Watch the film" | ~24 MB |
-| `assets/audio/hero-music.m4a` | 16 s seamless music loop for the "Music" toggle | ~270 KB |
-| `assets/img/hero-poster.jpg` | First frame of the loop, shown while the video loads | — |
-| `assets/img/*.jpg` | Stills for the sport cards, lesson ticket, mosaic, join section | — |
+| File | Size |
+| --- | --- |
+| `assets/video/hero-1080.mp4` / `.webm` | 14 s, 1920x1080, 4.9 MB each |
+| `assets/video/hero-720.mp4` / `.webm` | 14 s, 720x1280, 3.0 / 2.2 MB |
+| `assets/audio/hero-music.m4a` | 16 s loop for the Music button |
 
-The source is HEVC, which Firefox and some Chrome setups can't play, so everything is re-encoded to H.264.
+Hero cuts, in seconds of `final.mp4`: 24.16-25.66, 9.96-11.06, 30.84-31.36, 31.45-32.10, 33.03-33.75, 9.32-9.74, 8.92-9.24, 7.55-8.85, 17.10-18.66, 4.10-5.50, 33.84-34.68, 34.90-36.90, 37.50-39.40. Grade: `hue=s=0,curves=all='0/0 0.1/0.065 0.5/0.57 0.82/0.94 1/1'`.
 
-### Hero loop cut points (seconds in `final.mp4`)
+Story covers, athlete photos and Journey photos are stills from the channel's own YouTube videos. Replace them with originals when they arrive.
 
-The loop skips the studio intro, the "QUICKLEARNINSPORTS PRESENTS" card, a black gap with glitch flashes (11.1–12.2s) and the end title cards:
+## Waiting on the team
 
-- `4.06 → 5.78` elders in front of the blue shop shutters
-- `7.51 → 11.06` sunset silhouette, galli juggling, boxing
-- `12.22 → 39.50` ghats → ground → gallis → crew on the wall
-
-To re-cut (e.g. after a new edit of the film):
-
-```bash
-ffmpeg -i final.mp4 -filter_complex "[0:v:0]trim=start=4.06:end=5.78,setpts=PTS-STARTPTS[e];[0:v:0]trim=start=7.51:end=11.06,setpts=PTS-STARTPTS[a];[0:v:0]trim=start=12.22:end=39.50,setpts=PTS-STARTPTS[b];[e][a][b]concat=n=3:v=1:a=0,scale=1600:-2,format=yuv420p[v]" -map "[v]" -c:v libx264 -preset slower -crf 28 -tune film -movflags +faststart -an assets/video/hero-loop-1600.mp4
-```
-
-### Music loop
-
-The "Music" buttons (in the nav and the hero) play an 8-bar loop of the film's track. Music is off until a visitor clicks, and it pauses while the full film plays.
-
-- The beat drops at **24.035 s**. The track is **120 BPM**, so 8 bars is exactly **16.000 s** (24.035 → 40.035).
-- The seam is crossfaded over 0.1 s. The file starts 0.1 s after the drop and ends on the drop, so it loops with no gap.
-- It's turned down 4.3 dB to about −16 LUFS.
-- `main.js` plays it through the Web Audio API (sample-accurate looping, smooth fades), with a plain `<audio>` element as a fallback.
-
-```bash
-ffmpeg -i final.mp4 -filter_complex "[0:a:0]atrim=start=24.135:end=40.135,asetpts=PTS-STARTPTS[a1];[0:a:0]atrim=start=24.035:end=24.135,asetpts=PTS-STARTPTS[a2];[a1][a2]acrossfade=d=0.1:c1=tri:c2=tri,volume=-4.3dB" -c:a aac -b:a 128k -ar 48000 -movflags +faststart assets/audio/hero-music.m4a
-```
-
-## Still placeholder in this draft
-
-- Lesson counts, drill counts and "first trick in X min" numbers on the sport cards.
-- The early-access form only shows a thank-you message. It isn't connected to anything yet.
-- Social links in the footer point to `#`.
-- Film credits: confirm the wording for Braj Sports Foundation and Bhadrankar.
+- Original photos (the stills are 720p), 3 to 6 per story, and written consent for athletes and minors.
+- Contact email, GA4 ID, domain.
+- Lost Heroes teaser link and release date, if a new film is coming. The section currently plays the 2022 documentary.
+- Episode numbers (now in site order), services copy and selected work.

@@ -1,0 +1,30 @@
+{%- comment -%} include.kind = contact | support | service ; include.service = slug {%- endcomment -%}
+<form class="form" data-form="{{ include.kind }}" data-endpoint="{{ site.form_endpoint }}" data-dm="{{ site.data.settings.social.instagram_dm }}" method="post" novalidate>
+  <input type="hidden" name="form" value="{{ include.kind }}">
+  <input type="hidden" name="page" value="{{ page.url }}">
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form__2">
+    <label class="f"><span class="lab">Name</span><input name="name" autocomplete="name" required></label>
+    <label class="f"><span class="lab">Email</span><input name="email" type="email" autocomplete="email" required></label>
+  </div>
+  <label class="f"><span class="lab">Phone{% unless include.kind == "support" %} (optional){% endunless %}</span><input name="phone" type="tel" autocomplete="tel"{% if include.kind == "support" %} required{% endif %}></label>
+  {%- if include.kind == "support" %}
+  <fieldset class="f chips"><legend class="lab">How you want to help</legend>
+    <label><input type="radio" name="help" value="Kit" required><span>Kit</span></label>
+    <label><input type="radio" name="help" value="Coaching"><span>Coaching</span></label>
+    <label><input type="radio" name="help" value="Sponsorship"><span>Sponsorship</span></label>
+    <label><input type="radio" name="help" value="Other"><span>Other</span></label>
+  </fieldset>
+  {%- else %}
+  <label class="f"><span class="lab">About</span>
+    <select name="service" data-service>
+      {%- unless include.service %}<option value="My story" data-slug="story">My story</option>{% endunless -%}
+      {%- assign svs = site.services | sort: "order" -%}
+      {%- for x in svs -%}<option value="{{ x.title }}" data-slug="{{ x.slug }}"{% if include.service == x.slug %} selected{% endif %}>{{ x.title }}</option>{%- endfor -%}
+      <option value="Something else" data-slug="other">Something else</option>
+    </select></label>
+  {%- endif %}
+  <label class="f"><span class="lab">Message</span><textarea name="message" rows="4"{% unless include.kind == "support" %} required{% endunless %}></textarea></label>
+  <div class="form__end"><button class="btn btn--l btn--solid" type="submit">Send</button>
+  <p class="form__msg" role="status" aria-live="polite" data-msg></p></div>
+</form>

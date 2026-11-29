@@ -1,0 +1,41 @@
+# QuickLearnInSports — built by GitHub Pages (Jekyll) on every push to main.
+title: QuickLearnInSports
+tagline: We Build Sports Culture
+description: Films, podcasts and stories from the streets and grounds where Indian sport begins.
+url: https://krishanu8219.github.io
+baseurl: /quicklearninsports   # set to "" when the site moves to its own domain
+lang: en
+timezone: Asia/Kolkata
+future: true
+
+# Forms: paste the Google Apps Script web app URL here (see docs/HOWTO.md).
+# While this is empty, forms hand the visitor over to the Instagram DM instead.
+form_endpoint: ""
+
+# Analytics: GA4 measurement ID, e.g. G-XXXXXXXXXX. Nothing loads while empty.
+ga4_id: ""
+
+collections:
+  stories:
+    output: true
+    permalink: /stories/:name/
+  services:
+    output: true
+    permalink: /services/:name/
+  athletes:
+    output: false
+
+defaults:
+  - scope: { path: "", type: stories }
+    values: { layout: story }
+  - scope: { path: "", type: services }
+    values: { layout: service }
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - docs
+  - serve.mjs
+  - node_modules

@@ -1,0 +1,15 @@
+{%- assign s = site.data.settings -%}
+<footer class="ftr">
+  <p class="ftr__big" data-r>Every corner.<br><span class="out">Every player.</span></p>
+  <a class="btn btn--w btn--l" href="{{ "/contact/" | relative_url }}" data-r>Tell us your story</a>
+  <div class="ftr__row">
+    <p class="lab">{{ site.tagline }}</p>
+    <ul class="ftr__soc lab">
+      <li><a href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></li>
+      <li><a href="{{ s.social.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="{{ s.social.bsf }}" target="_blank" rel="noopener">Braj Sports Foundation</a></li>
+      <li><a href="{{ s.social.gesp }}" target="_blank" rel="noopener">GESP India</a></li>
+    </ul>
+    <p class="lab">&copy; {{ site.time | date: "%Y" }} QuickLearnInSports</p>
+  </div>
+</footer>

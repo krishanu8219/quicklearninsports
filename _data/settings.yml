@@ -1,0 +1,44 @@
+# Everything on the homepage that the team may want to change without a developer.
+hero:
+  line_solid: "India plays."
+  line_outline: "From the ground up."
+  intro: "Stories from the streets and grounds where Indian sport begins."
+  film_video: QOJcEVKIwYk
+  film_title: "Lafangey Parindey"
+stats:
+  - value: "50K+"
+    label: "Subscribers"
+  - value: "100M+"
+    label: "Views"
+culture:
+  words: ["We", "build", "sports", "culture"]
+next_gen:
+  - label: "Football"
+    image: next-football
+    alt: "Player dribbling a white ball across a dry Mathura ground"
+    link: /gallery/?sport=football
+  - label: "Boxing"
+    image: next-boxing
+    alt: "Young boxer in blue gloves working a heavy bag outdoors"
+    link: /gallery/?sport=boxing
+beyond:
+  headline: "Ability has no boundary"
+  line: "Back a para athlete with kit, coaching or sponsorship."
+  image: beyond-limits
+  alt: "Para athlete Ankur Dhama in dark glasses, kneeling at the start"
+  credit: "Ankur Dhama, Rio 2016 Paralympian"
+lost_heroes:
+  title_top: "The Lost"
+  title_bottom: "Heroes"
+  video: urdoUspAD8U
+  status: "Documentary, 2022"
+  status_detail: "Mathura, 16 min"
+  play_label: "Watch the documentary"
+  image: lost-heroes
+  alt: "Close-up of an athlete raising a hand to one eye"
+social:
+  youtube: https://www.youtube.com/@quicklearninsports
+  instagram: https://www.instagram.com/quicklearninsports/
+  instagram_dm: https://ig.me/m/quicklearninsports
+  bsf: https://www.instagram.com/brajsportsfoundation
+  gesp: https://www.instagram.com/gespindia

@@ -1,0 +1,8 @@
+{%- assign x = include.s -%}
+<a class="card" href="{{ x.url | relative_url }}" data-sport="{{ x.sport | slugify }}" data-r>
+  <span class="card__img">{% include pic.html name=x.cover alt=x.cover_alt sizes="(min-width: 900px) 30vw, (min-width: 620px) 45vw, 90vw" %}</span>
+  <span class="lab">{% if x.episode %}EP {{ x.episode | prepend: "0" | slice: -2, 2 }} / {% endif %}{{ x.region }}</span>
+  <span class="card__t">{{ x.title }}</span>
+  <span class="card__q">&ldquo;{{ x.pull_quote }}&rdquo;</span>
+  <span class="lab card__r">Read <i aria-hidden="true">&rarr;</i></span>
+</a>

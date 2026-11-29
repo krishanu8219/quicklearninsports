@@ -1,0 +1,28 @@
+# One team, four chapters. Each card opens its video.
+team: "Braj Sports Foundation"
+chapters:
+  - title: "Trials"
+    place: "Mathura"
+    date: "Feb 2026"
+    image: journey-trials
+    alt: "Line of U15 players in numbered bibs at a trial, seen from behind"
+    video: iipwuQHH19o
+  - title: "Training camp"
+    place: "Mathura"
+    date: "2026"
+    image: journey-training
+    alt: "Player cutting back with the ball as grass blurs past"
+    video: QOJcEVKIwYk
+  - title: "On the road"
+    place: "Mathura to Dholpur"
+    date: "Oct 2026"
+    image: journey-road
+    alt: "Player with a backpack watching a train pull in"
+    video: aM9mjY-l9Xg
+  - title: "Matchday"
+    place: "Dholpur"
+    date: "Oct 2026"
+    image: journey-matchday
+    alt: "Players chasing a ball across an open ground with a hill behind"
+    video: aM9mjY-l9Xg
+    start: 45

@@ -1,0 +1,37 @@
+{%- assign s = site.data.settings -%}
+{%- assign home = "/" | relative_url -%}
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr{% if page.solid_header %} is-solid{% endif %}" data-hdr>
+  <div class="ruler" aria-hidden="true"><i data-ruler></i></div>
+  <div class="hdr__in">
+    <a class="mark" href="{{ home }}" aria-label="QuickLearnInSports home">QLS</a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ "/stories/" | relative_url }}">Stories</a>
+      <a href="{{ home }}#next-gen">Next Gen</a>
+      <a href="{{ home }}#beyond-limits">Beyond Limits</a>
+      <a href="{{ home }}#journeys">Journeys</a>
+      <a href="{{ "/the-lost-heroes/" | relative_url }}">The Lost Heroes</a>
+      <a href="{{ home }}#services">Services</a>
+    </nav>
+    <div class="hdr__act">
+      {%- if page.home %}
+      <button class="snd" type="button" data-music="{{ "/assets/audio/hero-music.m4a" | relative_url }}" aria-pressed="false" aria-label="Background music">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd__t" data-music-label>Music</span>
+      </button>
+      {%- endif %}
+      <a class="btn btn--w btn--yt" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">Watch on YouTube</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="{{ "/stories/" | relative_url }}">Stories</a>
+    <a href="{{ home }}#next-gen">Next Gen</a>
+    <a href="{{ home }}#beyond-limits">Beyond Limits</a>
+    <a href="{{ home }}#journeys">Journeys</a>
+    <a href="{{ "/the-lost-heroes/" | relative_url }}">The Lost Heroes</a>
+    <a href="{{ home }}#services">Services</a>
+    <a class="btn btn--w" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">Watch on YouTube</a>
+  </nav>
+</div>

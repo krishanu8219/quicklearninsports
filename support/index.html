@@ -1,0 +1,15 @@
+---
+layout: default
+title: Support an athlete
+description: Meet the para athletes on our podcast and offer kit, coaching or sponsorship.
+permalink: /support/
+solid_header: true
+---
+{%- assign at = site.athletes | sort: "order" -%}
+<section class="phead wrap"><p class="lab lab--n">03 / Beyond Limits</p><h1 class="h h--1">Support an athlete</h1></section>
+<section class="wrap pb"><div class="aths">{% for a in at %}
+  <a class="ath" href="https://www.youtube.com/watch?v={{ a.video }}" data-yt="{{ a.video }}" data-ev="athlete_play" data-r>
+    <span class="card__img">{% include pic.html name=a.photo alt=a.name sizes="(min-width: 900px) 23vw, (min-width: 620px) 45vw, 90vw" %}<span class="play play--s">{% include play.html %}</span></span>
+    <span class="lab">{{ a.sport }}</span><span class="card__t">{{ a.name }}</span><span class="card__q">{{ a.story }}</span>
+  </a>{% endfor %}</div></section>
+<section class="sec sec--w" id="form"><div class="wrap two"><div><h2 class="h h--3">How can you help?</h2></div>{% include form.html kind="support" %}</div></section>

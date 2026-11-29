@@ -1,0 +1,43 @@
+{%- if page.home -%}{%- assign full = site.title | append: " | " | append: site.tagline -%}{%- else -%}{%- assign full = page.title | append: " | " | append: site.title -%}{%- endif -%}
+{%- assign desc = page.description | default: site.description -%}
+{%- assign og = page.og | default: "/assets/og/default.jpg" | absolute_url -%}
+{%- assign v = site.time | date: "%s" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ full | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | replace: "index.html", "" | absolute_url }}">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.collection == "stories" %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ full | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: "index.html", "" | absolute_url }}">
+<meta property="og:image" content="{{ og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='9' d='M32 10c12 0 17 8 17 20s-5 20-17 20-17-8-17-20 5-20 17-20zM36 40l13 16'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+{%- if page.home %}
+<link rel="preload" as="image" type="image/webp" href="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}?v={{ v }}">
+<script defer src="{{ "/assets/js/site.js" | relative_url }}?v={{ v }}"></script>
+{%- if site.ga4_id and site.ga4_id != "" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.ga4_id }}')</script>
+{%- endif %}
+{%- if page.home %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ site.title | jsonify }},"slogan":{{ site.tagline | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"sameAs":[{{ site.data.settings.social.youtube | jsonify }},{{ site.data.settings.social.instagram | jsonify }}]}</script>
+{%- endif %}
+{%- if page.collection == "stories" %}
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"image":[{{ og | jsonify }}],"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","author":{"@type":"Organization","name":{{ site.title | jsonify }}},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}}{% if page.video %},{"@context":"https://schema.org","@type":"VideoObject","name":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"thumbnailUrl":[{{ og | jsonify }}],"uploadDate":"{{ page.date | date: "%Y-%m-%d" }}T00:00:00+05:30"{% if page.duration_iso %},"duration":"{{ page.duration_iso }}"{% endif %},"embedUrl":"https://www.youtube-nocookie.com/embed/{{ page.video }}"}{% endif %}]</script>
+{%- endif %}
+{%- if page.film_schema %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"The Lost Heroes","description":{{ desc | jsonify }},"thumbnailUrl":[{{ og | jsonify }}],"uploadDate":"2022-12-11T00:00:00+05:30","duration":"PT15M58S","embedUrl":"https://www.youtube-nocookie.com/embed/{{ site.data.settings.lost_heroes.video }}"}</script>
+{%- endif %}

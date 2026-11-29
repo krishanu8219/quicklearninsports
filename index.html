@@ -1,496 +1,112 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuickLearnInSports — Galli se ground tak · 10-minute street sports lessons</title>
-  <meta name="description" content="Learn football, gully cricket, kabaddi, boxing and more in 10-minute drills shot on real Indian streets. No academy, no fancy kit — just a ball, a phone and your crew.">
-  <meta name="theme-color" content="#0c1412">
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=Teko:wght@500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero-poster.jpg">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Shared SVG filters (chalk texture) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="3" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="gm"/>
-      <feComposite in="d" in2="gm" operator="in"/>
-    </filter>
-  </svg>
-
-  <!-- ================= NAV ================= -->
-  <header class="nav" data-nav>
-    <a class="brand" href="#top" aria-label="QuickLearnInSports — home">
-      <span class="brand__word">QuickLearnIn<b>Sports</b></span>
-      <span class="brand__deva" lang="hi" aria-hidden="true">खेल</span>
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#sports">Sports</a>
-      <a href="#how">How it works</a>
-      <a href="#lesson">Inside a lesson</a>
-      <a href="#galli">The film</a>
-    </nav>
-    <button class="music-btn music-btn--nav" type="button" data-music-toggle aria-pressed="false" aria-label="Background music">
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="music-btn__label" data-music-label data-off="Music" data-on="Music">Music</span>
-    </button>
-    <a class="btn btn--marigold btn--sm nav__cta" href="#join">Start free</a>
-    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#sports">Sports</a>
-    <a href="#how">How it works</a>
-    <a href="#lesson">Inside a lesson</a>
-    <a href="#galli">The film</a>
-    <a class="btn btn--marigold btn--lg" href="#join">Start free</a>
+---
+layout: default
+home: true
+title: Home
+---
+{%- assign s = site.data.settings -%}
+<section class="hero" data-hero>
+  <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura, in black and white" data-hero-video>
+    <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+    <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
+    <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
+    <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+  </video>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__in">
+    <h1 class="h hero__h"><span class="ln"><span>{{ s.hero.line_solid }}</span></span> <span class="ln out"><span>{{ s.hero.line_outline }}</span></span></h1>
+    <div class="hero__row">
+      <div class="hero__l">
+        <p class="hero__p">{{ s.hero.intro }}</p>
+        <a class="btn hero__film" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a>
+      </div>
+      <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
+    </div>
   </div>
+  <div class="rec lab"><i aria-hidden="true"></i><span aria-hidden="true">Rec</span><span data-tc aria-hidden="true">00:00:00</span><button type="button" data-pause aria-label="Pause background video">Pause</button></div>
+</section>
 
-  <main id="main">
+<section class="culture" data-culture aria-label="{{ s.culture.words | join: " " }}">
+  <div class="culture__stick">
+    <video muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" aria-hidden="true" tabindex="-1" data-culture-video>
+      <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+      <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
+      <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
+      <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+    </video>
+    <div class="culture__mask" data-culture-mask><h2 class="h culture__h">{% for w in s.culture.words %}<span class="w" data-w>{{ w }}</span> {% endfor %}</h2></div>
+  </div>
+</section>
 
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media">
-        <video class="hero__video" autoplay muted loop playsinline preload="auto"
-               poster="assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
-          <source src="assets/video/hero-loop-1600.mp4" type="video/mp4" media="(min-width: 901px)">
-          <source src="assets/video/hero-loop-960.mp4" type="video/mp4">
-        </video>
-        <div class="hero__shade"></div>
-      </div>
+<section class="sec wrap" id="stories">
+  <p class="lab lab--n">01 / The Podcast</p>
+  <div class="sec__hd"><h2 class="h h--2" data-r>Stories from<br>every corner</h2><a class="lab lnk" href="{{ "/stories/" | relative_url }}">All stories <i aria-hidden="true">&rarr;</i></a></div>
+  <div class="cards cards--step">
+    {%- assign latest = site.stories | sort: "date" | reverse -%}
+    {%- for st in latest limit: 3 %}{% include story-card.html s=st %}{% endfor %}
+  </div>
+</section>
 
-      <div class="hero__inner">
-        <h1 class="hero__title" id="hero-title">
-          <span class="line">
-            <span class="mask"><span>Galli se</span></span>
-            <span class="stamp" lang="hi" aria-hidden="true">गली से ग्राउंड तक</span>
-          </span>
-          <span class="line line--accent"><span class="mask"><span>ground tak.</span></span></span>
-        </h1>
-
-        <p class="hero__sub">
-          Learn <span class="rotator" aria-hidden="true"><span class="rotator__word" data-rotator>football</span></span><span class="sr-only">football, gully cricket, kabaddi, boxing and more</span>
-          in drills you can copy on any street corner. No academy fees, no fancy kit —
-          just a ball, a phone and your crew.
-        </p>
-
-        <div class="hero__ctas">
-          <a class="btn btn--marigold btn--lg" href="#join">Start your first drill <span aria-hidden="true">→</span></a>
-          <button class="btn btn--ghost btn--lg" type="button" data-film-open>
-            <span class="play-ic" aria-hidden="true"></span>Watch the film
-          </button>
-        </div>
-      </div>
-
-      <div class="hero__bar">
-        <p class="hero__credit">
-          <span class="tag">Now playing</span>
-          <span>QuickLearnInSports presents <em>Lafangey Parindey</em></span>
-        </p>
-        <div class="hero__ctrl">
-          <button class="music-btn" type="button" data-music-toggle aria-pressed="false" aria-label="Background music">
-            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="music-btn__label" data-music-label data-off="Play music" data-on="Music on">Play music</span>
-          </button>
-          <span class="hero__time" data-timecode>00:00 / 00:32</span>
-          <span class="hero__progress" aria-hidden="true"><span data-progress></span></span>
-          <button class="icon-btn" type="button" data-hero-toggle aria-label="Pause background video">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CROSSING BANNERS ================= -->
-    <div class="bands" aria-hidden="true">
-      <div class="band band--teal">
-        <div class="band__track">
-          <span>Ek ball</span><i>✺</i><span>Poori galli</span><i>✺</i><span>Das minute</span><i>✺</i><span>Roz khelo</span><i>✺</i>
-          <span>Ek ball</span><i>✺</i><span>Poori galli</span><i>✺</i><span>Das minute</span><i>✺</i><span>Roz khelo</span><i>✺</i>
-          <span>Ek ball</span><i>✺</i><span>Poori galli</span><i>✺</i><span>Das minute</span><i>✺</i><span>Roz khelo</span><i>✺</i>
-          <span>Ek ball</span><i>✺</i><span>Poori galli</span><i>✺</i><span>Das minute</span><i>✺</i><span>Roz khelo</span><i>✺</i>
-        </div>
-      </div>
-      <div class="band band--marigold">
-        <div class="band__track">
-          <span>Football</span><b lang="hi">फ़ुटबॉल</b><i>✺</i><span>Gully Cricket</span><b lang="hi">गली क्रिकेट</b><i>✺</i><span>Kabaddi</span><b lang="hi">कबड्डी</b><i>✺</i><span>Boxing</span><b lang="hi">मुक्केबाज़ी</b><i>✺</i><span>Kho-Kho</span><b lang="hi">खो-खो</b><i>✺</i><span>Street Hoops</span><b lang="hi">बास्केटबॉल</b><i>✺</i>
-          <span>Football</span><b lang="hi">फ़ुटबॉल</b><i>✺</i><span>Gully Cricket</span><b lang="hi">गली क्रिकेट</b><i>✺</i><span>Kabaddi</span><b lang="hi">कबड्डी</b><i>✺</i><span>Boxing</span><b lang="hi">मुक्केबाज़ी</b><i>✺</i><span>Kho-Kho</span><b lang="hi">खो-खो</b><i>✺</i><span>Street Hoops</span><b lang="hi">बास्केटबॉल</b><i>✺</i>
-        </div>
-      </div>
+<section class="sec sec--w" id="next-gen">
+  <div class="wrap">
+    <p class="lab lab--n">02 / Next Gen</p>
+    <h2 class="vh">Next Gen</h2>
+    <div class="tiles">{% for t in s.next_gen %}
+      <a class="tile" href="{{ t.link | relative_url }}" data-tile data-r>{% include pic.html name=t.image alt=t.alt sizes="(min-width: 700px) 46vw, 92vw" %}<span class="h tile__t">{{ t.label }}</span></a>{% endfor %}
     </div>
+  </div>
+</section>
 
-    <!-- ================= SPORTS ================= -->
-    <section class="section" id="sports" aria-labelledby="sports-title">
-      <div class="section__head">
-        <div>
-          <p class="kicker" data-reveal><span>01</span>Pick your game</p>
-          <h2 class="h2" id="sports-title" data-reveal style="--d:.08s">Apna khel <span class="hl">chuno.</span></h2>
-        </div>
-        <p class="lede" data-reveal style="--d:.16s">Every sport starts with one move you can learn today. Every shop on this street teaches one — <strong>roll up a shutter</strong> and take a look.</p>
-      </div>
+<section class="beyond" id="beyond-limits">
+  <div class="beyond__img" data-r>{% include pic.html name=s.beyond.image alt=s.beyond.alt sizes="(min-width: 900px) 50vw, 100vw" %}</div>
+  <div class="beyond__in wrap">
+    <p class="lab lab--n">03 / Beyond Limits</p>
+    <h2 class="h h--2" data-r>{{ s.beyond.headline }}</h2>
+    <p class="lead" data-r>{{ s.beyond.line }}</p>
+    <a class="btn btn--w btn--l" href="{{ "/support/" | relative_url }}" data-r>Support an athlete</a>
+    <p class="lab beyond__c">{{ s.beyond.credit }}</p>
+  </div>
+</section>
 
-      <div class="shops">
-        <!-- Football -->
-        <article class="shop" data-shop data-reveal style="--paint:#1e6b5f; --ink-sign:#f3ebdd; --shadow-sign:#0c1412; --d:0s">
-          <div class="shop__inside">
-            <img src="assets/img/sport-football.jpg" alt="A boy juggles a football in a narrow old lane" loading="lazy" style="object-position:58% 50%">
-            <div class="shop__info">
-              <h3>Street Football</h3>
-              <p class="shop__meta">24 drills · first trick in 8 min</p>
-              <ul class="chips"><li>Keepy-uppy</li><li>First touch</li><li>Nutmeg</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">फ़ुटबॉल</span>
-              <span class="shutter__name">Street Football</span>
-              <span class="shutter__badge">Lesson 1 free</span>
-            </div>
-            <div class="shutter__lip"><span>Football</span><span>24 drills</span></div>
-          </div>
-        </article>
+<section class="sec" id="journeys">
+  <div class="wrap">
+    <p class="lab lab--n">04 / The Journey</p>
+    <h2 class="h h--2" data-r>The road to matchday</h2>
+  </div>
+  <div class="road" tabindex="0" role="group" aria-label="Journey chapters, scroll sideways on small screens">{% for c in site.data.journeys.chapters %}
+    <a class="chap" href="https://www.youtube.com/watch?v={{ c.video }}" data-yt="{{ c.video }}"{% if c.start %} data-start="{{ c.start }}"{% endif %} data-ev="journey_play" data-r>
+      <span class="chap__img">{% include pic.html name=c.image alt=c.alt sizes="(min-width: 900px) 23vw, 76vw" %}<span class="play play--s">{% include play.html %}</span></span>
+      <span class="chap__t"><span class="lab">{{ forloop.index | prepend: "0" }}</span> {{ c.title }}</span>
+      <span class="lab chap__m">{{ c.place }}<br>{{ c.date }}</span>
+    </a>{% endfor %}
+  </div>
+</section>
 
-        <!-- Gully cricket -->
-        <article class="shop" data-shop data-reveal style="--paint:#d9606f; --ink-sign:#fff4e6; --shadow-sign:#4e1f38; --d:.08s">
-          <div class="shop__inside shop__inside--wall">
-            <svg class="chalk-art" viewBox="0 0 240 200" aria-hidden="true">
-              <g filter="url(#chalk)">
-                <path d="M92 40 L94 168 M120 38 L120 168 M148 40 L146 168"/>
-                <path d="M88 36 Q105 32 122 34 M118 34 Q136 32 152 36"/>
-                <path d="M60 172 Q120 166 184 174"/>
-                <circle cx="196" cy="70" r="13"/>
-                <path d="M186 62 Q196 70 186 80 M206 62 Q196 70 206 80"/>
-                <path d="M40 120 l10 -4 M36 132 l12 -2"/>
-              </g>
-            </svg>
-            <div class="shop__info">
-              <h3>Gully Cricket</h3>
-              <p class="shop__meta">18 drills · first skill in 10 min</p>
-              <ul class="chips"><li>Tape-ball yorker</li><li>Ek-tappa catch</li><li>Straight drive</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">गली क्रिकेट</span>
-              <span class="shutter__name">Gully Cricket</span>
-              <span class="shutter__badge">Wall = stumps</span>
-            </div>
-            <div class="shutter__lip"><span>Cricket</span><span>18 drills</span></div>
-          </div>
-        </article>
-
-        <!-- Boxing -->
-        <article class="shop" data-shop data-reveal style="--paint:#4e1f38; --ink-sign:#ffb81c; --shadow-sign:#1a0a12; --d:.16s">
-          <div class="shop__inside">
-            <img src="assets/img/sport-boxing.jpg" alt="A young boxer in blue gloves throws a punch beside a heavy bag" loading="lazy" style="object-position:62% 40%">
-            <div class="shop__info">
-              <h3>Boxing</h3>
-              <p class="shop__meta">16 drills · first combo in 6 min</p>
-              <ul class="chips"><li>Guard up</li><li>Jab–cross</li><li>Footwork</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">मुक्केबाज़ी</span>
-              <span class="shutter__name">Boxing</span>
-              <span class="shutter__badge">Unbeatable</span>
-            </div>
-            <div class="shutter__lip"><span>Boxing</span><span>16 drills</span></div>
-          </div>
-        </article>
-
-        <!-- Kabaddi -->
-        <article class="shop" data-shop data-reveal style="--paint:#f2a917; --ink-sign:#0c1412; --shadow-sign:#ef7f6a; --d:0s">
-          <div class="shop__inside shop__inside--wall">
-            <svg class="chalk-art" viewBox="0 0 240 200" aria-hidden="true">
-              <g filter="url(#chalk)">
-                <path d="M30 40 L210 42 L208 170 L32 168 Z"/>
-                <path d="M120 40 L120 170"/>
-                <path d="M84 42 L84 168 M156 42 L156 168" stroke-dasharray="7 9"/>
-                <circle cx="100" cy="104" r="7"/>
-                <path d="M100 112 L100 136 M100 118 L88 128 M100 118 L114 112 M100 136 L90 152 M100 136 L110 150"/>
-              </g>
-            </svg>
-            <div class="shop__info">
-              <h3>Kabaddi</h3>
-              <p class="shop__meta">14 drills · first raid in 10 min</p>
-              <ul class="chips"><li>Toe touch</li><li>Ankle hold</li><li>Breath &amp; chant</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">कबड्डी</span>
-              <span class="shutter__name">Kabaddi</span>
-              <span class="shutter__badge">Ek saans mein</span>
-            </div>
-            <div class="shutter__lip"><span>Kabaddi</span><span>14 drills</span></div>
-          </div>
-        </article>
-
-        <!-- Kho-kho -->
-        <article class="shop" data-shop data-reveal style="--paint:#2c4e8a; --ink-sign:#f3ebdd; --shadow-sign:#0c1412; --d:.08s">
-          <div class="shop__inside shop__inside--wall">
-            <svg class="chalk-art" viewBox="0 0 240 200" aria-hidden="true">
-              <g filter="url(#chalk)">
-                <path d="M30 104 L210 104"/>
-                <circle cx="30" cy="104" r="8"/><circle cx="210" cy="104" r="8"/>
-                <path d="M54 92 h14 v24 h-14 z M78 92 h14 v24 h-14 z M102 92 h14 v24 h-14 z M126 92 h14 v24 h-14 z M150 92 h14 v24 h-14 z M174 92 h14 v24 h-14 z"/>
-                <path d="M70 64 Q120 34 172 62" stroke-dasharray="6 8"/>
-                <path d="M164 54 L173 63 L161 67"/>
-              </g>
-            </svg>
-            <div class="shop__info">
-              <h3>Kho-Kho</h3>
-              <p class="shop__meta">12 drills · first chase in 7 min</p>
-              <ul class="chips"><li>Pole dive</li><li>Sharp turns</li><li>The “Kho!” call</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">खो-खो</span>
-              <span class="shutter__name">Kho-Kho</span>
-              <span class="shutter__badge">Speed only</span>
-            </div>
-            <div class="shutter__lip"><span>Kho-Kho</span><span>12 drills</span></div>
-          </div>
-        </article>
-
-        <!-- Street hoops -->
-        <article class="shop" data-shop data-reveal style="--paint:#73c4b2; --ink-sign:#0c1412; --shadow-sign:#f3ebdd; --d:.16s">
-          <div class="shop__inside shop__inside--wall">
-            <svg class="chalk-art" viewBox="0 0 240 200" aria-hidden="true">
-              <g filter="url(#chalk)">
-                <path d="M70 30 L170 30 L170 100 L70 100 Z"/>
-                <path d="M104 62 L136 62 L136 100 L104 100"/>
-                <ellipse cx="120" cy="106" rx="26" ry="6"/>
-                <path d="M96 108 L104 140 M110 110 L112 142 M130 110 L128 142 M144 108 L136 140 M104 140 Q120 146 136 140"/>
-                <circle cx="62" cy="150" r="16"/>
-                <path d="M46 150 L78 150 M62 134 Q54 150 62 166"/>
-              </g>
-            </svg>
-            <div class="shop__info">
-              <h3>Street Hoops</h3>
-              <p class="shop__meta">20 drills · first move in 8 min</p>
-              <ul class="chips"><li>Crossover</li><li>Layup</li><li>Free throw</li></ul>
-              <a class="shop__link" href="#join">Start lesson 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div class="shop__shutter" aria-hidden="true">
-            <div class="shutter__sign">
-              <span class="shutter__deva" lang="hi">बास्केटबॉल</span>
-              <span class="shutter__name">Street Hoops</span>
-              <span class="shutter__badge">Coming soon</span>
-            </div>
-            <div class="shutter__lip"><span>Hoops</span><span>20 drills</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= HOW IT WORKS ================= -->
-    <section class="section how" id="how" aria-labelledby="how-title">
-      <div class="section__head">
-        <div>
-          <p class="kicker" data-reveal><span>02</span>How it works</p>
-          <h2 class="h2" id="how-title" data-reveal style="--d:.08s">Ten minutes.<br>One ball. <span class="hl">Poori galli.</span></h2>
-        </div>
-        <p class="lede" data-reveal style="--d:.16s">No 6&nbsp;a.m. academy, no ₹5,000 boots. If you have a wall, a ball and ten minutes, you have a training ground.</p>
-      </div>
-
-      <ol class="steps" data-reveal>
-        <svg class="steps__path" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-          <g filter="url(#chalk)">
-            <path d="M40 50 C 220 -6, 340 100, 520 46 S 820 -4, 1000 44 S 1140 70, 1170 48" stroke-dasharray="14 12"/>
-            <path d="M1150 34 L1172 48 L1150 62"/>
-          </g>
-        </svg>
-        <li class="step">
-          <span class="step__num" lang="hi" aria-hidden="true">१</span>
-          <span class="step__time">30 sec</span>
-          <h3>Pick your game</h3>
-          <p>Choose from street sports you already grew up with. Never kicked a ball, or the best in your galli? We set the level for you.</p>
-        </li>
-        <li class="step">
-          <span class="step__num" lang="hi" aria-hidden="true">२</span>
-          <span class="step__time">60 sec</span>
-          <h3>Copy the drill</h3>
-          <p>Every drill is filmed on real streets by real players, with slow-mo replays and one clear thing to fix. Watch, then go.</p>
-        </li>
-        <li class="step">
-          <span class="step__num" lang="hi" aria-hidden="true">३</span>
-          <span class="step__time">8 min</span>
-          <h3>Play &amp; level up</h3>
-          <p>Practise with your crew, log your reps, unlock the next move. Ten minutes a day is enough to feel the difference in a week.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ================= INSIDE A LESSON ================= -->
-    <section class="section lesson" id="lesson" aria-labelledby="lesson-title">
-      <div class="lesson__copy">
-        <p class="kicker" data-reveal><span>03</span>Inside a lesson</p>
-        <h2 class="h2" id="lesson-title" data-reveal style="--d:.08s">Fits in a <span class="hl">chai break.</span></h2>
-        <p class="lede" data-reveal style="--d:.16s">A full lesson takes less time than your chai takes to cool. Warm up, learn one move, test it against a wall, done. Tomorrow you unlock the next one.</p>
-        <dl class="stats" data-reveal style="--d:.24s">
-          <div><dt>10<small>min</small></dt><dd>per lesson</dd></div>
-          <div><dt>60<small>sec</small></dt><dd>per drill video</dd></div>
-          <div><dt>1<small>ball</small></dt><dd>all the kit you need</dd></div>
-        </dl>
-      </div>
-
-      <article class="ticket" data-reveal style="--d:.1s" aria-label="Sample lesson: The First Touch">
-        <div class="ticket__media">
-          <img src="assets/img/lesson.jpg" alt="Close-up of a player trapping a white football on a grass ground" loading="lazy">
-          <span class="ticket__play" aria-hidden="true"></span>
-          <span class="ticket__dur">Drill · 1:00</span>
-        </div>
-        <div class="ticket__body">
-          <span class="ticket__stamp" lang="hi" aria-hidden="true">आज का<br>पाठ</span>
-          <p class="ticket__kicker">Street Football · Lesson 03 · Beginner</p>
-          <h3>The First Touch</h3>
-          <div class="ticket__bar" aria-hidden="true">
-            <span style="--w:20%; --c:var(--teal)"></span>
-            <span style="--w:30%; --c:var(--marigold)"></span>
-            <span style="--w:40%; --c:var(--salmon)"></span>
-            <span style="--w:10%; --c:var(--plum-2)"></span>
-          </div>
-          <ol class="ticket__plan">
-            <li><b>2:00</b><span><strong>Warm-up</strong> Galli jog &amp; toe taps</span></li>
-            <li><b>3:00</b><span><strong>Drill</strong> Inside-foot cushion, both feet</span></li>
-            <li><b>4:00</b><span><strong>Challenge</strong> 20 clean touches off a wall</span></li>
-            <li><b>1:00</b><span><strong>Cool-down</strong> Stretch &amp; log your reps</span></li>
-          </ol>
-        </div>
-        <div class="ticket__foot">
-          <span>Total <b>10:00</b></span>
-          <a class="btn btn--ink btn--sm" href="#join">Start lesson <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </section>
-
-    <!-- ================= MADE IN THE GALLI ================= -->
-    <section class="galli" id="galli" aria-labelledby="galli-title">
-      <div class="section__head section__head--wide">
-        <div>
-          <p class="kicker" data-reveal><span>04</span>Made in the galli</p>
-          <h2 class="h2" id="galli-title" data-reveal style="--d:.08s">Built from <span class="hl">the street up.</span></h2>
-        </div>
-        <p class="lede" data-reveal style="--d:.16s">Ghats at sunrise, pink walls, bazaar lights, a crew that never goes home. This is where India actually learns to play — so that's where we film.</p>
-      </div>
-
-      <div class="mosaic">
-        <figure class="tile tile--bazaar" data-reveal>
-          <img src="assets/img/galli-bazaar.jpg" alt="A busy bazaar lane at dusk with an e-rickshaw and shop lights" loading="lazy">
-          <figcaption>Bazaar <span lang="hi">बाज़ार</span></figcaption>
-        </figure>
-        <figure class="tile tile--pink" data-reveal style="--d:.06s">
-          <img src="assets/img/galli-pinkwall.jpg" alt="Kids in maroon jerseys walk past a pink wall carrying a football" loading="lazy">
-          <figcaption>Galli <span lang="hi">गली</span></figcaption>
-        </figure>
-        <figure class="tile tile--haveli" data-reveal style="--d:.12s">
-          <img src="assets/img/galli-haveli.jpg" alt="An old haveli tower against a teal evening sky" loading="lazy">
-          <figcaption>Haveli <span lang="hi">हवेली</span></figcaption>
-        </figure>
-        <figure class="tile tile--alley" data-reveal>
-          <img src="assets/img/galli-alley.jpg" alt="A group of boys sit together on the steps of a narrow alley" loading="lazy">
-          <figcaption>Toli <span lang="hi">टोली</span></figcaption>
-        </figure>
-        <figure class="tile tile--shrine" data-reveal style="--d:.06s">
-          <img src="assets/img/galli-shrine.jpg" alt="An elderly man sits at a painted shrine on the ghat steps" loading="lazy">
-          <figcaption>Ghat <span lang="hi">घाट</span></figcaption>
-        </figure>
-        <blockquote class="tile tile--quote" data-reveal style="--d:.1s">
-          <p>Every great player in India learned on a street first.</p>
-          <footer>We just put a coach on the corner.</footer>
-          <button class="btn btn--ink btn--sm" type="button" data-film-open><span class="play-ic" aria-hidden="true"></span>Watch the full film</button>
-        </blockquote>
-        <figure class="tile tile--crew" data-reveal style="--d:.16s">
-          <img src="assets/img/galli-crew.jpg" alt="The crew in Braj Sports Foundation jerseys poses on a rooftop wall" loading="lazy">
-          <figcaption>Chowk <span lang="hi">चौक</span></figcaption>
-        </figure>
-      </div>
-      <p class="galli__credit">Stills &amp; hero film: QuickLearnInSports presents <em>Lafangey Parindey</em>, with the players of Braj Sports Foundation. Thank you, Bhadrankar.</p>
-    </section>
-
-    <!-- ================= JOIN ================= -->
-    <section class="join" id="join" aria-labelledby="join-title">
-      <div class="join__bg" aria-hidden="true"><img src="assets/img/cta.jpg" alt="" loading="lazy"></div>
-      <div class="join__inner">
-        <p class="join__deva" lang="hi" data-reveal>तेरी गली इंतज़ार कर रही है</p>
-        <h2 class="h2 join__title" id="join-title" data-reveal style="--d:.08s">Your galli<br>is <span class="hl">waiting.</span></h2>
-        <p class="lede" data-reveal style="--d:.16s">Get early access and your first ten lessons free. One email when we launch — no spam, pakka.</p>
-        <form class="join__form" data-join data-reveal style="--d:.24s" novalidate>
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
-          <button class="btn btn--marigold" type="submit">Get early access <span aria-hidden="true">→</span></button>
-        </form>
-        <p class="join__msg" data-join-msg role="status" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__about">
-        <a class="brand" href="#top" aria-label="QuickLearnInSports — back to top">
-          <span class="brand__word">QuickLearnIn<b>Sports</b></span>
-          <span class="brand__deva" lang="hi" aria-hidden="true">खेल</span>
-        </a>
-        <p>10-minute sports lessons, shot on the streets of India.</p>
-      </div>
-      <nav class="footer__cols" aria-label="Footer">
-        <div>
-          <h4>Play</h4>
-          <a href="#sports">Football</a><a href="#sports">Gully Cricket</a><a href="#sports">Kabaddi</a><a href="#sports">Boxing</a>
-        </div>
-        <div>
-          <h4>About</h4>
-          <a href="#how">How it works</a><a href="#galli">The film</a><a href="#join">For coaches</a><a href="#join">For schools</a>
-        </div>
-        <div>
-          <h4>Follow</h4>
-          <a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp</a>
-        </div>
-      </nav>
+<section class="lost" id="the-lost-heroes">
+  {% include pic.html name=s.lost_heroes.image alt=s.lost_heroes.alt sizes="100vw" %}
+  <div class="lost__in wrap">
+    <p class="lab lab--n">05 / The Lost Heroes</p>
+    <h2 class="h lost__h" data-r>{{ s.lost_heroes.title_top }}<br>{{ s.lost_heroes.title_bottom }}</h2>
+    <div class="lost__row">
+      <a class="play play--l" href="https://www.youtube.com/watch?v={{ s.lost_heroes.video }}" data-yt="{{ s.lost_heroes.video }}" data-ev="teaser_play" aria-label="{{ s.lost_heroes.play_label }}">{% include play.html %}</a>
+      <p class="lab">{{ s.lost_heroes.status }}<br>{{ s.lost_heroes.status_detail }}</p>
+      <a class="lab lnk" href="{{ "/the-lost-heroes/" | relative_url }}">About the film <i aria-hidden="true">&rarr;</i></a>
     </div>
-    <p class="footer__giant" aria-hidden="true"><span>QuickLearnIn</span><span>Sports</span></p>
-    <div class="footer__base">
-      <span>© <span data-year>2026</span> QuickLearnInSports. Made on the streets of India.</span>
-      <span>Film: <em>Lafangey Parindey</em> · with Braj Sports Foundation</span>
-    </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- ================= FILM MODAL ================= -->
-  <dialog class="film" data-film aria-label="Lafangey Parindey — full film">
-    <div class="film__frame">
-      <button class="film__close" type="button" data-film-close aria-label="Close film">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <video class="film__video" controls playsinline preload="none" poster="assets/img/galli-crew.jpg">
-        <source src="assets/video/film.mp4" type="video/mp4">
-      </video>
-      <p class="film__credit">QuickLearnInSports presents <em>Lafangey Parindey</em> · with Braj Sports Foundation · Thank you, Bhadrankar</p>
+<section class="sec sec--w" id="services">
+  <div class="wrap">
+    <p class="lab lab--n">06 / What we do</p>
+    <h2 class="vh">Services</h2>
+    <div class="svcs">
+      {%- assign svs = site.services | sort: "order" -%}
+      {%- for x in svs %}
+      <article class="svc" data-r>
+        <p class="lab">{{ x.order | prepend: "0" | slice: -2, 2 }}</p>
+        <h3 class="svc__t"><a href="{{ x.url | relative_url }}">{{ x.title }}</a></h3>
+        <p class="svc__p">{{ x.line }}</p>
+        <a class="lab lnk" href="{{ "/contact/" | relative_url }}?service={{ x.slug }}" aria-label="Enquire about {{ x.title }}">Enquire <i aria-hidden="true">&rarr;</i></a>
+      </article>{% endfor %}
     </div>
-  </dialog>
-
-  <script src="main.js" defer></script>
-</body>
-</html>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- capture bimg %}src="{{ site.baseurl }}/assets/{% endcapture -%}
+{%- assign body = content | replace: 'src="/assets/', bimg | replace: "<img ", '<img loading="lazy" decoding="async" ' -%}
+{%- assign all = site.stories | sort: "date" | reverse -%}
+{%- assign nxt = all.first -%}{%- assign take = false -%}
+{%- for x in all -%}{%- if take -%}{%- assign nxt = x -%}{%- assign take = false -%}{%- endif -%}{%- if x.url == page.url -%}{%- assign take = true -%}{%- endif -%}{%- endfor -%}
+<article class="story" data-story="{{ page.title | escape }}">
+  <header class="story__top">
+    <div class="story__cover">{% include pic.html name=page.cover alt=page.cover_alt sizes="(min-width: 900px) 46vw, 100vw" loading="eager" %}</div>
+    <div class="story__head">
+      <p class="lab">{% if page.episode %}Episode {{ page.episode | prepend: "0" | slice: -2, 2 }} / {% endif %}{{ page.region }}</p>
+      <h1 class="h h--story">{{ page.title }}</h1>
+      <p class="story__who"><strong>{{ page.guest }}</strong><br>{{ page.role }}</p>
+    </div>
+  </header>
+  {%- if page.video %}
+  <div class="story__vid wrap" data-r>
+    <a class="yt yt--in" href="https://www.youtube.com/watch?v={{ page.video }}" data-yt-inline="{{ page.video }}" data-ev="podcast_play" aria-label="Play the episode with {{ page.guest | escape }}">
+      <img src="{{ page.og | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
+      <span class="play">{% include play.html %}</span><span class="lab yt__t">Full episode{% if page.duration %} / {{ page.duration }}{% endif %}</span>
+    </a>
+  </div>
+  {%- endif %}
+  <div class="prose">{{ body }}</div>
+  <div class="share wrap">
+    <p class="lab">Share</p>
+    <a class="btn" href="https://wa.me/?text={{ page.title | append: " " | append: site.url | append: site.baseurl | append: page.url | url_encode }}" target="_blank" rel="noopener" data-ev="share">WhatsApp</a>
+    <button class="btn" type="button" data-copy="{{ page.url | absolute_url }}" data-ev="share">Copy link</button>
+  </div>
+</article>
+{%- if nxt and nxt.url != page.url %}
+<a class="next" href="{{ nxt.url | relative_url }}">
+  <span class="lab">Next story</span>
+  <span class="h h--2">{{ nxt.title }}</span>
+  <span class="next__img">{% include pic.html name=nxt.cover alt="" sizes="30vw" %}</span>
+</a>
+{%- endif %}

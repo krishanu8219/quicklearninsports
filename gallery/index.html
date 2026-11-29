@@ -1,0 +1,11 @@
+---
+layout: default
+title: Gallery
+description: Football, boxing and street culture in pictures, shot in Mathura.
+permalink: /gallery/
+solid_header: true
+---
+<section class="phead wrap"><p class="lab lab--n">02 / Next Gen</p><h1 class="h h--1">Gallery</h1>
+  <div class="filt" data-filter="sport" role="group" aria-label="Filter by subject"><button type="button" class="lab" data-f="all" aria-pressed="true">All</button><button type="button" class="lab" data-f="football" aria-pressed="false">Football</button><button type="button" class="lab" data-f="boxing" aria-pressed="false">Boxing</button><button type="button" class="lab" data-f="culture" aria-pressed="false">Culture</button></div>
+</section>
+<section class="wrap pb"><div class="gal" data-items>{% for g in site.data.gallery %}<figure class="gal__i" data-sport="{{ g.sport }}" data-tile data-r>{% include pic.html name=g.image alt=g.alt sizes="(min-width: 900px) 46vw, 100vw" %}</figure>{% endfor %}</div></section>
