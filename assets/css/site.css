@@ -254,8 +254,8 @@ a:hover>.play,a:hover .play--s,.play--l:hover{transform:scale(1.06)}
 .yt{position:relative;display:block;overflow:hidden;background:var(--sf)}
 .yt img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(1) brightness(.8);transition:transform .9s var(--ez)}
 .yt__t{position:absolute;left:74px;bottom:27px;right:14px;text-shadow:0 0 12px #000}
-.yt--in .play{position:absolute;left:50%;top:50%;margin:-42px 0 0 -42px}
-.yt--in .yt__t{left:20px;bottom:18px}
+.yt--in .play{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);width:clamp(46px,6vw,92px);height:clamp(46px,6vw,92px)}
+.yt--in .yt__t{left:clamp(72px,9.4vw,142px);bottom:clamp(27px,4vw,64px)}
 .yt iframe,.lb iframe{width:100%;height:100%;border:0;display:block}
 .yt.is-on{aspect-ratio:16/9}
 .shero{position:relative;min-height:82vh;min-height:82svh;display:flex;align-items:flex-end;overflow:hidden}
