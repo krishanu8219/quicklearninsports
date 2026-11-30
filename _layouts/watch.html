@@ -8,7 +8,7 @@ layout: default
   <p class="lead">{{ page.intro }}</p>
 </section>
 <section class="wrap feat{% if f.kind == "short" %} feat--v{% endif %}{% unless page.faq %} feat--solo{% endunless %}">
-  <div class="feat__v" data-r>{% include vid.html v=f big=true %}</div>
+  <div class="feat__v">{% include vid.html v=f big=true %}</div>
   {%- if page.faq %}
   <div class="faq">
     {%- for x in page.faq %}
