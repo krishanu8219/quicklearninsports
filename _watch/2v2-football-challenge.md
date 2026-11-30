@@ -5,7 +5,7 @@ description: "Two against two, small goals and a cash prize. Every QuickLearnInS
 intro: "Two against two. Small goals. One cash prize."
 group: "Series"
 order: 1
-home: 1
+home_order: 1
 total_views: "45K"
 cover: v/jWrHH2TnvOk
 faq:

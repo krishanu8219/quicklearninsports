@@ -5,7 +5,7 @@ description: "How to receive with the foot, thigh, chest and head, and the first
 intro: "Foot, thigh, chest. Kill the ball, then move."
 group: "Skills"
 order: 3
-home: 4
+home_order: 4
 total_views: "8.7M"
 cover: v/Mv0NbTJPypc
 faq:

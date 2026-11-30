@@ -86,7 +86,7 @@ title: Home
   <p class="lab lab--n">Watch</p>
   <h2 class="vh">Watch by topic</h2>
   <div class="idx">
-    {%- assign top = site.watch | where_exp: "t", "t.home" | sort: "home" -%}
+    {%- assign top = site.watch | where_exp: "t", "t.home_order" | sort: "home_order" -%}
     {%- for tp in top %}{% include idx-row.html t=tp %}{% endfor %}
   </div>
   <a class="lab lnk idx__all" href="{{ "/watch/" | relative_url }}">All topics <i aria-hidden="true">&rarr;</i></a>

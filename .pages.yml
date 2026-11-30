@@ -45,7 +45,7 @@ content:
       - { name: intro, label: One-line intro, type: string }
       - { name: group, label: Group, type: select, options: { values: [Series, Skills, Pathways, Body and kit, Beyond football] } }
       - { name: order, label: Order, type: number }
-      - { name: home, label: "Homepage position (blank = not on homepage)", type: number }
+      - { name: home_order, label: "Homepage position (blank = not on homepage)", type: number }
       - { name: total_views, label: "Total views, e.g. 8.7M", type: string }
       - { name: cover, label: Cover, type: string }
       - { name: note, label: Small note, type: string }

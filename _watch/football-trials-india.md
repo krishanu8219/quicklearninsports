@@ -5,7 +5,7 @@ description: "How to get selected in football trials in India, where to find the
 intro: "How to find trials, and what selectors look for."
 group: "Pathways"
 order: 1
-home: 6
+home_order: 6
 total_views: "508K"
 cover: v/mpO21itGaWw
 faq:

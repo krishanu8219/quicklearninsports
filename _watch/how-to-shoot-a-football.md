@@ -5,7 +5,7 @@ description: "How to hit a power shot, a finesse shot and a knuckleball, shown o
 intro: "Power, finesse, volleys and finishing."
 group: "Skills"
 order: 1
-home: 2
+home_order: 2
 total_views: "13.7M"
 cover: v/t9VMX0xM7FU
 faq:

@@ -5,7 +5,7 @@ description: "Nivia, Adidas, Nike, Sega and Kipsta football boots compared for b
 intro: "Budget, foot shape and ground, compared."
 group: "Body and kit"
 order: 2
-home: 7
+home_order: 7
 total_views: "1.4M"
 cover: v/s0wm_9RtQuk
 note: "Videos marked Partner were made with a brand."

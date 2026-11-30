@@ -5,7 +5,7 @@ description: "Body shape, 1v1s, two against one and the offside trap: how to def
 intro: "Body shape, patience and reading the game."
 group: "Skills"
 order: 8
-home: 5
+home_order: 5
 total_views: "2.1M"
 cover: v/yMt8dym3HPc
 faq:
