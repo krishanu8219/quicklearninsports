@@ -70,6 +70,30 @@ content:
           - { name: length, label: "Length, e.g. 3:02", type: string }
           - { name: iso, label: "Length for Google, e.g. PT3M2S", type: string }
           - { name: partner, label: Partner video, type: boolean }
+      - name: guide
+        label: Written guide (leave empty for none)
+        type: object
+        fields:
+          - { name: title, label: Guide title, type: string }
+          - { name: lead, label: "Opening line", type: text }
+          - { name: updated, label: "Last checked", type: date }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: t, label: "Step title (under 6 words)", type: string }
+              - { name: p, label: "Text (Markdown)", type: text }
+              - { name: from, label: "YouTube video ID this step comes from", type: string }
+              - { name: at, label: "Second it starts at", type: number }
+              - { name: short, label: "Short to show beside it (ID from the list above)", type: string }
+          - name: sources
+            label: Outside sources
+            type: object
+            list: true
+            fields:
+              - { name: t, label: Name, type: string }
+              - { name: u, label: Link, type: string }
   - name: athletes
     label: Athletes
     type: collection

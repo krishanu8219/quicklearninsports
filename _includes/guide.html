@@ -1,0 +1,39 @@
+{%- assign g = page.guide -%}
+{%- capture base %}]({{ site.baseurl }}/{% endcapture -%}
+<section class="sec sec--w guide" id="guide">
+  <div class="wrap guide__g">
+    <header class="guide__hd">
+      <p class="lab lab--n">The guide</p>
+      <h2 class="h guide__h">{{ g.title }}</h2>
+      <p class="guide__lead">{{ g.lead }}</p>
+      <nav class="guide__nav" aria-label="In this guide"><ol>
+        {%- for s in g.steps %}<li><a href="#{{ s.t | slugify }}">{{ s.t }}</a></li>{% endfor -%}
+      </ol></nav>
+    </header>
+    <div class="guide__steps">
+      {%- for s in g.steps %}
+      {%- assign sv = nil -%}{%- if s.short -%}{%- assign sv = page.videos | where: "id", s.short | first -%}{%- endif %}
+      <section class="gs{% if sv %} gs--v{% endif %}" id="{{ s.t | slugify }}">
+        <p class="lab gs__n" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</p>
+        <div class="gs__b">
+          <h3>{{ s.t }}</h3>
+          {{ s.p | replace: "](/", base | markdownify }}
+          {%- if s.from %}{% assign mm = s.at | divided_by: 60 %}{% assign ss = s.at | modulo: 60 | prepend: "0" | slice: -2, 2 %}
+          <a class="lab lnk gs__at" href="https://www.youtube.com/watch?v={{ s.from }}&amp;t={{ s.at }}s" data-yt="{{ s.from }}" data-start="{{ s.at }}" data-ev="guide_play" aria-label="Watch: {{ s.t | escape }}, at {{ mm }}:{{ ss }}">Watch at {{ mm }}:{{ ss }} <i aria-hidden="true">&rarr;</i></a>
+          {%- endif %}
+        </div>
+        {%- if sv %}
+        <div class="gs__v">{% include vid.html v=sv %}</div>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+      <footer class="guide__ft">
+        {%- if g.sources %}
+        <p class="lab">Sources</p>
+        <ul>{% for x in g.sources %}<li><a href="{{ x.u }}" target="_blank" rel="noopener">{{ x.t }}</a></li>{% endfor %}</ul>
+        {%- endif %}
+        <p class="lab">From our own videos. Updated {{ g.updated | date: "%-d %B %Y" }}</p>
+      </footer>
+    </div>
+  </div>
+</section>

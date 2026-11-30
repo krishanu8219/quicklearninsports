@@ -110,4 +110,52 @@ videos:
     date: "2025-12-01"
     length: "0:11"
     iso: PT11S
+guide:
+  title: "Seven first touch mistakes to fix"
+  lead: "Small habits that decide whether you keep the ball."
+  updated: 2026-11-30
+  steps:
+    - t: "Stiff body when you receive"
+      p: |
+        Knees bent, on your toes, shoulders slightly down. As the ball arrives, take your foot back with it. Do not chop the foot down on top.
+      from: Mv0NbTJPypc
+      at: 9
+      short: afv9pu7oH6c
+    - t: "Head down while dribbling"
+      p: |
+        Touch, then look up. Touch, then look up. With your eyes on the ball you miss the pass, the run, and the scout's attention.
+      from: Mv0NbTJPypc
+      at: 51
+    - t: "Standing flat-footed"
+      p: |
+        The ball comes suddenly and you cannot turn. Stay on your toes for the whole match, even when the ball is far away.
+      from: Mv0NbTJPypc
+      at: 85
+    - t: "Stopping the ball under you"
+      p: |
+        Kill it under your feet and you need a second touch to get it out. By then a defender is there. Push the first touch forward or to the side, so the next touch can be a pass or a dribble.
+      from: Mv0NbTJPypc
+      at: 135
+      short: _M66nCEj1To
+    - t: "No shoulder check"
+      p: |
+        Look over your shoulder once before you receive, so you know where the pressure is. Look up once before you pass.
+      from: Mv0NbTJPypc
+      at: 177
+    - t: "Ignoring the weak foot"
+      p: |
+        Train it as much as the strong one. You need it to pass, cross, receive and shoot, and a trial will show if you cannot.
+      from: Mv0NbTJPypc
+      at: 219
+      short: ZG-aPLWdsU0
+    - t: "Waiting for the ball"
+      p: |
+        Stand still and ask for it to feet, and a defender gets there first. Move to the ball, and run on to a through ball.
+      from: Mv0NbTJPypc
+      at: 263
+    - t: "Practise on a wall"
+      p: |
+        Pass, receive, turn, repeat. Our trials video says the more you do it, the better your chances, because selectors judge your first touch straight away. Read [how to get selected](/watch/football-trials-india/#guide).
+      from: mpO21itGaWw
+      at: 84
 ---

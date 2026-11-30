@@ -95,4 +95,52 @@ videos:
     date: "2025-10-22"
     length: "0:11"
     iso: PT11S
+guide:
+  title: "How to hit a power shot"
+  lead: "Five steps, whatever your build. And when to take the power off."
+  updated: 2026-11-30
+  steps:
+    - t: "Approach from an angle"
+      p: |
+        Never run straight at the ball. Come from a slight angle so your hips can open. A straight run-up keeps them closed.
+      from: t9VMX0xM7FU
+      at: 10
+    - t: "Load the last step"
+      p: |
+        The step before you plant is the one most beginners miss. Take it, stay stable, and let the force load into your hip. Then plant and strike.
+      from: t9VMX0xM7FU
+      at: 35
+    - t: "Plant beside the ball"
+      p: |
+        Put your standing foot to the side of the ball with a little distance. Too close and the strike loses balance, power or both.
+      from: t9VMX0xM7FU
+      at: 85
+    - t: "Strike the centre with your laces"
+      p: |
+        Hit the middle of the ball. Use your laces, with the foot turned slightly to the side instead of straight on. Keep the ankle tight.
+      from: t9VMX0xM7FU
+      at: 61
+      short: ciOXbzjEE2k
+    - t: "Power comes from the hip"
+      p: |
+        Not the thigh. Not the ankle. Force goes from the ground into the hip, then through the hamstring, calf and ankle into the ball.
+      from: t9VMX0xM7FU
+      at: 95
+    - t: "Know when to place it"
+      p: |
+        Elite players often take a little power off and place it. Plant, open up, and use the inside of the foot. The ball curves, the accuracy goes up, and the keeper has less chance. Wingers and midfielders get this chance most.
+      from: t9VMX0xM7FU
+      at: 126
+      short: vGaN3_QId7o
+    - t: "Fix your shot"
+      p: |
+        | If this happens | Check this |
+        |---|---|
+        | No power | Are you loading the hip on the last step? |
+        | You feel off balance | Is your standing foot too close? |
+        | Your hips feel stuck | Are you running straight at the ball? |
+        | The keeper keeps saving it | Would placement beat power here? |
+    - t: "Take it to a trial"
+      p: |
+        A striker is judged on finishing: corners and side netting. Read [how to get selected in a football trial](/watch/football-trials-india/#guide).
 ---

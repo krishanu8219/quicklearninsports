@@ -98,4 +98,56 @@ videos:
     date: "2026-10-31"
     length: "0:14"
     iso: PT14S
+guide:
+  title: "How to defend"
+  lead: "An average defender thinks about winning the ball. A good one reads the game and blocks the danger."
+  updated: 2026-11-30
+  steps:
+    - t: "Stand diagonally"
+      p: |
+        Never square. Stand side-on with your knees bent so you can turn left or right at the same speed.
+      from: yMt8dym3HPc
+      at: 45
+      short: MIqsQFzy0VU
+    - t: "Stay on your toes and wait"
+      p: |
+        Let the attacker move first. Until then, keep backing up and do nothing else.
+      from: yMt8dym3HPc
+      at: 66
+    - t: "Scan, then block the pass"
+      p: |
+        When their midfielder has the ball, do not just watch your player. Look at the options: a ball to the wing, a through ball, a pass to feet. Block the line before the pass is made, and go to the ball as it leaves the foot.
+      from: yMt8dym3HPc
+      at: 85
+    - t: "Show them outside"
+      p: |
+        Give space on the outside and never on the inside. Move back with the attacker and keep them away from any angle to shoot.
+      from: yMt8dym3HPc
+      at: 139
+      short: b8Jbv1_FOxA
+    - t: "Do not commit"
+      p: |
+        If you have to tackle, something already went wrong. Commit early and you get beaten, and then they are in the danger area. Guide them wide instead.
+      from: yMt8dym3HPc
+      at: 173
+    - t: "Block the shot"
+      p: |
+        Going in with your legs apart leaves a gap, and the ball goes through it. Bend your knees as they shoot and close the space.
+      from: yMt8dym3HPc
+      at: 193
+    - t: "Two against one"
+      p: |
+        Run straight at the ball and one pass beats you. Move towards one attacker while you block the pass to the other. Leave the outside open. They go wide, or they put it out of play, and you win either way.
+      from: yMt8dym3HPc
+      at: 220
+    - t: "Set the offside trap"
+      p: |
+        Hold one line with your centre backs and full backs, and talk to them. When a runner goes, step forward together. If one of you stands still, the trap is off.
+      from: yMt8dym3HPc
+      at: 271
+    - t: "Keep talking"
+      p: |
+        Coaches notice a silent centre back, and it counts against you. Our Durand Cup video lists 1v1s and communication as the checks for a centre back. See [football trials](/watch/football-trials-india/#guide).
+      from: YNrRm3m6H1w
+      at: 146
 ---

@@ -19,6 +19,10 @@ Edit `_data/settings.yml` (headline, intro, stats, Lost Heroes line, links). Jou
 
 Watch topics → pick one → add its YouTube ID, title and kind. The picture comes from YouTube until a prepared thumbnail is added. `docs/channel-map.csv` lists all 1,105 videos by niche (29 Nov 2026).
 
+## Write or update a guide
+
+Watch topics → pick one → Written guide. Each step needs a title and a few short lines. Add the YouTube ID and the second it starts at, and the step gets a "Watch at 1:24" link. Set "Last checked" whenever you re-check fees, dates or prices. Recheck the trials guide at the start of each season (IKF fee and birth years, AIFF rules).
+
 ## Black and white, or colour
 
 Upload photos in colour. The site shows them in black and white, and the Colour button in the header switches every photo and the film to colour. The visitor's choice is remembered.

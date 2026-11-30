@@ -9,7 +9,7 @@
 <link rel="canonical" href="{{ page.url | replace: "index.html", "" | absolute_url }}">
 <meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:type" content="{% if page.collection == "stories" %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page.collection == "stories" or page.guide %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ full | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ page.url | replace: "index.html", "" | absolute_url }}">
@@ -40,6 +40,9 @@
 {%- endif %}
 {%- if page.collection == "watch" %}
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":{{ page.seo_title | jsonify }},"description":{{ desc | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"mainEntity":{"@type":"ItemList","itemListElement":[{% assign n = 0 %}{% for x in page.videos %}{% if x.date %}{% assign n = n | plus: 1 %}{% if n > 1 %},{% endif %}{% assign key = "v/" | append: x.id %}{% assign im = site.data.images[key] %}{"@type":"ListItem","position":{{ n }},"item":{"@type":"VideoObject","name":{{ x.title | jsonify }},"description":{{ desc | jsonify }},"thumbnailUrl":[{{ "/assets/img/" | append: key | append: "-" | append: im.ow | append: ".jpg" | absolute_url | jsonify }}],"uploadDate":"{{ x.date }}T00:00:00+05:30"{% if x.iso %},"duration":"{{ x.iso }}"{% endif %},"embedUrl":"https://www.youtube.com/embed/{{ x.id }}"}}{% endif %}{% endfor %}]}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Watch","item":{{ "/watch/" | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}{% if page.faq %},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for x in page.faq %}{% unless forloop.first %},{% endunless %}{"@type":"Question","name":{{ x.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ x.a | jsonify }}}}{% endfor %}]}{% endif %}]</script>
+{%- endif %}
+{%- if page.guide %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.guide.title | jsonify }},"description":{{ desc | jsonify }},"image":[{{ og | jsonify }}],"datePublished":"2026-11-30","dateModified":"{{ page.guide.updated | date: "%Y-%m-%d" }}","author":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }}},"publisher":{"@type":"Organization","name":{{ site.title | jsonify }}},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}{% if page.guide.sources %},"citation":[{% for x in page.guide.sources %}{% unless forloop.first %},{% endunless %}{{ x.u | jsonify }}{% endfor %}]{% endif %}}</script>
 {%- endif %}
 {%- if page.film_schema %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"The Lost Heroes","description":{{ desc | jsonify }},"thumbnailUrl":[{{ og | jsonify }}],"uploadDate":"2022-12-11T00:00:00+05:30","duration":"PT15M58S","embedUrl":"https://www.youtube-nocookie.com/embed/{{ site.data.settings.lost_heroes.video }}"}</script>

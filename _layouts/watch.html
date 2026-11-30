@@ -6,6 +6,9 @@ layout: default
   <p class="lab lab--n"><a href="{{ "/watch/" | relative_url }}">Watch</a> / {{ page.group }}</p>
   <h1 class="h h--1">{{ page.title }}</h1>
   <p class="lead">{{ page.intro }}</p>
+  {%- if page.guide %}
+  <a class="lab lnk phead__g" href="#guide">Read the guide <i aria-hidden="true">&darr;</i></a>
+  {%- endif %}
 </section>
 <section class="wrap feat{% if f.kind == "short" %} feat--v{% endif %}{% unless page.faq %} feat--solo{% endunless %}">
   <div class="feat__v">{% include vid.html v=f big=true %}</div>
@@ -17,13 +20,18 @@ layout: default
   </div>
   {%- endif %}
 </section>
+{%- assign used = "" -%}
+{%- if page.guide %}
+{% include guide.html %}
+{%- for s in page.guide.steps -%}{%- if s.short -%}{%- assign used = used | append: s.short | append: " " -%}{%- endif -%}{%- endfor -%}
+{%- endif %}
 {%- assign longs = page.videos | where: "kind", "video" -%}
 {%- assign shorts = page.videos | where: "kind", "short" -%}
 {%- if longs.size > 1 or f.kind == "short" and longs.size > 0 %}
-<section class="wrap pb vgrid">{% for v in page.videos %}{% if v.kind == "video" and v.id != f.id %}{% include vid.html v=v %}{% endif %}{% endfor %}</section>
+<section class="wrap pb vgrid{% if page.guide %} pt{% endif %}">{% for v in page.videos %}{% if v.kind == "video" and v.id != f.id %}{% include vid.html v=v %}{% endif %}{% endfor %}</section>
 {%- endif %}
 {%- if shorts.size > 1 or f.kind == "video" and shorts.size > 0 %}
-<section class="wrap pb sgrid">{% for v in page.videos %}{% if v.kind == "short" and v.id != f.id %}{% include vid.html v=v %}{% endif %}{% endfor %}</section>
+<section class="wrap pb sgrid{% if page.guide and longs.size < 2 %} pt{% endif %}">{% for v in page.videos %}{% if v.kind == "short" and v.id != f.id %}{% unless used contains v.id %}{% include vid.html v=v %}{% endunless %}{% endif %}{% endfor %}</section>
 {%- endif %}
 {%- if page.note %}<p class="lab wrap pb note">{{ page.note }}</p>{% endif %}
 <section class="sec sec--w"><div class="wrap">
