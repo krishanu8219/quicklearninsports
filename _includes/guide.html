@@ -1,5 +1,5 @@
 {%- assign g = page.guide -%}
-{%- capture base %}]({{ site.baseurl }}/{% endcapture -%}
+{%- capture guide_link %}]({{ site.baseurl }}/{% endcapture -%}
 <section class="sec sec--w guide" id="guide">
   <div class="wrap guide__g">
     <header class="guide__hd">
@@ -17,7 +17,7 @@
         <p class="lab gs__n" aria-hidden="true">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</p>
         <div class="gs__b">
           <h3>{{ s.t }}</h3>
-          {{ s.p | replace: "](/", base | markdownify }}
+          {{ s.p | replace: "](/", guide_link | markdownify }}
           {%- if s.from %}{% assign mm = s.at | divided_by: 60 %}{% assign ss = s.at | modulo: 60 | prepend: "0" | slice: -2, 2 %}
           <a class="lab lnk gs__at" href="https://www.youtube.com/watch?v={{ s.from }}&amp;t={{ s.at }}s" data-yt="{{ s.from }}" data-start="{{ s.at }}" data-ev="guide_play" aria-label="Watch: {{ s.t | escape }}, at {{ mm }}:{{ ss }}">Watch at {{ mm }}:{{ ss }} <i aria-hidden="true">&rarr;</i></a>
           {%- endif %}
