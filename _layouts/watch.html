@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign f = page.videos.first -%}
+<section class="phead wrap">
+  <p class="lab lab--n"><a href="{{ "/watch/" | relative_url }}">Watch</a> / {{ page.group }}</p>
+  <h1 class="h h--1">{{ page.title }}</h1>
+  <p class="lead">{{ page.intro }}</p>
+</section>
+<section class="wrap feat{% if f.kind == "short" %} feat--v{% endif %}{% unless page.faq %} feat--solo{% endunless %}">
+  <div class="feat__v" data-r>{% include vid.html v=f big=true %}</div>
+  {%- if page.faq %}
+  <div class="faq">
+    {%- for x in page.faq %}
+    <div data-r><h2>{{ x.q }}</h2><p>{{ x.a }}</p></div>{% endfor %}
+    <p class="lab faq__s">From the video{% if page.faq_source contains " and " or page.faq_source contains "," %}s{% endif %}: {{ page.faq_source }}</p>
+  </div>
+  {%- endif %}
+</section>
+{%- assign longs = page.videos | where: "kind", "video" -%}
+{%- assign shorts = page.videos | where: "kind", "short" -%}
+{%- if longs.size > 1 or f.kind == "short" and longs.size > 0 %}
+<section class="wrap pb vgrid">{% for v in page.videos %}{% if v.kind == "video" and v.id != f.id %}{% include vid.html v=v %}{% endif %}{% endfor %}</section>
+{%- endif %}
+{%- if shorts.size > 1 or f.kind == "video" and shorts.size > 0 %}
+<section class="wrap pb sgrid">{% for v in page.videos %}{% if v.kind == "short" and v.id != f.id %}{% include vid.html v=v %}{% endif %}{% endfor %}</section>
+{%- endif %}
+{%- if page.note %}<p class="lab wrap pb note">{{ page.note }}</p>{% endif %}
+<section class="sec sec--w"><div class="wrap">
+  <p class="lab lab--n">More in {{ page.group }}</p>
+  <nav class="more" aria-label="More topics">{%- assign sib = site.watch | where: "group", page.group | sort: "order" -%}{%- for t in sib -%}{%- if t.url != page.url %}<a class="h" href="{{ t.url | relative_url }}">{{ t.title }}</a>{% endif -%}{%- endfor %}<a class="h" href="{{ "/watch/" | relative_url }}">All topics</a></nav>
+</div></section>

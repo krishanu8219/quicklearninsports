@@ -216,10 +216,11 @@
     return f;
   };
   const lb = $('#lightbox'), lbf = $('[data-lb-frame]'), lbl = $('[data-lb-link]');
-  const openBox = (id, start) => {
+  const openBox = (id, start, vert) => {
     if (!lb.showModal) return false;
+    lbf.classList.toggle('is-vert', !!vert);
     lbf.replaceChildren(embed(id, start));
-    lbl.href = `https://www.youtube.com/watch?v=${id}`;
+    lbl.href = vert ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
     boxOpen = true; music.duck(true); if (window.__qlsVideo) window.__qlsVideo();
     lb.showModal();
     document.body.style.overflow = 'hidden';
@@ -235,7 +236,7 @@
     const a = e.target.closest('[data-ev]');
     if (a) ev(a.dataset.ev, { link_url: a.href || a.dataset.copy || '' });
     const y = e.target.closest('[data-yt]');
-    if (y && !(e.metaKey || e.ctrlKey || e.shiftKey)) { if (openBox(y.dataset.yt, y.dataset.start)) e.preventDefault(); return; }
+    if (y && !(e.metaKey || e.ctrlKey || e.shiftKey)) { if (openBox(y.dataset.yt, y.dataset.start, 'vert' in y.dataset)) e.preventDefault(); return; }
     const i = e.target.closest('[data-yt-inline]');
     if (i && !i.classList.contains('is-on') && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
       e.preventDefault();

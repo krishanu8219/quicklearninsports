@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+{%- for p in site.watch %}
+<url><loc>{{ p.url | absolute_url }}</loc>{% for v in p.videos limit: 20 %}{% if v.date %}{% assign key = "v/" | append: v.id %}{% assign im = site.data.images[key] %}
+<video:video><video:thumbnail_loc>{{ "/assets/img/" | append: key | append: "-" | append: im.ow | append: ".jpg" | absolute_url }}</video:thumbnail_loc><video:title>{{ v.title | xml_escape }}</video:title><video:description>{{ p.description | xml_escape }}</video:description><video:player_loc>https://www.youtube.com/embed/{{ v.id }}</video:player_loc><video:publication_date>{{ v.date }}</video:publication_date></video:video>{% endif %}{% endfor %}</url>
+{%- endfor %}
+</urlset>

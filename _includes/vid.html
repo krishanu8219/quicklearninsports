@@ -1,0 +1,11 @@
+{%- assign v = include.v -%}
+{%- assign key = "v/" | append: v.id -%}
+<a class="vid{% if v.kind == "short" %} vid--s{% endif %}" href="https://www.youtube.com/{% if v.kind == "short" %}shorts/{{ v.id }}{% else %}watch?v={{ v.id }}{% endif %}" data-yt="{{ v.id }}"{% if v.kind == "short" %} data-vert{% endif %} data-ev="watch_play"{% unless include.big %} data-r{% endunless %}>
+  <span class="vid__img">
+  {%- if site.data.images[key] -%}
+    {%- if include.big -%}{%- include pic.html name=key alt=v.title sizes="(min-width: 900px) 60vw, 100vw" loading="eager" -%}{%- else -%}{%- include pic.html name=key alt=v.title sizes="(min-width: 900px) 30vw, 46vw" -%}{%- endif -%}
+  {%- else -%}<img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="{{ v.title | escape }}" loading="lazy" decoding="async">{%- endif -%}
+  <span class="play{% unless include.big %} play--s{% endunless %}">{% include play.html %}</span></span>
+  <span class="vid__t">{{ v.title }}</span>
+  <span class="lab vid__m">{% if v.views %}{{ v.views }} views{% endif %}{% if v.views and v.length and v.kind == "video" %} / {% endif %}{% if v.length and v.kind == "video" %}{{ v.length }}{% endif %}{% if v.partner %} / Partner{% endif %}</span>
+</a>

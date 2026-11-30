@@ -82,6 +82,16 @@ title: Home
   </div>
 </section>
 
+<section class="sec wrap" id="watch">
+  <p class="lab lab--n">Watch</p>
+  <h2 class="vh">Watch by topic</h2>
+  <div class="idx">
+    {%- assign top = site.watch | where_exp: "t", "t.home" | sort: "home" -%}
+    {%- for tp in top %}{% include idx-row.html t=tp %}{% endfor %}
+  </div>
+  <a class="lab lnk idx__all" href="{{ "/watch/" | relative_url }}">All topics <i aria-hidden="true">&rarr;</i></a>
+</section>
+
 <section class="lost" id="the-lost-heroes">
   {% include pic.html name=s.lost_heroes.image alt=s.lost_heroes.alt sizes="100vw" %}
   <div class="lost__in wrap">

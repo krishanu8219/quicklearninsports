@@ -15,6 +15,10 @@ Without Pages CMS: copy any file in `_stories/` on github.com, change it and com
 
 Edit `_data/settings.yml` (headline, intro, stats, Lost Heroes line, links). Journey cards are in `_data/journeys.yml`, gallery photos in `_data/gallery.yml`.
 
+## Add a video to a topic
+
+Watch topics → pick one → add its YouTube ID, title and kind. The picture comes from YouTube until a prepared thumbnail is added. `docs/channel-map.csv` lists all 1,105 videos by niche (29 Nov 2026).
+
 ## Black and white, or colour
 
 Upload photos in colour. The site shows them in black and white, and the Colour button in the header switches every photo and the film to colour. The visitor's choice is remembered.

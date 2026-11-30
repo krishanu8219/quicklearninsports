@@ -22,6 +22,9 @@ collections:
   services:
     output: true
     permalink: /services/:name/
+  watch:
+    output: true
+    permalink: /watch/:name/
   athletes:
     output: false
 
@@ -30,6 +33,8 @@ defaults:
     values: { layout: story }
   - scope: { path: "", type: services }
     values: { layout: service }
+  - scope: { path: "", type: watch }
+    values: { layout: watch, solid_header: true }
 
 plugins:
   - jekyll-sitemap

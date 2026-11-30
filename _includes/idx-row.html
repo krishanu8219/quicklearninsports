@@ -1,0 +1,2 @@
+{%- assign t = include.t -%}
+<a class="idx__r" href="{{ t.url | relative_url }}" data-r><span class="h idx__t">{{ t.title }}</span><span class="lab idx__m">{{ t.videos.size }} videos{% if t.total_views contains "M" %} / {{ t.total_views }} views{% endif %}</span><span class="idx__img" aria-hidden="true">{% include pic.html name=t.cover alt="" sizes="260px" %}</span></a>

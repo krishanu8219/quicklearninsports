@@ -8,6 +8,8 @@ Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll
 | --- | --- |
 | `index.html` | Home: hero, culture, 01 to 06 |
 | `_stories/`, `_athletes/`, `_services/` | Content the team edits |
+| `_watch/` | Topic pages for search, built from the YouTube channel. Answers come from the channel's own videos |
+| `docs/channel-map.csv` | Every channel video by niche, with views on 29 Nov 2026 |
 | `_data/settings.yml`, `journeys.yml`, `gallery.yml` | Homepage text, stats, cards, photos |
 | `_data/images.json` | Sizes of the prepared images (`_includes/pic.html` uses it) |
 | `assets/css/site.css`, `assets/js/site.js` | All styles and behaviour |

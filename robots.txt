@@ -5,3 +5,4 @@ sitemap: false
 User-agent: *
 Allow: /
 Sitemap: {{ "/sitemap.xml" | absolute_url }}
+Sitemap: {{ "/video-sitemap.xml" | absolute_url }}

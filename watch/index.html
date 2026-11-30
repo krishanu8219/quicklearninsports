@@ -1,0 +1,14 @@
+---
+layout: default
+title: Watch
+seo_title: "Football Skills, Trials and 2v2 Challenges"
+description: Football skills, trials advice, 2v2 challenges, films and podcasts from the QuickLearnInSports YouTube channel, sorted by topic.
+permalink: /watch/
+solid_header: true
+---
+{%- assign groups = "Series,Skills,Pathways,Body and kit,Beyond football" | split: "," -%}
+<section class="phead wrap"><h1 class="h h--1">Watch</h1></section>
+{%- for g in groups %}
+{%- assign ts = site.watch | where: "group", g | sort: "order" %}
+<section class="wrap wg"><h2 class="lab">{{ g }}</h2><div class="idx">{% for t in ts %}{% include idx-row.html t=t %}{% endfor %}</div></section>
+{%- endfor %}
