@@ -14,8 +14,8 @@ culture:
   words: ["We", "build", "sports", "culture"]
 next_gen:
   - label: "Football"
-    image: next-football
-    alt: "Player dribbling a white ball across a dry Mathura ground"
+    image: n-mist-2
+    alt: "Player cutting across a dusty ground in low sun"
     link: /gallery/?sport=football
   - label: "Boxing"
     image: next-boxing

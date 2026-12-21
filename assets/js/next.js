@@ -91,6 +91,10 @@
   }
   $$('[data-kick]').forEach((b) => b.addEventListener('click', () => { if (ball) { vy = 2.5 + Math.random() * 0.7; hop = Math.max(hop, 0.001); spin = 7 + Math.random() * 5; } }));
 
+  /* photos that wait off to the side never count as near the screen, so fetch them once their section is close */
+  const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; }); } }), { rootMargin: '120% 0px' });
+  [K.track, K.trials, K.cards].forEach((e) => near.observe(e));
+
   /* ---------- player cards ---------- */
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
   $$('[data-radar]').forEach((svg) => { // six ratings on a hexagon, the same shape as a panel of the ball

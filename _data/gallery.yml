@@ -1,3 +1,17 @@
+- { sport: football, image: n-mist-3, alt: "Three players chase a ball on a dusty ground, seen from behind" }
+- { sport: football, image: n-night, alt: "Player in a cap striking a ball under floodlights" }
+- { sport: football, image: n-header, alt: "Player balancing a ball on the head at sunset" }
+- { sport: football, image: n-dust, alt: "Two players race for a ball on bare ground" }
+- { sport: culture,  image: n-mist-5, alt: "Players hold up new shirts with Hindi names and numbers" }
+- { sport: football, image: n-heel, alt: "Player in mid-air back-heeling a ball" }
+- { sport: football, image: n-juggle, alt: "Player in orange keeping a ball up on a dry ground" }
+- { sport: culture,  image: n-mist-6, alt: "Team in a high five, Hindi names on the shirts" }
+- { sport: football, image: n-six, alt: "Three players in numbered bibs watch a high ball" }
+- { sport: culture,  image: n-river, alt: "Four players in Braj Sports Foundation shirts cleaning a river bank" }
+- { sport: football, image: n-school, alt: "Schoolboy in uniform running with a red ball" }
+- { sport: football, image: n-crossbar, alt: "Player sitting on top of a goal, playing a ball with one foot" }
+- { sport: football, image: n-duel, alt: "Two players chase the ball in training" }
+- { sport: football, image: n-rainbow, alt: "Player heading a ball under a rainbow" }
 - { sport: football, image: gal-football-1, alt: "Low view of a player pushing a white ball across a dry ground" }
 - { sport: culture,  image: gal-culture-1, alt: "Old clock tower between two dark buildings at dusk" }
 - { sport: boxing,   image: gal-boxing-1, alt: "Boxer with gloves raised beside a heavy bag" }

@@ -136,9 +136,10 @@
   .k-kick{top:62%}
   .k-say h2{font-size:min(25.5vw,19svh);max-width:4.2em}
   .k-city p{font-size:min(16.6vw,10.4svh)}
-  .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.12}
+  .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.32}
   .k-trials__h{font-size:41vw;top:88px}
-  .k-trials__six{height:78%;left:-3%;right:-3%}
+  .k-trials__six{height:74%;left:-3%;right:-3%;bottom:72px}
+  .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}
   .k-shot--lo{margin-top:5svh}
   .k-track__row{padding-top:104px}
