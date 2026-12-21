@@ -66,15 +66,15 @@
     const a = prog(K.say), b = prog(K.city); tp = prog(K.track);
     if (ball) opening();
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
-    if (!ball) city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
+    if (!mini) city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
     row.style.transform = `translate3d(${-tp * run}px,0,0)`;
     par.forEach((p) => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) p.style.transform = `translate3d(0,${(r.top / H) * H * +p.dataset.par * -1}px,0)`; });
   };
 
   /* ---------- trials: the ball drops, the player volleys it, it goes in. Real time, not scroll. ---------- */
   const kicker = $('[data-kicker]'), kickImg = $('img', kicker), g0 = 11.7, FR = 24;
-  const FRAMES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // the swing back is the step after the kick, played in reverse
-  const HIT = 11 / FR, FLY = 0.62;
+  const FRAMES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 19, 20, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // the swing back is the step after the kick, played in reverse; 19 and 20 are in-betweens
+  const HIT = 13 / FR, FLY = 0.62;
   const wide = () => W >= 768, goalAt = () => (wide() ? { x: 1.05, w: 3.6, z: -4.5, a: 0.5 } : { x: -0.3, w: 2.4, z: -9, a: 0.42 });
   const fromGoal = (G, x, y, z) => ({ x: G.x + x * Math.cos(G.a) - z * Math.sin(G.a), y, z: G.z + x * Math.sin(G.a) + z * Math.cos(G.a) });
   const bounce = (h, t) => { let tf = Math.sqrt((2 * h) / g0); if (t < tf) return h - 0.5 * g0 * t * t; t -= tf; let v = g0 * tf * 0.42; for (let i = 0; i < 4; i++) { const d = (2 * v) / g0; if (t < d) return v * t - 0.5 * g0 * t * t; t -= d; v *= 0.42; } return 0; };
@@ -116,7 +116,7 @@
   const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
   const layPath = () => {
     const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
-    const xl = Math.max(9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 9 : 20, end = px(settled()), top = rest();
+    const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(settled()), top = rest();
     const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
     sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
     A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.16, r], [xr, gap, gap - H * 0.62, r], [xl, gap, gap - H * 0.38, r], [xl, C.t, C.t - H * 0.66, r], [xr, C.t, C.t - H * 0.42, r], [xr, D.b - 18, D.b - H * 0.68, r], [word.left + word.width / 2, D.b - 18, D.b - H * 0.44, r]];
@@ -134,12 +134,13 @@
   const chalk = (k, len) => { const l = lines[k]; if (l && l.was !== len) { l.was = len; l.e.style.strokeDashoffset = (l.all - len).toFixed(1); } };
   const M0 = { x: 0, y: 0, rx: 0.4, rz: 0, on: false, sig: '' };
   const follow = () => { // where the ball is between the big scenes
+    if (!mini || !lines.length) return;
     const y = scrollY; let p = null;
     if (y <= sOut) { chalk(0, 0); chalk(1, 0); }
     const cb = K.city.getBoundingClientRect(), n = city.length, prg = clamp(-cb.top / Math.max(1, cb.height - H)), t0 = 0.03, dt = 0.078;
     const land = (i) => { const r = city[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.09 }; };
     if (y > sOut && y < sLand) {
-      const big = W < 768 ? 15 : 27, lastA = A[A.length - 1][2], cityS = y + cb.top; // scroll at which the cities pin
+      const big = W < 768 ? 18 : 28, lastA = A[A.length - 1][2], cityS = y + cb.top; // scroll at which the cities pin
       if (y < lastA) { p = along(A, y); p.y -= y; chalk(0, lines[0].L[p.i - 1] + (lines[0].L[p.i] - lines[0].L[p.i - 1]) * p.t); }
       else if (y < cityS + t0 * (cb.height - H)) { // falls onto the first city
         const k = clamp((y - lastA) / (cityS + t0 * (cb.height - H) - lastA)), a = A[A.length - 1], q = land(0), R = mix(a[3], big, k); chalk(0, lines[0].all);
