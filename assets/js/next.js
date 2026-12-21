@@ -29,6 +29,7 @@
       to = sets[0].map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, h: r.height }; });
     }
     if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); }
+    if (ball) layPath();
   };
   const say = $$('[data-kw]', K.say), city = $$('[data-kw]', K.city), par = $$('[data-par]');
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
@@ -65,56 +66,111 @@
     const a = prog(K.say), b = prog(K.city); tp = prog(K.track);
     if (ball) opening();
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
-    city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
+    if (!ball) city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
     row.style.transform = `translate3d(${-tp * run}px,0,0)`;
     par.forEach((p) => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) p.style.transform = `translate3d(0,${(r.top / H) * H * +p.dataset.par * -1}px,0)`; });
   };
 
-  /* between the big scenes the ball keeps you company down the right edge */
-  const edge = (from, len) => {
-    const r = W < 768 ? 12 : 24, k = H * 0.25, p = clamp(-from / Math.max(1, len - H * 1.1)), inn = ease(clamp(-from / k)), out = ease(clamp((H * 1.1 - (from + len)) / (H * 0.1)));
-    const y = mix(H * 0.17, H * 0.87, p);
-    return { x: W - (W < 768 ? 13 : 31) + (1 - inn * (1 - out)) * r * 3.2, y, r, f: 0, d: 1, rz: -y / r, on: true, snap: true, edge: true };
-  };
-  /* one shot: roll to the player, strike, top corner, net */
-  const kicker = $('[data-kicker]'), leg = $('[data-leg]');
-  const shot = (from) => {
-    const b = K.goal.getBoundingClientRect(), dy = b.top > 0 ? b.top : Math.min(0, b.bottom - H), g = prog(K.goal), e = ease(clamp((H - b.top) / H * 0.8 + g * 2.4));
-    const kw = kicker.offsetWidth, kh = kicker.offsetHeight, u = (px) => (px * 2) / H, rp = kh * 0.0657;
-    const bx = kicker.offsetLeft + kw * 0.408, by = kicker.offsetTop + kh * 0.89; // where the ball lay in the photo
-    const uy = 1 - u(by), D = 1.32 / (TILT - FOV * uy + u(rp) * FOV), narrow = W < 768;
-    const goal = narrow ? [-1.36, 2.6, -4.5, 1] : [0.95, 3.6, -4.5, 1];
+  /* ---------- trials: the ball drops, the player volleys it, it goes in. Real time, not scroll. ---------- */
+  const kicker = $('[data-kicker]'), kickImg = $('img', kicker), g0 = 11.7, FR = 24;
+  const FRAMES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // the swing back is the step after the kick, played in reverse
+  const HIT = 11 / FR, FLY = 0.62;
+  const wide = () => W >= 768, goalAt = () => (wide() ? { x: 1.05, w: 3.6, z: -4.5, a: 0.5 } : { x: -0.72, w: 2.5, z: -4.5, a: 0.42 });
+  const fromGoal = (G, x, y, z) => ({ x: G.x + x * Math.cos(G.a) - z * Math.sin(G.a), y, z: G.z + x * Math.sin(G.a) + z * Math.cos(G.a) });
+  const bounce = (h, t) => { let tf = Math.sqrt((2 * h) / g0); if (t < tf) return h - 0.5 * g0 * t * t; t -= tf; let v = g0 * tf * 0.42; for (let i = 0; i < 4; i++) { const d = (2 * v) / g0; if (t < d) return v * t - 0.5 * g0 * t * t; t -= d; v *= 0.42; } return 0; };
+  const px = (w) => { const d = CAM - w.z; return { x: W / 2 + (w.x / d / FOV) * (H / 2), y: H / 2 - (((w.y - CY) / d + TILT) / FOV) * (H / 2), r: (w.r / d / FOV) * (H / 2) }; };
+  const HX = 1.55, HY = 1.0, RB = 0.2; // where it hits the net, in the goal's own space
+  const netZ = (y) => -(2.1 + (0.95 - 2.1) * ((y + 1) / 2.9));
+  const settled = () => { const G = goalAt(); return { ...fromGoal(G, HX, -1 + RB, netZ(-1 + RB) + RB + 0.32), r: RB }; };
+  let clock = null, busy = false;
+  const shot = (from, now) => {
+    const b = K.goal.getBoundingClientRect(), dy = b.top > 0 ? b.top : Math.min(0, b.bottom - H), G = goalAt();
+    if (b.top > H * 0.55) clock = null; else if (clock === null && b.top <= H * 0.12) clock = now;
+    if (scrollY > sOut && clock !== null) clock = Math.min(clock, now - 9000); // gone past: the goal has been scored
+    const T = clock === null ? -1 : (now - clock) / 1000; busy = T >= 0 && T < 3.2;
+    const kw = kicker.offsetWidth, kh = kicker.offsetHeight, kx = kicker.offsetLeft, ky = kicker.offsetTop, u = (p) => (p * 2) / H;
+    const D = 1.32 / (TILT - FOV * (1 - u(ky + kh * 0.993))); // how far away the feet are
     const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
-    const P0 = at(mix(from.x, bx, e), mix(from.y, by + dy, e), mix(from.r, rp, e)), q = clamp((g - 0.34) / 0.27), f = 1 - Math.pow(1 - q, 1.7);
-    const hx = goal[0] + goal[1] - (narrow ? 0.62 : 0.85), hy = 1.12, r = mix(P0.r, 0.2, f);
-    const give = q < 1 ? 0 : g < 0.65 ? ease((g - 0.61) / 0.04) : mix(1, 0.12, ease(clamp((g - 0.69) / 0.15)));
-    const back = goal[2] - mix(2.1, 0.95, (hy + 1) / 2.9) + r;
-    let w = { x: mix(P0.x, hx, f) + Math.sin(f * Math.PI) * (narrow ? 0.15 : 0.55), y: mix(P0.y, hy, f) + Math.sin(f * Math.PI) * 0.75, z: mix(P0.z, back, f) - give * 0.8, r };
-    const drop = clamp((g - 0.685) / 0.2); // slides down the net and settles
-    if (drop > 0) { const h = drop < 0.62 ? 1 - Math.pow(drop / 0.62, 2) : 0.16 * Math.sin(((drop - 0.62) / 0.38) * Math.PI); w.y = -1 + r + (hy + 1 - r) * h; w.z += 0.35 * drop; }
-    const turn = g < 0.28 ? mix(0, -13, ease(clamp((g - 0.1) / 0.18))) : g < 0.35 ? mix(-13, 66, Math.pow((g - 0.28) / 0.07, 1.6)) : mix(66, 84, ease(clamp((g - 0.35) / 0.08))) - 40 * ease(clamp((g - 0.45) / 0.2));
-    leg.style.transform = `rotate(${turn.toFixed(2)}deg)`; kicker.style.transform = `rotate(${(-1.6 * clamp((g - 0.12) / 0.16) + 3.4 * ease(clamp((g - 0.28) / 0.1))).toFixed(2)}deg)`; kicker.style.transformOrigin = '26% 97%';
-    K.goal.classList.toggle('is-goal', g > 0.61);
-    return { world: w, goal, net: [hx, hy - 1.6 * clamp(drop / 0.62) * (give > 0.12 ? 1 : 0.9), give * 0.95], oy: -(dy * 2) / H, rx: -f * 15 - drop * 3, rz: (from.x - mix(from.x, bx, e)) / from.r, f: 1, on: true, snap: true };
+    const P0 = at(kx + kw * 0.866, ky + kh * 0.682 + dy, kh * 0.0622), up = 0.5 * g0 * HIT * HIT;
+    const e = clamp((H - b.top) / (H * 0.88)), L = at(from.x, from.y, from.r); let w, give = 0, spinX = 0;
+    if (T < 0) { const k = ease(e); w = { x: mix(L.x, P0.x, k), y: mix(L.y, P0.y + up, k) + Math.sin(k * Math.PI) * 0.35, z: P0.z, r: mix(L.r, P0.r, k) }; spinX = -k * 2; }
+    else if (T < HIT) { w = { ...P0, y: P0.y + up - 0.5 * g0 * T * T }; spinX = -2 - T * 3; }
+    else {
+      const q = clamp((T - HIT) / FLY), f = 1 - Math.pow(1 - q, 1.25), v = T - HIT - FLY;
+      if (v > 0) give = v < 0.07 ? v / 0.07 : v < 0.16 ? 1 : 0.1 + 0.9 * Math.exp(-(v - 0.16) * 5) * Math.cos((v - 0.16) * 7);
+      const h = v > 0.2 ? -1 + RB + bounce(HY + 1 - RB, v - 0.2) : HY, out = ease(clamp((v - 0.2) / 0.7));
+      const P1 = fromGoal(G, HX, h, mix(netZ(HY), netZ(-1 + RB) + 0.32, out) + RB - give * 0.62 * (1 - out));
+      w = q < 1 ? { x: mix(P0.x, P1.x, f), y: mix(P0.y, HY, f) + Math.sin(q * Math.PI) * 0.5, z: mix(P0.z, P1.z, f), r: mix(P0.r, RB, f) } : { ...P1, r: RB };
+      spinX = -4 - f * 14 - out * 3;
+    }
+    const i = T < 0 ? 0 : Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
+    kickImg.style.transform = `translate3d(${(-(n % 7) * 100) / 7}%,${(-Math.floor(n / 7) * 100) / 3}%,0)`;
+    K.goal.classList.toggle('is-goal', T > HIT + FLY);
+    return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, rx: spinX, rz: 0, f: 1, on: true, snap: true, gone: scrollY > sOut };
   };
-  const target = () => {
+
+  /* ---------- the path: out of the net, between the photos and cards, over the cities, past the stories, onto the centre spot ---------- */
+  const svg = $('[data-path]'), mc = $('[data-mini]');
+  const mini = ball && window.QLSBall(mc, { strict: true, scale: Math.min(devicePixelRatio || 1, 2) });
+  let A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [];
+  const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
+  const layPath = () => {
+    const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
+    const xl = Math.max(9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 9 : 20, end = px(settled()), top = rest();
+    const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
+    sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
+    A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.16, r], [xr, gap, gap - H * 0.62, r], [xl, gap, gap - H * 0.38, r], [xl, C.t, C.t - H * 0.66, r], [xr, C.t, C.t - H * 0.42, r], [xr, D.b - 18, D.b - H * 0.68, r], [word.left + word.width / 2, D.b - 18, D.b - H * 0.44, r]];
+    Z = [[xr, S.t - H * 0.52, S.t - H, r], [xr, V.t, V.t - H * 0.6, r], [xl, V.t, V.t - H * 0.36, r], [xl, yS, yS - H * 0.68, r], [W / 2, yS, yS - H * 0.46, r], [W / 2, E.t + top.y, sLand, top.r]];
+    [A, Z].forEach((P) => { for (let i = 1; i < P.length; i++) P[i][2] = Math.max(P[i][2], P[i - 1][2] + 24); }); sLand = Z[5][2];
+    svg.style.height = `${E.t}px`; svg.replaceChildren(); lines = [];
+    const NS = 'http://www.w3.org/2000/svg', mk = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
+    const df = mk('defs', {}, svg); ['a', 'b'].forEach((id, k) => { const g = mk('linearGradient', { id: `k-ink-${id}`, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: V.t, y2: V.t + 1 }, df); mk('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': k ? 0.9 : 0.2 }, g); mk('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': k ? 1 : 0.22 }, g); });
+    [A, Z.slice(0, 5)].forEach((P) => { // a faint line shows the way, chalk is laid behind the ball
+      const Q = P === A ? P : [[P[0][0], S.t, 0], ...P.slice(1)], pts = Q.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), L = [0]; for (let i = 1; i < Q.length; i++) L.push(L[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]));
+      mk('polyline', { points: pts, stroke: 'url(#k-ink-a)' }, svg); const e = mk('polyline', { points: pts, stroke: 'url(#k-ink-b)' }, svg); const all = L[L.length - 1]; e.style.strokeDasharray = `${all} ${all}`; lines.push({ e, L, all, P: Q });
+    });
+  };
+  const along = (P, y) => { let i = 1; while (i < P.length - 1 && y > P[i][2]) i++; const a = P[i - 1], b = P[i], t = clamp((y - a[2]) / (b[2] - a[2])); return { i, t, x: mix(a[0], b[0], t), y: mix(a[1], b[1], t), r: mix(a[3], b[3], t) }; };
+  const chalk = (k, len) => { const l = lines[k]; if (l && l.was !== len) { l.was = len; l.e.style.strokeDashoffset = (l.all - len).toFixed(1); } };
+  const M0 = { x: 0, y: 0, rx: 0.4, rz: 0, on: false, sig: '' };
+  const follow = () => { // where the ball is between the big scenes
+    const y = scrollY; let p = null;
+    if (y <= sOut) { chalk(0, 0); chalk(1, 0); }
+    const cb = K.city.getBoundingClientRect(), n = city.length, prg = clamp(-cb.top / Math.max(1, cb.height - H)), t0 = 0.03, dt = 0.078;
+    const land = (i) => { const r = city[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.09 }; };
+    if (y > sOut && y < sLand) {
+      const big = W < 768 ? 15 : 27, lastA = A[A.length - 1][2], cityS = y + cb.top; // scroll at which the cities pin
+      if (y < lastA) { p = along(A, y); p.y -= y; chalk(0, lines[0].L[p.i - 1] + (lines[0].L[p.i] - lines[0].L[p.i - 1]) * p.t); }
+      else if (y < cityS + t0 * (cb.height - H)) { // falls onto the first city
+        const k = clamp((y - lastA) / (cityS + t0 * (cb.height - H) - lastA)), a = A[A.length - 1], q = land(0), R = mix(a[3], big, k); chalk(0, lines[0].all);
+        p = { x: mix(a[0], q.x, k), y: mix(a[1] - y, q.y - R, k * k), r: R };
+      } else if (prg < t0 + dt * (n - 1)) { const f = (prg - t0) / dt, i = Math.floor(f), t = f - i, a = land(i), b = land(i + 1); p = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - big - Math.sin(t * Math.PI) * H * 0.115, r: big }; }
+      else if (y < Z[0][2]) { const t = clamp((prg - t0 - dt * (n - 1)) / (1 - t0 - dt * (n - 1))), a = land(n - 1); p = { x: mix(a.x, Z[0][0], t), y: mix(a.y - big, Z[0][1] - Z[0][2], t) - Math.sin(t * Math.PI) * H * 0.14, r: mix(big, Z[0][3], t) }; }
+      else {
+        const q = along(Z, y); p = q; if (q.i === 5) { const k = q.t * q.t; p.y = mix(Z[4][1], Z[5][1], k); p.r = mix(Z[4][3], Z[5][3], k); }
+        const l = lines[1]; let len = l.all; if (q.i < 5) { const a = l.P[q.i - 1], b = l.P[q.i]; len = l.L[q.i - 1] + Math.abs(q.x - a[0]) + Math.max(0, p.y - a[1]) * (a[0] === b[0] ? 1 : 0); } chalk(1, Math.min(l.all, len)); p.y -= y;
+      }
+    } else if (y >= sLand) { chalk(0, lines[0].all); chalk(1, lines[1].all); }
+    const at = Math.floor((prg - t0) / dt + 1e-6); city.forEach((w, i) => { w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); });
+    if (!p) { if (M0.on) { M0.on = false; mc.style.visibility = 'hidden'; } return; }
+    const side = (p.r * 2) / 0.86, sig = `${p.x.toFixed(1)},${p.y.toFixed(1)},${p.r.toFixed(1)}`;
+    if (sig === M0.sig && M0.on) return; M0.sig = sig;
+    if (M0.on) { M0.rz -= (p.x - M0.x) / p.r; M0.rx += (p.y + y - M0.y) / p.r; } M0.x = p.x; M0.y = p.y + y;
+    mc.style.width = mc.style.height = `${side.toFixed(1)}px`; mc.style.transform = `translate3d(${(p.x - side / 2).toFixed(1)}px,${(p.y - side / 2).toFixed(1)}px,0)`;
+    mini.draw({ x: 0, y: CY - TILT * CAM, z: 0, r: 0.81 * FOV * CAM, ox: 0, oy: 0, rx: M0.rx, ry: 0.9, rz: M0.rz, floor: 0, lit: 1, mx: 0, my: 0, t: 1, glow: 1 });
+    if (!M0.on) { M0.on = true; mc.style.visibility = 'visible'; }
+  };
+  const target = (now) => {
     const narrow = W < 768, hero = { ...rest(), f: 1, d: 1 };
     const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0, d: 0.075 };
-    const ct = { x: narrow ? W * 0.72 : W * 0.8, y: H * 0.52, r: narrow ? W * 0.3 : Math.min(H * 0.27, W * 0.17), f: 0, d: 0.075 };
     const lr = narrow ? 24 : clamp(H * 0.05, 30, 48), pad = narrow ? 20 : 64, ly = H * (narrow ? 0.91 : 0.938) - 3;
     const len = W - 2 * pad - 2 * lr, line = (p) => ({ x: pad + lr + p * len, y: ly - lr, r: lr, f: 0, d: 1 });
     const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = K.end.getBoundingClientRect().top;
-    if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0 };
+    if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0, rev: scrollY >= sLand ? 1 : 0 };
     const top = (el) => el.getBoundingClientRect().top;
-    if (top(K.stories) <= 0) return edge(top(K.stories), et - top(K.stories));
-    const ci = top(K.city), tr = top(K.trials);
-    if (ci < H) { // the big ball rolls in from the right for the cities
-      const x = mix(W + ct.r * 1.3, ct.x, ease(clamp((H - ci) / H)));
-      return { ...ct, x, rz: (ct.x - x) / ct.r, on: true, snap: ci > 0 };
-    }
-    if (tr <= 0) return edge(tr, ci - tr);
-    if (top(K.goal) < H) return shot(line(1));
+    if (top(K.trials) <= 0) return { on: false }; // the small ball is on its path
+    if (top(K.goal) < H) return shot(line(1), now);
     if (hp < 1) { // black panels first, then the film plays in the white ones, then leather
       const rev = hp < 0.8 ? 0.45 * span(0.48, 0.58) : 0.45 + 0.55 * span(0.8, 0.95);
       return { ...hero, f: ease(span(0.28, 0.5)), rev, hole: rev < 1 ? hole : null, on: hp > 0.28, snap: true, rz: 0 };
@@ -130,16 +186,15 @@
     requestAnimationFrame(step);
     if (document.hidden || ($('#lightbox') || {}).open) { last = 0; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, raw = last ? now - last : 16; last = now;
-    const g = target();
+    follow(); const g = target(now);
     if (!g.on) { if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
     if (!live) { live = true; canvas.style.visibility = ''; }
     const moved = Math.abs(scrollY - was); was = scrollY;
-    const idle = moved < 0.5 && !vy && !hop && Math.abs(spin) < 0.05;
+    const idle = !(g.world && busy) && moved < 0.5 && !vy && !hop && Math.abs(spin) < 0.05;
     skip = !skip; if (idle && skip && !first) return; // half rate when nothing moves
-    if (stage.classList.contains('is-edge') !== !!g.edge) stage.classList.toggle('is-edge', !!g.edge);
     if (g.world) { // the goal scene works in real 3D positions
       const w = g.world; cur.ry += dt * 0.1;
-      ball.draw({ ...w, ox: 0, oy: g.oy, rx: 0.35 + g.rx, ry: cur.ry, rz: g.rz, floor: 1, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, dim: 1, goal: g.goal, net: g.net });
+      ball.draw({ ...w, ox: 0, oy: g.oy, rx: 0.35 + g.rx, ry: cur.ry, rz: g.rz, floor: 1, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, dim: 1, goal: g.goal, yaw: g.yaw, net: g.net, rev: g.gone ? 0 : 1 });
       hop = vy = 0; if (first) { first = false; stage.classList.add('on'); } return;
     }
     const k = first || g.snap || moved > H ? 1 : 1 - Math.exp(-dt * 13);
@@ -158,6 +213,7 @@
   const all = () => { measure(); page(); };
   all(); addEventListener('resize', all); addEventListener('load', all);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  if (ball && window.ResizeObserver) { let h = 0; new ResizeObserver(() => { const n = document.documentElement.scrollHeight; if (Math.abs(n - h) > 2) { h = n; layPath(); } }).observe(document.body); }
   let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; page(); }); } }, { passive: true });
   if (ball) {
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { m.x = (e.clientX / W) * 2 - 1; m.y = 1 - (e.clientY / H) * 2; } }, { passive: true });
@@ -169,9 +225,8 @@
   /* photos that wait off to the side never count as near the screen, so fetch them once their section is close */
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; }); } }), { rootMargin: '120% 0px' });
   [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
-  addEventListener('load', () => $$('.k-kicker img, .k-trials__six').forEach((i) => { i.loading = 'eager'; })); // the shot needs its player ready
-  const parts = $$('img', kicker); let got = 0; // show the player only when body and leg have both arrived
-  parts.forEach((i) => { const ok = () => { if (++got === parts.length) kicker.classList.add('is-ready'); }; if (i.complete && i.naturalWidth) ok(); else i.addEventListener('load', ok, { once: true }); });
+  addEventListener('load', () => { kickImg.loading = 'eager'; }); // the shot needs its player ready
+  const ready = () => kickImg.decode().catch(() => {}).then(() => kicker.classList.add('is-ready')); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
 
   /* ---------- player cards ---------- */
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };

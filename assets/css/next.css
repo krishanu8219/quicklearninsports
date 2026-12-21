@@ -1,7 +1,6 @@
 /* Preview homepage. Black, white and one accent: the yellow of a referee's card. */
 :root{--k:#ffd21f}
 .k{background:#000}
-.k-stage.is-edge{z-index:4}
 .k-stage{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .k-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .btn--k{background:var(--k);border-color:var(--k);color:#000}
@@ -70,16 +69,27 @@
 .k-shot figcaption{position:absolute;left:-.04em;bottom:-.36em;font-size:clamp(64px,8vw,132px);line-height:1;color:var(--k);letter-spacing:-.02em}
 .k-line{position:absolute;left:0;right:0;bottom:calc(6.2svh);height:3px;background:#fff;opacity:.9;-webkit-mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px);mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px)}
 
-/* one shot: a photo player, a 3D ball, a 3D goal */
+/* trials open with a goal: the player is cut out of the film, the ball and goal are 3D */
+.k-anchor{display:block;position:relative;top:-1px}
 .k-goal{position:relative;display:none}
-.k-live .k-goal{display:block;height:330vh;height:330svh}
+.k-live .k-goal{display:block;height:215vh;height:215svh}
+.k-live .k-trials__top{display:none}
+.k-live .k-trials__g{padding-top:var(--sec)}
 .k-lay--word{z-index:0;background:#000}
-.k-lay--word .h{color:#5f5f5f;transition:color .3s}
-.is-goal .k-lay--word .h{color:var(--k)}
-.k-kicker{position:absolute;left:21%;top:21svh;height:66svh;aspect-ratio:672/1100;filter:var(--tone);opacity:0;transition:filter .8s,opacity .3s;-webkit-box-reflect:below -1.2svh linear-gradient(transparent 62%,rgba(0,0,0,.24))}
+.k-lay--word .k-hero__h{font-size:min(35vw,41svh);color:#5f5f5f;transition:color .3s}
+.is-goal .k-lay--word .k-hero__h{color:var(--k)}
+.k-kicker{position:absolute;left:15%;bottom:11svh;height:62svh;aspect-ratio:355/691;overflow:hidden;filter:var(--tone);opacity:0;transition:filter .8s,opacity .3s;-webkit-box-reflect:below -.4svh linear-gradient(transparent 66%,rgba(0,0,0,.22))}
 .k-kicker.is-ready{opacity:1}
-.k-kicker img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.k-kicker [data-leg]{transform-origin:48.25% 59.79%;will-change:transform}
+.k-kicker img{position:absolute;left:0;top:0;width:700%;height:300%;max-width:none;will-change:transform}
+.k-goal__cta{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,56px);display:grid;gap:16px;justify-items:end;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ez)}
+.is-goal .k-goal__cta,.k-goal__cta:focus-within{opacity:1;transform:none;transition-delay:.55s}
+
+/* the ball's path between the big scenes */
+.k-mini{position:fixed;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;will-change:transform}
+.k-path{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:visible}
+.k-path polyline{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.k-city [data-kw]{transition:color .2s}
+.js .k-city [data-kw].now{color:var(--k)}
 
 /* trials: the player stands in front of the word */
 .k-trials,.k-cards,.k-st,.k-svc{position:relative;z-index:2;background:#000}
@@ -169,7 +179,9 @@
   .k-city p{font-size:min(16.6vw,9.4svh)}
   .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.42}
   .k-trials__h{font-size:41vw;top:88px}
-  .k-kicker{left:3%;top:39svh;height:49svh}
+  .k-lay--word .k-hero__h{font-size:min(35vw,24svh)}
+  .k-kicker{left:2%;bottom:23svh;height:44svh}
+  .k-goal__cta{left:var(--pad);right:var(--pad);justify-items:stretch;gap:12px;bottom:3svh}
   .k-trials__six{height:66%;left:-3%;right:-3%;bottom:112px}
   .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0;gap:14px;justify-items:stretch}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}

@@ -5,7 +5,7 @@
 precision highp float;
 uniform vec2 uRes; uniform vec2 uOff; uniform vec3 uBall; uniform float uRad; uniform mat3 uRot;
 uniform float uFloor; uniform float uLit; uniform vec2 uMouse; uniform float uT; uniform vec3 uAcc; uniform float uGlow; uniform float uDim; uniform float uRev; uniform vec3 uHole;
-uniform vec4 uGoal; uniform vec3 uNet; /* goal: centre x, half width, z, on. net: where the ball hits, how far it gives */
+uniform vec4 uGoal; uniform vec2 uYaw; uniform vec3 uNet; /* goal: centre x, half width, z, on. net: where the ball hits, how far it gives */
 float gPent,gSeam,gFace;
 const float PH=1.618033988749895;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -74,20 +74,22 @@ float hit(vec3 ro,vec3 rd,vec3 c,float r,out float edge){
 vec2 bar(vec3 ro,vec3 rd,vec3 a,vec3 b){vec3 u=b-a,w=a-ro;float A=dot(u,u),B=dot(u,rd);
   float s=clamp((B*dot(rd,w)-dot(u,w))/max(A-B*B,1e-4),0.,1.);float t=dot(rd,w)+B*s;return vec2(t,length(w+u*s-rd*t));}
 const float GT=1.9; const float GR=.075;
-vec2 frame(vec3 ro,vec3 rd){vec3 l=vec3(uGoal.x-uGoal.y,-1.,uGoal.z),r=vec3(uGoal.x+uGoal.y,-1.,uGoal.z),h=vec3(0.,GT+1.,0.);
+/* the goal is worked out in its own space, so it can face the player */
+vec3 G(vec3 v){return vec3(v.x*uYaw.x+v.z*uYaw.y,v.y,-v.x*uYaw.y+v.z*uYaw.x);}
+vec2 frame(vec3 ro,vec3 rd){vec3 l=vec3(-uGoal.y,-1.,0.),r=vec3(uGoal.y,-1.,0.),h=vec3(0.,GT+1.,0.);
   vec2 a=bar(ro,rd,l,l+h),b=bar(ro,rd,r,r+h),c=bar(ro,rd,l+h,r+h);if(b.y<a.y)a=b;if(c.y<a.y)a=c;return a;}
 float cord(float x,float w){float f=abs(fract(x/.21+.5)-.5)*.21,t=.0085;return smoothstep(t+w,max(t-w,0.),f)*min(1.,t*1.9/w);}
-float netZ(vec2 p){vec2 d=p-uNet.xy;return uGoal.z-mix(2.1,.95,clamp((p.y+1.)/(GT+1.),0.,1.))-uNet.z*exp(-dot(d,d)*.9);}
+float netZ(vec2 p){vec2 d=p-uNet.xy;return -mix(2.1,.95,clamp((p.y+1.)/(GT+1.),0.,1.))-uNet.z*exp(-dot(d,d)*.9);}
 float net(vec3 ro,vec3 rd){
-  float t=(uGoal.z-1.5-ro.z)/rd.z,n=0.,k=.72/uRes.y; vec2 p=vec2(0.);
+  float t=(-1.5-ro.z)/rd.z,n=0.,k=.72/uRes.y; vec2 p=vec2(0.);
   for(int i=0;i<5;i++){p=ro.xy+rd.xy*t;t=(netZ(p)-ro.z)/rd.z;}
-  float x0=uGoal.x-uGoal.y,x1=uGoal.x+uGoal.y;
+  float x0=-uGoal.y,x1=uGoal.y;
   if(p.x>x0&&p.x<x1&&p.y>-1.&&p.y<GT){vec2 d=p-uNet.xy;float g=exp(-dot(d,d)*.9)*uNet.z;p-=d*g*.22;float w=t*k;
     n=max(cord(p.x-x0,w),cord(p.y+1.,w))*(.5+.45*min(g*1.6,1.));}
   for(int i=0;i<2;i++){float x=i==0?x0:x1;float s=(x-ro.x)/rd.x;vec3 q=ro+rd*s;
-    if(s>0.&&q.y>-1.&&q.y<GT&&q.z<uGoal.z&&q.z>netZ(vec2(x,q.y))){float w=s*k*2.2;n=max(n,max(cord(q.z-uGoal.z,w),cord(q.y+1.,s*k))*.34);}}
+    if(s>0.&&q.y>-1.&&q.y<GT&&q.z<0.&&q.z>netZ(vec2(x,q.y))){float w=s*k*2.2;n=max(n,max(cord(q.z,w),cord(q.y+1.,s*k))*.34);}}
   float s=(GT-ro.y)/rd.y;vec3 q=ro+rd*s;
-  if(s>0.&&q.x>x0&&q.x<x1&&q.z<uGoal.z&&q.z>uGoal.z-.95)n=max(n,max(cord(q.x-x0,s*k),cord(q.z-uGoal.z,s*k*3.))*.3);
+  if(s>0.&&q.x>x0&&q.x<x1&&q.z<0.&&q.z>-.95)n=max(n,max(cord(q.x-x0,s*k),cord(q.z,s*k*3.))*.3);
   return n;}
 void main(){
   vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y-uOff;
@@ -107,7 +109,7 @@ void main(){
     vec2 dd=p.xz-uBall.xz; float hgt=max(uBall.y-uRad-fy,0.);
     float pool=exp(-dot(dd,dd)*.13); g+=vec3(.028)*pool*uLit;
     float line;
-    if(uGoal.w>.5){vec2 q=vec2(abs(p.x-uGoal.x),p.z-uGoal.z);float lw=max(.05,t*.0016); /* goal line, six-yard box, penalty spot */
+    if(uGoal.w>.5){vec3 lp=G(p-vec3(uGoal.x,0.,uGoal.z));vec2 q=vec2(abs(lp.x),lp.z);float lw=max(.05,t*.0016); /* goal line, six-yard box, penalty spot */
       line=smoothstep(lw,lw*.5,abs(q.y))+smoothstep(lw,lw*.5,abs(q.x-uGoal.y-1.9))*step(0.,q.y)*step(q.y,2.7)+smoothstep(lw,lw*.5,abs(q.y-2.7))*step(q.x,uGoal.y+1.9);
       line=min(line,1.)*(1.+.9*smoothstep(9.,3.,length(q)));}
     else line=smoothstep(.055,.035,abs(length(p.xz-vec2(0.,-1.2))-2.9))+smoothstep(.055,.035,abs(p.z+1.2));
@@ -115,7 +117,7 @@ void main(){
     float sh=smoothstep(uRad*(1.15+hgt*.5),uRad*.1,length(dd+vec2(-.12,.1)*hgt)); g*=1.-sh*.93/(1.+hgt*1.4)*min(uRev*3.,1.);
     vec3 rc=env(rr)*.9; float ed; float th=hit(p+vec3(0.,.001,0.),rr,uBall,uRad,ed);
     if(th>0.&&uRev>0.){vec3 q=p+rr*th; rc=mix(rc,shade(q,normalize(q-uBall),rr,uRad),min(uRev*1.6,1.));}
-    if(uGoal.w>.5){vec2 b=frame(p,rr);if(b.x>0.)rc+=vec3(.75)*smoothstep(GR*1.7,GR*.4,b.y)*smoothstep(0.,.3,b.x);}
+    if(uGoal.w>.5){vec2 b=frame(G(p-vec3(uGoal.x,0.,uGoal.z)),G(rr));if(b.x>0.)rc+=vec3(.75)*smoothstep(GR*1.7,GR*.4,b.y)*smoothstep(0.,.3,b.x);}
     col=(g+rc*f)*far*(.3+.7*smoothstep(-1.,-.42,uv.y)); al=smoothstep(26.,9.,t);
   }
   /* floodlight haze */
@@ -132,8 +134,8 @@ void main(){
     S=gPent>.5?vec4(T,1.):vec4(mix(T*.13,T,fill),max(mix(min(.04+1.05*edge,1.),1.,fill),1.-gSeam));
     S*=show*cov;}
   if(uGoal.w>.5){
-    float tb=t>0.?t:1e3; float a=net(ro,rd)*uFloor; F=vec4(vec3(.92),1.)*a+F*(1.-a);
-    vec2 b=frame(ro,rd); float pw=b.x*.36/uRes.y*1.6,c=smoothstep(GR+pw,GR-pw,b.y)*uFloor*step(0.,b.x),e=clamp(b.y/GR,0.,1.);
+    float tb=t>0.?t:1e3; vec3 lo=G(ro-vec3(uGoal.x,0.,uGoal.z)),ld=G(rd); float a=net(lo,ld)*uFloor; F=vec4(vec3(.92),1.)*a+F*(1.-a);
+    vec2 b=frame(lo,ld); float pw=b.x*.36/uRes.y*1.6,c=smoothstep(GR+pw,GR-pw,b.y)*uFloor*step(0.,b.x),e=clamp(b.y/GR,0.,1.);
     vec4 P=vec4(vec3(.98-.62*e*e),1.)*c;
     if(b.x>tb){F=P+F*(1.-P.a);F=S+F*(1.-S.a);}else{F=S+F*(1.-S.a);F=P+F*(1.-P.a);}
     gl_FragColor=F;
@@ -151,7 +153,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim', 'uRev', 'uHole', 'uGoal', 'uNet'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim', 'uRev', 'uHole', 'uGoal', 'uYaw', 'uNet'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
     let scale = opt.scale || 1;
     const size = () => {
       const w = Math.max(2, Math.round(canvas.clientWidth * scale)), h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -173,7 +175,7 @@ void main(){
         gl.uniform1f(U.uFloor, s.floor); gl.uniform1f(U.uLit, s.lit); gl.uniform2f(U.uMouse, s.mx, s.my);
         gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow); gl.uniform1f(U.uDim, s.dim === undefined ? 1 : s.dim); gl.uniform1f(U.uRev, s.rev === undefined ? 1 : s.rev);
         const o = s.hole || [0, 0, 0]; gl.uniform3f(U.uHole, o[0], o[1], o[2]);
-        const q = s.goal || [0, 1, -5, 0], w = s.net || [0, 0, 0]; gl.uniform4f(U.uGoal, q[0], q[1], q[2], q[3]); gl.uniform3f(U.uNet, w[0], w[1], w[2]);
+        const q = s.goal || [0, 1, -5, 0], w = s.net || [0, 0, 0]; gl.uniform4f(U.uGoal, q[0], q[1], q[2], q[3]); gl.uniform3f(U.uNet, w[0], w[1], w[2]); gl.uniform2f(U.uYaw, Math.cos(s.yaw || 0), Math.sin(s.yaw || 0));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };

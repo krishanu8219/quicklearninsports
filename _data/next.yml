@@ -1,14 +1,16 @@
-# Text for the preview homepage (/next/).
+# Text for the preview homepage (/next/). The headlines read as one story, from top to bottom:
+# India plays. We build sports culture. It starts on a Sunday. Trials. Now you know their names.
+# Ten cities. One game. Every ground has a story. Help the next one play. Your turn.
 what: "Films. Podcasts. Football trials."
-players: "Know their names"
+players: "Now you know their names"
 players_note: "Tap a card. Yellow ones are samples until the coaches send real ratings."
 cities_title: "Ten cities. One game."   # change the number if the list below changes
-stories: ["Stories from", "every corner"]
-work: ["Work", "with us"]
-work_for: "For brands, clubs and parents."
+stories: ["Every ground", "has a story"]
+work: ["Help the next", "one play"]
+work_for: "Work with us: brands, clubs and parents."
 cities: [Mathura, Delhi, Jaipur, Banaras, Patna, Ranchi, Gorakhpur, Pune, Mumbai, Chandigarh]
 morning:
-  title: "One Sunday morning"
+  title: "It starts on a Sunday"
   line: "No stadium needed."
   date: "18 January 2026"
   shots:
@@ -18,11 +20,10 @@ morning:
     - { t: "09:33", image: n-mist-4, alt: "Players stretching on the ground around a football pitch" }
     - { t: "09:44", image: n-mist-5, alt: "Players hold up new shirts with Hindi names and numbers", wide: true }
     - { t: "10:44", image: n-mist-6, alt: "Team in a high five, Hindi names on the shirts" }
-goal:
-  words: [One, shot]
-  alt: "Player in a number 10 shirt, seen from behind, striking a ball at the goal"
 trials:
+  title: "Trials"
   line: "Turn up. Get seen."
+  kick_alt: "Player in a number 7 shirt volleying the ball into the goal"
   place: "Gorakhpur trials"
   date: "26 April 2026"
   shots:
