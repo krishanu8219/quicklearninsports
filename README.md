@@ -9,7 +9,7 @@ Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll
 | `index.html` | Home: hero, culture, 01 to 06 |
 | `_stories/`, `_athletes/`, `_services/` | Content the team edits |
 | `_watch/` | Topic pages for search, built from the YouTube channel. Answers come from the channel's own videos |
-| `next/`, `_data/next.yml`, `_data/players.yml`, `assets/js/ball.js`, `next.js`, `assets/css/next.css` | Preview of the new homepage at `/next/` (noindex): opens on the film, which closes into a 3D football; a player shoots it into a 3D goal; one accent colour, player cards |
+| `next/`, `_data/next.yml`, `_data/players.yml`, `assets/js/ball.js`, `next.js`, `assets/css/next.css` | Preview of the new homepage at `/next/` (noindex): opens on the film, which closes into a 3D football; a player from the film volleys it into a 3D goal; the ball then follows one path to the end of the page; one accent colour, player cards |
 | `docs/channel-map.csv` | Every channel video by niche, with views on 29 Nov 2026 |
 | `_data/settings.yml`, `journeys.yml`, `gallery.yml` | Homepage text, stats, cards, photos |
 | `_data/images.json` | Sizes of the prepared images (`_includes/pic.html` uses it) |

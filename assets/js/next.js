@@ -75,7 +75,7 @@
   const kicker = $('[data-kicker]'), kickImg = $('img', kicker), g0 = 11.7, FR = 24;
   const FRAMES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // the swing back is the step after the kick, played in reverse
   const HIT = 11 / FR, FLY = 0.62;
-  const wide = () => W >= 768, goalAt = () => (wide() ? { x: 1.05, w: 3.6, z: -4.5, a: 0.5 } : { x: -0.72, w: 2.5, z: -4.5, a: 0.42 });
+  const wide = () => W >= 768, goalAt = () => (wide() ? { x: 1.05, w: 3.6, z: -4.5, a: 0.5 } : { x: -0.3, w: 2.4, z: -9, a: 0.42 });
   const fromGoal = (G, x, y, z) => ({ x: G.x + x * Math.cos(G.a) - z * Math.sin(G.a), y, z: G.z + x * Math.sin(G.a) + z * Math.cos(G.a) });
   const bounce = (h, t) => { let tf = Math.sqrt((2 * h) / g0); if (t < tf) return h - 0.5 * g0 * t * t; t -= tf; let v = g0 * tf * 0.42; for (let i = 0; i < 4; i++) { const d = (2 * v) / g0; if (t < d) return v * t - 0.5 * g0 * t * t; t -= d; v *= 0.42; } return 0; };
   const px = (w) => { const d = CAM - w.z; return { x: W / 2 + (w.x / d / FOV) * (H / 2), y: H / 2 - (((w.y - CY) / d + TILT) / FOV) * (H / 2), r: (w.r / d / FOV) * (H / 2) }; };

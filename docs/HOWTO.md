@@ -35,7 +35,9 @@ Edit `_data/players.yml`. Yellow cards are club players, white cards are para at
 - For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough.
 - A new photo needs its background removed and saved as `assets/img/cut/<name>.webp`, with its size in `_data/images.json`.
 
-City names, timestamps, "One shot" and the trials text are in `_data/next.yml`. If you change the number of cities, change "Ten cities" too. The times come from the photo files.
+All headlines are in `_data/next.yml` and read as one story from top to bottom, so change them together. City names and timestamps are there too. If you change the number of cities, change "Ten cities" too. The times come from the photo files.
+
+The kick in Trials is 19 frames of the film `final.mp4` (33.0 to 33.75 s), cut out and packed in `assets/img/cut/kick.webp`, 7 across and 3 down.
 
 ## Black and white, or colour
 
