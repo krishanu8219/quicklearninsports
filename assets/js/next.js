@@ -26,7 +26,7 @@
   const page = () => { // everything on the page that follows the scroll, apart from the ball
     if (reduce) return;
     const a = prog(K.say), b = prog(K.city); tp = prog(K.track);
-    const o = 1 - clamp((scrollY / H - 0.04) / 0.2); heroRow.style.opacity = o; heroRow.style.visibility = o ? '' : 'hidden'; // gone before the ball reaches it
+    const o = 1 - clamp((scrollY / H - 0.01) / (W < 768 ? 0.07 : 0.2)); heroRow.style.opacity = o; heroRow.style.visibility = o ? '' : 'hidden'; // gone before the ball reaches it
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
     city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
     row.style.transform = `translate3d(${-tp * run}px,0,0)`;
