@@ -1,7 +1,15 @@
 # Text for the preview homepage (/next/).
+what: "Films. Podcasts. Football trials."
+players: "Know their names"
+players_note: "Tap a card. Yellow ones are samples until the coaches send real ratings."
+cities_title: "Ten cities. One game."   # change the number if the list below changes
+stories: ["Stories from", "every corner"]
+work: ["Work", "with us"]
+work_for: "For brands, clubs and parents."
 cities: [Mathura, Delhi, Jaipur, Banaras, Patna, Ranchi, Gorakhpur, Pune, Mumbai, Chandigarh]
 morning:
   title: "One Sunday morning"
+  line: "No stadium needed."
   date: "18 January 2026"
   shots:
     - { t: "09:03", image: n-mist-1, alt: "Player in a number 10 shirt strikes a ball on a misty ground" }
@@ -11,6 +19,7 @@ morning:
     - { t: "09:44", image: n-mist-5, alt: "Players hold up new shirts with Hindi names and numbers", wide: true }
     - { t: "10:44", image: n-mist-6, alt: "Team in a high five, Hindi names on the shirts" }
 trials:
+  line: "Turn up. Get seen."
   place: "Gorakhpur trials"
   date: "26 April 2026"
   shots:

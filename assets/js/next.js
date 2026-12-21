@@ -84,8 +84,12 @@
       return { ...hero, f: ease(span(0.28, 0.5)), rev, hole: rev < 1 ? hole : null, on: hp > 0.28, snap: true, rz: 0 };
     }
     const a = clamp((scrollY - K.hero.offsetTop - K.hero.offsetHeight + H) / (H * 0.95)); let s = M(hero, st, ease(a)); s.f = 1 - clamp(a * 1.9);
-    s = M(s, ct, ease(enter(K.city))); const c = ease(enter(K.track));
-    s = M(s, line(tp), c); s.rz = -(tp * len) / lr;
+    const inCity = enter(K.city);
+    if (inCity > 0) { // rolls in from the right while the cards slide away, and stays until the stories cover it
+      const x = mix(W + ct.r * 1.3, ct.x, ease(inCity));
+      return { ...ct, x, rz: (ct.x - x) / ct.r, on: enter(K.stories) < 1, snap: inCity < 1 };
+    }
+    s = M(s, line(tp), ease(enter(K.track))); s.rz = -(tp * len) / lr;
     const d = enter(K.trials); // kicked off the line as the trials arrive
     if (d > 0) s = { ...s, x: mix(s.x, W * 0.55, d), y: mix(s.y, -H * 0.5, Math.pow(d, 0.62)), r: mix(lr, H * 0.24, d), rz: s.rz - d * 5 };
     s.on = d < 1; return s;

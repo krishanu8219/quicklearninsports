@@ -1,7 +1,9 @@
 {%- assign s = site.data.settings -%}
 <footer class="ftr">
+  {%- unless page.preview_home %}
   <p class="ftr__big" data-r>Every corner.<br><span class="out">Every player.</span></p>
   <a class="btn btn--w btn--l" href="{{ "/contact/" | relative_url }}" data-r>Tell us your story</a>
+  {%- endunless %}
   <div class="ftr__row">
     <p class="lab">{{ site.tagline }}</p>
     <ul class="ftr__soc lab">

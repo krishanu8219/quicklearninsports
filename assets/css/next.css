@@ -40,12 +40,16 @@
 .k-kick:focus-visible{outline:2px solid var(--k)}
 
 /* statement and cities: words light up as you scroll, the ball behind them drops to its rim light */
-.k-say{position:relative;height:260vh}
+.k-say{position:relative;height:230vh}
 .k-say__in,.k-city__in{position:sticky;top:0;height:100vh;height:100svh;z-index:2;display:flex;align-items:center;justify-content:center;padding:76px var(--pad) 24px}
 .k-say h2{font-size:min(15.6vw,27svh);line-height:.92;text-align:center;max-width:8.4em}
-.k-city{position:relative;height:260vh}
-.k-city__in{justify-content:flex-start}
-.k-city p{font-size:min(10.4vw,17.2svh);line-height:.98;text-wrap:wrap}
+.k-sub{font:600 clamp(20px,1.9vw,32px)/1.15 var(--b);letter-spacing:-.02em}
+.k-say__in{flex-direction:column;gap:clamp(18px,3.2svh,34px)}
+.k-say p{font:600 clamp(20px,2.2vw,38px)/1.2 var(--b);letter-spacing:-.02em;text-align:center}
+.k-city{position:relative;height:240vh}
+.k-city__in{flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6svh,30px)}
+.k-city__h{color:var(--k);font-size:clamp(34px,4.3vw,84px)}
+.k-city p{font-size:min(10.4vw,15.6svh);line-height:.98;text-wrap:wrap}
 [data-kw]{color:#fff;transition:color .45s}
 .js [data-kw]:not(.on){color:#5f5f5f}
 
@@ -55,7 +59,8 @@
 .k-track__row{display:flex;align-items:flex-start;gap:clamp(20px,3.4vw,64px);height:100%;width:max-content;padding:92px var(--pad) 0;will-change:transform}
 .k-track__hd{align-self:center;width:min(78vw,560px);padding-bottom:12vh}
 .k-track__hd h2{font-size:clamp(64px,8.6vw,150px);line-height:.92}
-.k-track__hd p{margin-top:18px;color:var(--k)}
+.k-track__hd .k-sub{margin-top:18px}
+.k-track__hd .lab{margin-top:14px;color:var(--k)}
 .k-shot{position:relative;margin:0;flex:none}
 .k-shot--lo{margin-top:7svh}
 .k-shot>div{height:58svh;aspect-ratio:3/4;overflow:hidden;background:var(--sf)}
@@ -70,7 +75,7 @@
 .k-trials__top{position:relative;height:min(100svh,62vw + 160px);min-height:560px;overflow:clip}
 .k-trials__h{position:absolute;left:0;right:0;top:clamp(84px,13svh,150px);text-align:center;color:var(--k);font-size:min(38vw,86svh);line-height:.86;letter-spacing:-.02em;white-space:nowrap}
 .k-trials__six{position:absolute;left:0;right:0;bottom:-3%;height:84%;width:auto;max-width:none;margin-inline:auto;filter:var(--tone)}
-.k-trials__cta{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);z-index:2}
+.k-trials__cta{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);z-index:2;display:grid;gap:18px;justify-items:start}
 .k-trials__g{display:grid;gap:clamp(12px,1.6vw,26px);padding-top:clamp(12px,1.6vw,26px)}
 .k-trials__g figure{position:relative;margin:0;overflow:hidden}
 .k-trials__g img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:var(--tone);transition:filter .8s}
@@ -132,6 +137,7 @@
 
 /* services: the accent takes over the page once */
 .k-svc{background:var(--k);color:#000;padding-block:var(--sec)}
+.k-svc__hd{display:flex;flex-wrap:wrap;gap:16px 60px;align-items:flex-end;justify-content:space-between}
 .k-svc__l{margin-top:clamp(28px,4vw,60px);border-bottom:3px solid #000}
 .k-svc__l a{display:grid;gap:4px 40px;padding:clamp(16px,1.7vw,26px) 0;border-top:3px solid #000;align-items:center;transition:padding .35s var(--ez)}
 .k-svc__l .h{font-size:clamp(34px,4.4vw,74px);line-height:1}
@@ -147,12 +153,12 @@
   .k-hero__row{flex-wrap:wrap;gap:16px 18px}
   .k-hero__p{width:100%}
   .k-kick{top:62%}
-  .k-say h2{font-size:min(25.5vw,19svh);max-width:4.2em}
-  .k-city p{font-size:min(16.6vw,10.4svh)}
-  .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.32}
+  .k-say h2{font-size:min(25.5vw,18svh);max-width:4.2em}
+  .k-city p{font-size:min(16.6vw,9.4svh)}
+  .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.42}
   .k-trials__h{font-size:41vw;top:88px}
-  .k-trials__six{height:68%;left:-3%;right:-3%;bottom:72px}
-  .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0}
+  .k-trials__six{height:66%;left:-3%;right:-3%;bottom:112px}
+  .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0;gap:14px;justify-items:stretch}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}
   .k-shot--lo{margin-top:5svh}
   .k-track__row{padding-top:104px}

@@ -6,6 +6,13 @@
   <div class="hdr__in">
     <a class="mark" href="{{ home }}" aria-label="QuickLearnInSports home">QLS</a>
     <nav class="nav" aria-label="Main">
+      {%- if page.preview_home %}
+      <a href="{{ "/watch/" | relative_url }}">Watch</a>
+      <a href="#stories">Stories</a>
+      <a href="#trials">Trials</a>
+      <a href="#players">Players</a>
+      <a href="#services">Work with us</a>
+      {%- else %}
       <a href="{{ "/watch/" | relative_url }}">Watch</a>
       <a href="{{ "/stories/" | relative_url }}">Stories</a>
       <a href="{{ home }}#next-gen">Next Gen</a>
@@ -13,6 +20,7 @@
       <a href="{{ home }}#journeys">Journeys</a>
       <a href="{{ "/the-lost-heroes/" | relative_url }}">The Lost Heroes</a>
       <a href="{{ home }}#services">Services</a>
+      {%- endif %}
     </nav>
     <div class="hdr__act">
       <button class="snd tone" type="button" data-tone-btn aria-label="Show the site in colour">
@@ -30,6 +38,13 @@
 </header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
+    {%- if page.preview_home %}
+    <a href="{{ "/watch/" | relative_url }}">Watch</a>
+    <a href="#stories">Stories</a>
+    <a href="#trials">Trials</a>
+    <a href="#players">Players</a>
+    <a href="#services">Work with us</a>
+    {%- else %}
     <a href="{{ "/watch/" | relative_url }}">Watch</a>
     <a href="{{ "/stories/" | relative_url }}">Stories</a>
     <a href="{{ home }}#next-gen">Next Gen</a>
@@ -37,6 +52,7 @@
     <a href="{{ home }}#journeys">Journeys</a>
     <a href="{{ "/the-lost-heroes/" | relative_url }}">The Lost Heroes</a>
     <a href="{{ home }}#services">Services</a>
+    {%- endif %}
     <a class="btn btn--w" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">Watch on YouTube</a>
   </nav>
 </div>
