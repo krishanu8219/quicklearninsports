@@ -186,3 +186,4 @@
 .k-flat .k-track__row{height:auto;padding-bottom:90px}.k-flat .k-line{display:none}
 @media(prefers-reduced-motion:reduce){.pc__in{transition:none}}
 .k-nogl .k-end{background:url(../img/cut/ball-still.webp) center/auto 100% no-repeat}
+.js .k-say p[data-kw]:not(.on){color:#858585}
