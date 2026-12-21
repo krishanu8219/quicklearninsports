@@ -55,7 +55,13 @@ sitemap: false
   </div>
 </section>
 
-<section class="k-trials" data-k="trials" id="trials">
+<section class="k-goal" data-k="goal" id="trials">
+  <div class="k-lay k-lay--word"><h2 class="h k-hero__h">{% for w in n.goal.words %}<span>{{ w }}</span> {% endfor %}</h2></div>
+  <div class="k-lay k-lay--ui"><div class="k-kicker" data-kicker role="img" aria-label="{{ n.goal.alt }}">
+    <img data-leg src="{{ "/assets/img/cut/k-leg.webp" | relative_url }}" alt="" width="672" height="1100" loading="lazy" decoding="async"><img src="{{ "/assets/img/cut/k-body.webp" | relative_url }}" alt="" width="672" height="1100" loading="lazy" decoding="async"></div></div>
+</section>
+
+<section class="k-trials" data-k="trials">
   <div class="k-trials__top">
     <h2 class="h k-trials__h">Trials</h2>
     {%- assign six = site.data.images["cut/c-six"] %}

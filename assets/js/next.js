@@ -70,6 +70,33 @@
     par.forEach((p) => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) p.style.transform = `translate3d(0,${(r.top / H) * H * +p.dataset.par * -1}px,0)`; });
   };
 
+  /* between the big scenes the ball keeps you company down the right edge */
+  const edge = (from, len) => {
+    const r = W < 768 ? 11 : 23, k = H * 0.25, p = clamp(-from / Math.max(1, len - H * 1.25)), inn = ease(clamp(-from / k)), out = ease(clamp((H * 1.25 - (from + len)) / k));
+    const y = mix(H * 0.17, H * 0.87, p);
+    return { x: W - (W < 768 ? 13 : 31) + (1 - inn * (1 - out)) * r * 3.2, y, r, f: 0, d: 1, rz: -y / r, on: true, snap: true, edge: true };
+  };
+  /* one shot: roll to the player, strike, top corner, net */
+  const kicker = $('[data-kicker]'), leg = $('[data-leg]');
+  const shot = (from) => {
+    const b = K.goal.getBoundingClientRect(), dy = b.top > 0 ? b.top : Math.min(0, b.bottom - H), g = prog(K.goal), e = ease(clamp((H - b.top) / H * 0.8 + g * 2.4));
+    const kw = kicker.offsetWidth, kh = kicker.offsetHeight, u = (px) => (px * 2) / H, rp = kh * 0.0657;
+    const bx = kicker.offsetLeft + kw * 0.408, by = kicker.offsetTop + kh * 0.89; // where the ball lay in the photo
+    const uy = 1 - u(by), D = 1.32 / (TILT - FOV * uy + u(rp) * FOV), narrow = W < 768;
+    const goal = narrow ? [-1.36, 2.6, -4.5, 1] : [0.95, 3.6, -4.5, 1];
+    const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
+    const P0 = at(mix(from.x, bx, e), mix(from.y, by + dy, e), mix(from.r, rp, e)), q = clamp((g - 0.34) / 0.27), f = 1 - Math.pow(1 - q, 1.7);
+    const hx = goal[0] + goal[1] - (narrow ? 0.62 : 0.85), hy = 1.12, r = mix(P0.r, 0.2, f);
+    const give = q < 1 ? 0 : g < 0.655 ? ease((g - 0.61) / 0.045) : mix(1, 0.12, ease(clamp((g - 0.655) / 0.16)));
+    const back = goal[2] - mix(2.1, 0.95, (hy + 1) / 2.9) + r;
+    let w = { x: mix(P0.x, hx, f) + Math.sin(f * Math.PI) * (narrow ? 0.15 : 0.55), y: mix(P0.y, hy, f) + Math.sin(f * Math.PI) * 0.75, z: mix(P0.z, back, f) - give * 0.8, r };
+    const drop = clamp((g - 0.66) / 0.2); // slides down the net and settles
+    if (drop > 0) { const h = drop < 0.62 ? 1 - Math.pow(drop / 0.62, 2) : 0.16 * Math.sin(((drop - 0.62) / 0.38) * Math.PI); w.y = -1 + r + (hy + 1 - r) * h; w.z += 0.35 * drop; }
+    const turn = g < 0.28 ? mix(0, -13, ease(clamp((g - 0.1) / 0.18))) : g < 0.35 ? mix(-13, 66, Math.pow((g - 0.28) / 0.07, 1.6)) : mix(66, 84, ease(clamp((g - 0.35) / 0.08))) - 40 * ease(clamp((g - 0.45) / 0.2));
+    leg.style.transform = `rotate(${turn.toFixed(2)}deg)`; kicker.style.transform = `rotate(${(-1.6 * clamp((g - 0.12) / 0.16) + 3.4 * ease(clamp((g - 0.28) / 0.1))).toFixed(2)}deg)`; kicker.style.transformOrigin = '26% 97%';
+    K.goal.classList.toggle('is-goal', g > 0.61);
+    return { world: w, goal, net: [hx, hy - 1.6 * clamp(drop / 0.62) * (give > 0.12 ? 1 : 0.9), give * 0.95], oy: -(dy * 2) / H, rx: -f * 15 - drop * 3, rz: (from.x - mix(from.x, bx, e)) / from.r, f: 1, on: true, snap: true };
+  };
   const target = () => {
     const narrow = W < 768, hero = { ...rest(), f: 1, d: 1 };
     const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0, d: 0.075 };
@@ -79,20 +106,22 @@
     const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = K.end.getBoundingClientRect().top;
     if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0 };
+    const top = (el) => el.getBoundingClientRect().top;
+    if (top(K.stories) <= 0) return edge(top(K.stories), et - top(K.stories));
+    const ci = top(K.city), tr = top(K.trials);
+    if (ci < H) { // the big ball rolls in from the right for the cities
+      const x = mix(W + ct.r * 1.3, ct.x, ease(clamp((H - ci) / H)));
+      return { ...ct, x, rz: (ct.x - x) / ct.r, on: true, snap: ci > 0 };
+    }
+    if (tr <= 0) return edge(tr, ci - tr);
+    if (top(K.goal) < H) return shot(line(1));
     if (hp < 1) { // black panels first, then the film plays in the white ones, then leather
       const rev = hp < 0.8 ? 0.45 * span(0.48, 0.58) : 0.45 + 0.55 * span(0.8, 0.95);
       return { ...hero, f: ease(span(0.28, 0.5)), rev, hole: rev < 1 ? hole : null, on: hp > 0.28, snap: true, rz: 0 };
     }
     const a = clamp((scrollY - K.hero.offsetTop - K.hero.offsetHeight + H) / (H * 0.95)); let s = M(hero, st, ease(a)); s.f = 1 - clamp(a * 1.9);
-    const inCity = enter(K.city);
-    if (inCity > 0) { // rolls in from the right while the cards slide away, and stays until the stories cover it
-      const x = mix(W + ct.r * 1.3, ct.x, ease(inCity));
-      return { ...ct, x, rz: (ct.x - x) / ct.r, on: enter(K.stories) < 1, snap: inCity < 1 };
-    }
     s = M(s, line(tp), ease(enter(K.track))); s.rz = -(tp * len) / lr;
-    const d = enter(K.trials); // kicked off the line as the trials arrive
-    if (d > 0) s = { ...s, x: mix(s.x, W * 0.55, d), y: mix(s.y, -H * 0.5, Math.pow(d, 0.62)), r: mix(lr, H * 0.24, d), rz: s.rz - d * 5 };
-    s.on = d < 1; return s;
+    s.on = true; return s;
   };
 
   const cur = { x: 0, y: 0, r: 1, f: 1, d: 1, rx: 0.35, ry: 0.9, rz: 0, mx: 0, my: 0 }, m = { x: 0, y: 0 };
@@ -107,6 +136,12 @@
     const moved = Math.abs(scrollY - was); was = scrollY;
     const idle = moved < 0.5 && !vy && !hop && Math.abs(spin) < 0.05;
     skip = !skip; if (idle && skip && !first) return; // half rate when nothing moves
+    if (stage.classList.contains('is-edge') !== !!g.edge) stage.classList.toggle('is-edge', !!g.edge);
+    if (g.world) { // the goal scene works in real 3D positions
+      const w = g.world; cur.ry += dt * 0.1;
+      ball.draw({ ...w, ox: 0, oy: g.oy, rx: 0.35 + g.rx, ry: cur.ry, rz: g.rz, floor: 1, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, dim: 1, goal: g.goal, net: g.net });
+      hop = vy = 0; if (first) { first = false; stage.classList.add('on'); } return;
+    }
     const k = first || g.snap || moved > H ? 1 : 1 - Math.exp(-dt * 13);
     ['x', 'y', 'r', 'f', 'd'].forEach((n) => { cur[n] = mix(cur[n], g[n], k); }); if (cur.f < 0.002) cur.f = 0;
     cur.mx = mix(cur.mx, m.x, 0.06); cur.my = mix(cur.my, m.y, 0.06);

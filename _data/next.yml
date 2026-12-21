@@ -18,6 +18,9 @@ morning:
     - { t: "09:33", image: n-mist-4, alt: "Players stretching on the ground around a football pitch" }
     - { t: "09:44", image: n-mist-5, alt: "Players hold up new shirts with Hindi names and numbers", wide: true }
     - { t: "10:44", image: n-mist-6, alt: "Team in a high five, Hindi names on the shirts" }
+goal:
+  words: [One, shot]
+  alt: "Player in a number 10 shirt, seen from behind, striking a ball at the goal"
 trials:
   line: "Turn up. Get seen."
   place: "Gorakhpur trials"
