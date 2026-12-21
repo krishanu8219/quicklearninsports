@@ -89,7 +89,7 @@ void main(){
     float sh=smoothstep(uRad*(1.15+hgt*.5),uRad*.1,length(dd+vec2(-.12,.1)*hgt)); g*=1.-sh*.93/(1.+hgt*1.4);
     vec3 rc=env(rr)*.9; float ed; float th=hit(p+vec3(0.,.001,0.),rr,uBall,uRad,ed);
     if(th>0.){vec3 q=p+rr*th; rc=shade(q,normalize(q-uBall),rr,uRad);}
-    col=(g+rc*f)*far; al=smoothstep(26.,9.,t);
+    col=(g+rc*f)*far*(.3+.7*smoothstep(-1.,-.42,uv.y)); al=smoothstep(26.,9.,t);
   }
   float ed; float t=hit(ro,rd,uBall,uRad,ed);
   float cov=smoothstep(px,-px,ed);
