@@ -39,12 +39,12 @@
   const target = () => {
     const narrow = W < 768, rp0 = narrow ? Math.min(W * 0.36, H * 0.2) : Math.min(H * 0.21, W * 0.2);
     const ground = (rp) => H / 2 - natural(-1 + world(rp)) * (H / 2);
-    const hero = { x: W / 2, y: ground(rp0), r: rp0, f: 1, z: 0 };
-    const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0 };
-    const ct = { x: narrow ? W * 0.72 : W * 0.8, y: H * 0.52, r: narrow ? W * 0.3 : Math.min(H * 0.27, W * 0.17), f: 0 };
+    const hero = { x: W / 2, y: ground(rp0), r: rp0, f: 1, d: 1 };
+    const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0, d: 0.075 };
+    const ct = { x: narrow ? W * 0.72 : W * 0.8, y: H * 0.52, r: narrow ? W * 0.3 : Math.min(H * 0.27, W * 0.17), f: 0, d: 0.075 };
     const lr = narrow ? 24 : clamp(H * 0.05, 30, 48), pad = narrow ? 20 : 64, ly = H * (narrow ? 0.91 : 0.938) - 3;
-    const len = W - 2 * pad - 2 * lr, line = (p) => ({ x: pad + lr + p * len, y: ly - lr, r: lr, f: 0 });
-    const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t) });
+    const len = W - 2 * pad - 2 * lr, line = (p) => ({ x: pad + lr + p * len, y: ly - lr, r: lr, f: 0, d: 1 });
+    const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = K.end.getBoundingClientRect().top;
     if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0 };
     const a = clamp(scrollY / (H * 0.95)); let s = M(hero, st, ease(a)); s.f = 1 - clamp(a * 1.9);
@@ -55,7 +55,7 @@
     s.on = d < 1; return s;
   };
 
-  const cur = { x: 0, y: 0, r: 1, f: 1, rx: 0.35, ry: 0.9, rz: 0, mx: 0, my: 0 }, m = { x: 0, y: 0 };
+  const cur = { x: 0, y: 0, r: 1, f: 1, d: 1, rx: 0.35, ry: 0.9, rz: 0, mx: 0, my: 0 }, m = { x: 0, y: 0 };
   let first = true, last = 0, spin = 0, hop = 0, vy = 0, slow = 0, skip = false, live = false, t0 = performance.now(), was = 0;
   const step = (now) => {
     requestAnimationFrame(step);
@@ -68,14 +68,14 @@
     const idle = moved < 0.5 && !vy && !hop && Math.abs(spin) < 0.05;
     skip = !skip; if (idle && skip && !first) return; // half rate when nothing moves
     const k = first || g.snap || moved > H ? 1 : 1 - Math.exp(-dt * 13);
-    ['x', 'y', 'r', 'f'].forEach((n) => { cur[n] = mix(cur[n], g[n], k); }); if (cur.f < 0.002) cur.f = 0;
+    ['x', 'y', 'r', 'f', 'd'].forEach((n) => { cur[n] = mix(cur[n], g[n], k); }); if (cur.f < 0.002) cur.f = 0;
     cur.mx = mix(cur.mx, m.x, 0.06); cur.my = mix(cur.my, m.y, 0.06);
     if (vy || hop) { vy -= 7.4 * dt; hop += vy * dt; if (hop <= 0) { hop = 0; vy = Math.abs(vy) > 0.7 ? Math.abs(vy) * 0.56 : 0; } }
     spin *= Math.exp(-dt * 1.1);
     cur.ry += dt * (idle ? 0.32 : 0.16) + spin * dt * 0.6; const rx = 0.35 + scrollY / H * 0.8 + (cur.sx = (cur.sx || 0) + spin * dt);
     const r = world(cur.r), lift = cur.f > 0 ? hop : 0, wy = -1 + r, ny = H / 2 - natural(wy) * (H / 2);
     const lp = lift ? (natural(wy) - natural(wy + lift)) * (H / 2) : 0;
-    ball.draw({ x: 0, y: wy + lift, z: 0, r, ox: ((cur.x - W / 2) * 2) / H, oy: -((cur.y - ny) * 2) / H, rx, ry: cur.ry, rz: g.rz || 0, floor: cur.f, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, box: { x: cur.x, y: cur.y + lp, r: cur.r * 1.12 + 3 } });
+    ball.draw({ x: 0, y: wy + lift, z: 0, r, ox: ((cur.x - W / 2) * 2) / H, oy: -((cur.y - ny) * 2) / H, rx, ry: cur.ry, rz: g.rz || 0, floor: cur.f, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1 + (1 - cur.d) * 0.5, dim: cur.d, box: { x: cur.x, y: cur.y + lp, r: cur.r * 1.12 + 3 } });
     if (first) { first = false; stage.classList.add('on'); }
     if (raw > 25 && !idle) { if (++slow > 14 && ball.scale > 0.55) { ball.setScale(ball.scale * 0.82); slow = 0; } } else slow = Math.max(0, slow - 1);
   };

@@ -4,7 +4,7 @@
   const FS = `
 precision highp float;
 uniform vec2 uRes; uniform vec2 uOff; uniform vec3 uBall; uniform float uRad; uniform mat3 uRot;
-uniform float uFloor; uniform float uLit; uniform vec2 uMouse; uniform float uT; uniform vec3 uAcc; uniform float uGlow;
+uniform float uFloor; uniform float uLit; uniform vec2 uMouse; uniform float uT; uniform vec3 uAcc; uniform float uGlow; uniform float uDim;
 const float PH=1.618033988749895;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -57,9 +57,9 @@ vec3 shade(vec3 pos,vec3 n,vec3 rd,float r){
   float fr=pow(1.-max(dot(nn,-rd),0.),4.);
   vec3 H=normalize(L1-rd); float rough=mix(.42,.3,pent);
   float sp=pow(max(dot(nn,H),0.),mix(38.,90.,pent))*mix(.32,.75,pent);
-  vec3 c=alb*(vec3(1.)*d1*1.3+vec3(.9)*d2*.38+vec3(.022))*ao;
-  c+=sp*h0; vec3 rf=reflect(rd,normalize(mix(sn,nn,.12)));
-  c+=env(rf)*(.035+.45*fr)*mix(.35,1.,pent)*h0*ao;
+  vec3 c=alb*(vec3(1.)*d1*1.3+vec3(.9)*d2*.38+vec3(.022))*ao*uDim;
+  c+=sp*h0*uDim; vec3 rf=reflect(rd,normalize(mix(sn,nn,.12)));
+  c+=env(rf)*(.035+.45*fr)*mix(.35,1.,pent)*h0*ao*uDim;
   c+=uAcc*(d3*alb*.75+pow(1.-max(dot(n,-rd),0.),3.)*.85*smoothstep(-.1,.7,dot(n,normalize(vec3(.8,.1,-.5)))))*uGlow;
   return c;
 }
@@ -114,7 +114,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
     let scale = opt.scale || 1;
     const size = () => {
       const w = Math.max(2, Math.round(canvas.clientWidth * scale)), h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -134,7 +134,7 @@ void main(){
         const cx = Math.cos(s.rx), sx = Math.sin(s.rx), cy = Math.cos(s.ry), sy = Math.sin(s.ry), cz = Math.cos(s.rz), sz = Math.sin(s.rz);
         gl.uniformMatrix3fv(U.uRot, false, [cy * cz, cy * sz, -sy, sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy, cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy]);
         gl.uniform1f(U.uFloor, s.floor); gl.uniform1f(U.uLit, s.lit); gl.uniform2f(U.uMouse, s.mx, s.my);
-        gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow);
+        gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow); gl.uniform1f(U.uDim, s.dim === undefined ? 1 : s.dim);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };

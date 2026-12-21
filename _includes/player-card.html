@@ -3,7 +3,7 @@
 <article class="pc{% if a %} pc--p{% endif %}" data-card>
   <div class="pc__in">
     <div class="pc__f">
-      <span class="pc__no h" aria-hidden="true">{% if p.no %}{{ p.no }}{% else %}IND{% endif %}</span>
+      <span class="pc__no h" aria-hidden="true">{% if p.num %}{{ p.num }}{% else %}IND{% endif %}</span>
       <img src="{{ "/assets/img/cut/" | append: p.cut | append: ".webp" | relative_url }}" width="{{ im.ow }}" height="{{ im.oh }}" alt="{{ p.alt | default: p.name | escape }}" loading="lazy" decoding="async">
       <p class="pc__ov h">{% if p.ratings %}{{ ov }}<small>{{ p.pos }}</small>{% else %}<small>{{ a.sport }}</small>{% endif %}</p>
       <span class="pc__q h" aria-hidden="true">QLS</span>
@@ -15,7 +15,7 @@
     <div class="pc__k" inert>
       <p class="h pc__kn">{{ p.name }}</p>
       {%- if p.ratings %}<svg viewBox="-130 -118 260 236" aria-hidden="true" data-radar="{{ p.ratings | join: "," }}" data-names="{{ include.attrs | join: "," }}"></svg>
-      <p class="pc__kv"><span>Foot<b>{{ p.foot }}</b></span><span>Level<b>{{ p.age }}</b></span><span>No.<b>{{ p.no }}</b></span></p>
+      <p class="pc__kv"><span>Foot<b>{{ p.foot }}</b></span><span>Level<b>{{ p.age }}</b></span><span>No.<b>{{ p.num }}</b></span></p>
       {%- else %}<p class="pc__ks">{{ a.story }}</p><a class="btn" href="https://www.youtube.com/watch?v={{ a.video }}" data-yt="{{ a.video }}" data-ev="athlete_play">Watch</a>{% endif %}
     </div>
   </div>

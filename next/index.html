@@ -28,7 +28,7 @@ sitemap: false
 
 <section class="k-city" data-k="city">
   <div class="k-city__in"><h2 class="vh">Where we film</h2>
-    <p class="h">{% for c in n.cities %}<span data-kw>{{ c }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</p></div>
+    <p class="h">{% for c in n.cities %}<span data-kw>{{ c }}</span>&#32;{% endfor %}</p></div>
 </section>
 
 <section class="k-track" data-k="track">
@@ -47,7 +47,7 @@ sitemap: false
   <div class="k-trials__top">
     <h2 class="h k-trials__h">Trials</h2>
     {%- assign six = site.data.images["cut/c-six"] %}
-    <img class="k-trials__six" src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Player in an orange number 6 bib, eyes on a high ball" loading="lazy" decoding="async" data-par="-.12">
+    <img class="k-trials__six" src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async" data-par="-.12">
     <a class="btn btn--k btn--l k-trials__cta" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a>
   </div>
   <div class="wrap k-trials__g">

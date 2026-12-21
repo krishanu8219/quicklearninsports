@@ -3,10 +3,10 @@
 # sample: true prints "Sample" on the card. Remove it once the coaches have confirmed the name and ratings.
 attributes: [Pace, Finish, Vision, Touch, Press, Engine]
 players:
-  - { name: "The Winger", pos: "LW", no: 11, cut: c-winger, alt: "Player leaping to back-heel a ball", sample: true, ratings: [90, 80, 79, 86, 74, 83], foot: Left, age: U21 }
-  - { name: "The Captain", pos: "CB", no: 4, cut: c-captain, alt: "Player in a Braj Sports Foundation shirt lifting a knee", sample: true, ratings: [74, 58, 80, 76, 91, 89], foot: Right, age: Senior }
-  - { name: "The Playmaker", pos: "CM", no: 8, cut: c-playmaker, alt: "Player in blue balancing a ball on the thigh", sample: true, ratings: [77, 79, 92, 90, 73, 81], foot: Right, age: U21 }
-  - { name: "The Engine", pos: "DM", no: 6, cut: c-engine, alt: "Player in a cap striking a ball at night", sample: true, ratings: [81, 70, 78, 75, 88, 94], foot: Right, age: Senior }
+  - { name: "The Winger", pos: "LW", num: 11, cut: c-winger, alt: "Player leaping to back-heel a ball", sample: true, ratings: [90, 80, 79, 86, 74, 83], foot: Left, age: U21 }
+  - { name: "The Captain", pos: "CB", num: 4, cut: c-captain, alt: "Player in a Braj Sports Foundation shirt lifting a knee", sample: true, ratings: [74, 58, 80, 76, 91, 89], foot: Right, age: Senior }
+  - { name: "The Playmaker", pos: "CM", num: 8, cut: c-playmaker, alt: "Player in blue balancing a ball on the thigh", sample: true, ratings: [77, 79, 92, 90, 73, 81], foot: Right, age: U21 }
+  - { name: "The Engine", pos: "DM", num: 6, cut: c-engine, alt: "Player in a cap striking a ball at night", sample: true, ratings: [81, 70, 78, 75, 88, 94], foot: Right, age: Senior }
 para:
   - { name: "Rakesh Kumar", cut: c-rakesh-kumar, big: "Bronze", line: "Paralympics", athlete: rakesh-kumar }
   - { name: "Ankur Dhama", cut: c-ankur-dhama, big: "2 Golds", line: "Asian Para Games", athlete: ankur-dhama }
