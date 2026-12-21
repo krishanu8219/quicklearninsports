@@ -1,0 +1,23 @@
+{%- assign p = include.p -%}{%- assign a = include.a -%}{%- assign key = "cut/" | append: p.cut -%}{%- assign im = site.data.images[key] -%}
+{%- assign sum = 0 -%}{%- for r in p.ratings -%}{%- assign sum = sum | plus: r -%}{%- endfor -%}{%- assign ov = sum | divided_by: 6.0 | round -%}
+<article class="pc{% if a %} pc--p{% endif %}" data-card>
+  <div class="pc__in">
+    <div class="pc__f">
+      <span class="pc__no h" aria-hidden="true">{% if p.no %}{{ p.no }}{% else %}IND{% endif %}</span>
+      <img src="{{ "/assets/img/cut/" | append: p.cut | append: ".webp" | relative_url }}" width="{{ im.ow }}" height="{{ im.oh }}" alt="{{ p.alt | default: p.name | escape }}" loading="lazy" decoding="async">
+      <p class="pc__ov h">{% if p.ratings %}{{ ov }}<small>{{ p.pos }}</small>{% else %}<small>{{ a.sport }}</small>{% endif %}</p>
+      <span class="pc__q h" aria-hidden="true">QLS</span>
+      <div class="pc__b"><h3 class="h">{{ p.name }}</h3>
+        {%- if p.ratings %}<ul>{% for r in p.ratings %}<li><b>{{ r }}</b><span>{{ include.attrs[forloop.index0] }}</span></li>{% endfor %}</ul>
+        {%- else %}<p class="pc__a"><b class="h">{{ p.big }}</b><span>{{ p.line }}</span></p>{% endif %}</div>
+      {%- if p.sample %}<span class="pc__s">Sample</span>{% endif %}
+    </div>
+    <div class="pc__k" inert>
+      <p class="h pc__kn">{{ p.name }}</p>
+      {%- if p.ratings %}<svg viewBox="-130 -118 260 236" aria-hidden="true" data-radar="{{ p.ratings | join: "," }}" data-names="{{ include.attrs | join: "," }}"></svg>
+      <p class="pc__kv"><span>Foot<b>{{ p.foot }}</b></span><span>Level<b>{{ p.age }}</b></span><span>No.<b>{{ p.no }}</b></span></p>
+      {%- else %}<p class="pc__ks">{{ a.story }}</p><a class="btn" href="https://www.youtube.com/watch?v={{ a.video }}" data-yt="{{ a.video }}" data-ev="athlete_play">Watch</a>{% endif %}
+    </div>
+  </div>
+  <button class="pc__t" type="button" aria-pressed="false" aria-label="Turn over the card of {{ p.name | escape }}" data-flip></button>
+</article>

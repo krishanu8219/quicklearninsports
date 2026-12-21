@@ -3,7 +3,7 @@
 <head>
 {% include head.html %}
 </head>
-<body{% if page.home %} class="is-home"{% endif %}>
+<body{% if page.home %} class="is-home"{% elsif page.next %} class="is-next"{% endif %}>
 {% include header.html %}
 <main id="main">
 {{ content }}

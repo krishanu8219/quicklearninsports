@@ -1,0 +1,20 @@
+# Text for the preview homepage (/next/).
+cities: [Mathura, Delhi, Jaipur, Banaras, Patna, Ranchi, Gorakhpur, Pune, Mumbai, Chandigarh]
+morning:
+  title: "One Sunday morning"
+  date: "18 January 2026"
+  shots:
+    - { t: "09:03", image: n-mist-1, alt: "A boy in a number 10 shirt strikes a ball on a misty ground" }
+    - { t: "09:11", image: n-mist-2, alt: "Player cutting across a dusty ground in low sun" }
+    - { t: "09:27", image: n-mist-3, alt: "Three players chase a ball, seen from behind" }
+    - { t: "09:33", image: n-mist-4, alt: "Players stretching on the ground around a football pitch" }
+    - { t: "09:44", image: n-mist-5, alt: "Players hold up new shirts with Hindi names and numbers", wide: true }
+    - { t: "10:44", image: n-mist-6, alt: "Team in a high five, Hindi names on the shirts" }
+trials:
+  place: "Gorakhpur trials"
+  date: "26 April 2026"
+  shots:
+    - { t: "11:11", image: n-trial-1, alt: "Trial match in green and orange bibs, seen from the touchline" }
+    - { t: "11:46", image: n-trial-2, alt: "Boy in red heading a ball in front of the trials banner" }
+    - { t: "11:48", image: n-trial-3, alt: "Player in a purple Gorakhpur shirt balancing a ball on the head" }
+    - { t: "13:06", image: n-trial-4, alt: "Players in bibs holding their positions during a trial match" }

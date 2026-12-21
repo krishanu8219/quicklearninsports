@@ -28,6 +28,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}?v={{ v }}">
 <script defer src="{{ "/assets/js/site.js" | relative_url }}?v={{ v }}"></script>
+{%- if page.next %}
+<link rel="stylesheet" href="{{ "/assets/css/next.css" | relative_url }}?v={{ v }}">
+<script defer src="{{ "/assets/js/ball.js" | relative_url }}?v={{ v }}"></script>
+<script defer src="{{ "/assets/js/next.js" | relative_url }}?v={{ v }}"></script>
+{%- endif %}
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 {%- if site.ga4_id and site.ga4_id != "" %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4_id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.ga4_id }}')</script>
