@@ -35,7 +35,7 @@ Edit `_data/players.yml`. Yellow cards are club players, white cards are para at
 - For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough.
 - A new photo needs its background removed and saved as `assets/img/cut/<name>.webp`, with its size in `_data/images.json`.
 
-City names, timestamps and the trials text are in `_data/next.yml`. The times come from the photo files.
+City names, timestamps, "One shot" and the trials text are in `_data/next.yml`. If you change the number of cities, change "Ten cities" too. The times come from the photo files.
 
 ## Black and white, or colour
 

@@ -72,7 +72,7 @@
 
   /* between the big scenes the ball keeps you company down the right edge */
   const edge = (from, len) => {
-    const r = W < 768 ? 11 : 23, k = H * 0.25, p = clamp(-from / Math.max(1, len - H * 1.25)), inn = ease(clamp(-from / k)), out = ease(clamp((H * 1.25 - (from + len)) / k));
+    const r = W < 768 ? 12 : 24, k = H * 0.25, p = clamp(-from / Math.max(1, len - H * 1.1)), inn = ease(clamp(-from / k)), out = ease(clamp((H * 1.1 - (from + len)) / (H * 0.1)));
     const y = mix(H * 0.17, H * 0.87, p);
     return { x: W - (W < 768 ? 13 : 31) + (1 - inn * (1 - out)) * r * 3.2, y, r, f: 0, d: 1, rz: -y / r, on: true, snap: true, edge: true };
   };
@@ -169,6 +169,7 @@
   /* photos that wait off to the side never count as near the screen, so fetch them once their section is close */
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; }); } }), { rootMargin: '120% 0px' });
   [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
+  addEventListener('load', () => $$('.k-kicker img, .k-trials__six').forEach((i) => { i.loading = 'eager'; })); // the shot needs its player ready
   const parts = $$('img', kicker); let got = 0; // show the player only when body and leg have both arrived
   parts.forEach((i) => { const ok = () => { if (++got === parts.length) kicker.classList.add('is-ready'); }; if (i.complete && i.naturalWidth) ok(); else i.addEventListener('load', ok, { once: true }); });
 
