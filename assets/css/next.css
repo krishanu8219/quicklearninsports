@@ -188,7 +188,7 @@
   .k-kicker{left:2%;bottom:23svh;height:44svh}
   .k-goal__cta{right:var(--pad);justify-items:stretch;gap:12px;bottom:3svh}
   .k-poster__h{font-size:41vw;top:19svh}
-  .k-poster img{height:auto;width:108vw;left:-4vw;right:auto;bottom:21svh}
+  .k-poster img{height:auto;width:112vw;left:-6vw;right:auto;bottom:25.5svh;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
   .k-trials__six{height:66%;left:-3%;right:-3%;bottom:112px}
   .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0;gap:14px;justify-items:stretch}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}
