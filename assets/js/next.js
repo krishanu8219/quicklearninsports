@@ -87,10 +87,10 @@
     const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
     const P0 = at(mix(from.x, bx, e), mix(from.y, by + dy, e), mix(from.r, rp, e)), q = clamp((g - 0.34) / 0.27), f = 1 - Math.pow(1 - q, 1.7);
     const hx = goal[0] + goal[1] - (narrow ? 0.62 : 0.85), hy = 1.12, r = mix(P0.r, 0.2, f);
-    const give = q < 1 ? 0 : g < 0.655 ? ease((g - 0.61) / 0.045) : mix(1, 0.12, ease(clamp((g - 0.655) / 0.16)));
+    const give = q < 1 ? 0 : g < 0.65 ? ease((g - 0.61) / 0.04) : mix(1, 0.12, ease(clamp((g - 0.69) / 0.15)));
     const back = goal[2] - mix(2.1, 0.95, (hy + 1) / 2.9) + r;
     let w = { x: mix(P0.x, hx, f) + Math.sin(f * Math.PI) * (narrow ? 0.15 : 0.55), y: mix(P0.y, hy, f) + Math.sin(f * Math.PI) * 0.75, z: mix(P0.z, back, f) - give * 0.8, r };
-    const drop = clamp((g - 0.66) / 0.2); // slides down the net and settles
+    const drop = clamp((g - 0.685) / 0.2); // slides down the net and settles
     if (drop > 0) { const h = drop < 0.62 ? 1 - Math.pow(drop / 0.62, 2) : 0.16 * Math.sin(((drop - 0.62) / 0.38) * Math.PI); w.y = -1 + r + (hy + 1 - r) * h; w.z += 0.35 * drop; }
     const turn = g < 0.28 ? mix(0, -13, ease(clamp((g - 0.1) / 0.18))) : g < 0.35 ? mix(-13, 66, Math.pow((g - 0.28) / 0.07, 1.6)) : mix(66, 84, ease(clamp((g - 0.35) / 0.08))) - 40 * ease(clamp((g - 0.45) / 0.2));
     leg.style.transform = `rotate(${turn.toFixed(2)}deg)`; kicker.style.transform = `rotate(${(-1.6 * clamp((g - 0.12) / 0.16) + 3.4 * ease(clamp((g - 0.28) / 0.1))).toFixed(2)}deg)`; kicker.style.transformOrigin = '26% 97%';
@@ -168,7 +168,9 @@
 
   /* photos that wait off to the side never count as near the screen, so fetch them once their section is close */
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; }); } }), { rootMargin: '120% 0px' });
-  [K.track, K.trials, K.cards].forEach((e) => near.observe(e));
+  [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
+  const parts = $$('img', kicker); let got = 0; // show the player only when body and leg have both arrived
+  parts.forEach((i) => { const ok = () => { if (++got === parts.length) kicker.classList.add('is-ready'); }; if (i.complete && i.naturalWidth) ok(); else i.addEventListener('load', ok, { once: true }); });
 
   /* ---------- player cards ---------- */
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };

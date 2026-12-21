@@ -76,7 +76,8 @@
 .k-lay--word{z-index:0;background:#000}
 .k-lay--word .h{color:#474747;transition:color .3s}
 .is-goal .k-lay--word .h{color:var(--k)}
-.k-kicker{position:absolute;left:21%;top:21svh;height:66svh;aspect-ratio:672/1100;filter:var(--tone);transition:filter .8s;-webkit-box-reflect:below -1.2svh linear-gradient(transparent 62%,rgba(0,0,0,.24))}
+.k-kicker{position:absolute;left:21%;top:21svh;height:66svh;aspect-ratio:672/1100;filter:var(--tone);opacity:0;transition:filter .8s,opacity .3s;-webkit-box-reflect:below -1.2svh linear-gradient(transparent 62%,rgba(0,0,0,.24))}
+.k-kicker.is-ready{opacity:1}
 .k-kicker img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .k-kicker [data-leg]{transform-origin:48.25% 59.79%;will-change:transform}
 

@@ -120,8 +120,9 @@ void main(){
   }
   /* floodlight haze */
   float hz=fbm(uv*1.4+vec2(uT*.02,uT*.008));
-  col+=.016*smoothstep(-.2,1.2,uv.y)*(.2+hz)*uLit;
+  col+=.016*smoothstep(-.2,1.2,uv.y)*(.2+hz)*uLit*(1.-.85*uGoal.w);
   vec4 F=vec4((tone(col)+(hash(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022*al)*uFloor,al*uFloor);
+  if(uGoal.w>.5)F*=step(uv.y,1.)*step(-1.,uv.y); /* the scene ends where its section ends */
   if(uHole.z>0.)F*=smoothstep(-1.5,1.5,(length(uv-uHole.xy)-uHole.z)*uRes.y*.5);
   float ed; float t=hit(ro,rd,uBall,uRad,ed); float cov=smoothstep(px,-px,ed); vec4 S=vec4(0.);
   if(cov>0.&&uRev>0.){vec3 q=ro+rd*(t>0.?t:-dot(ro-uBall,rd)); vec3 T=tone(shade(q,normalize(q-uBall),rd,uRad));
