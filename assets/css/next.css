@@ -32,7 +32,7 @@
 .k-city__in{justify-content:flex-start}
 .k-city p{font-size:min(10.4vw,17.2svh);line-height:.98;text-wrap:wrap}
 [data-kw]{color:#fff;transition:color .45s}
-.js [data-kw]:not(.on){color:#3a3a3a}
+.js [data-kw]:not(.on){color:#5f5f5f}
 
 /* one Sunday morning */
 .k-track{position:relative;height:calc(100vh + var(--run,300vw))}
@@ -138,7 +138,7 @@
   .k-city p{font-size:min(16.6vw,10.4svh)}
   .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.32}
   .k-trials__h{font-size:41vw;top:88px}
-  .k-trials__six{height:74%;left:-3%;right:-3%;bottom:72px}
+  .k-trials__six{height:68%;left:-3%;right:-3%;bottom:72px}
   .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}
   .k-shot--lo{margin-top:5svh}

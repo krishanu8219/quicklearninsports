@@ -23,6 +23,20 @@ Watch topics → pick one → add its YouTube ID, title and kind. The picture co
 
 Watch topics → pick one → Written guide. Each step needs a title and a few short lines. Add the YouTube ID and the second it starts at, and the step gets a "Watch at 1:24" link. Set "Last checked" whenever you re-check fees, dates or prices. Recheck the trials guide at the start of each season (IKF fee and birth years, AIFF rules).
 
+## Player cards (preview homepage)
+
+The preview is at `/next/` and is hidden from Google. The current homepage is untouched until the team decides.
+
+Edit `_data/players.yml`. Yellow cards are club players, white cards are para athletes.
+
+- Each club player needs a name, position, shirt number, foot, level and six ratings from 1 to 99: Pace, Finish, Vision, Touch, Press, Engine. The big number is their average.
+- The four yellow cards are samples with made-up ratings. Replace them with what the coaches decide, then delete `sample: true`.
+- Leave `ratings` out for a player who has not been assessed yet.
+- For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough.
+- A new photo needs its background removed and saved as `assets/img/cut/<name>.webp`, with its size in `_data/images.json`.
+
+City names, timestamps and the trials text are in `_data/next.yml`. The times come from the photo files.
+
 ## Black and white, or colour
 
 Upload photos in colour. The site shows them in black and white, and the Colour button in the header switches every photo and the film to colour. The visitor's choice is remembered.

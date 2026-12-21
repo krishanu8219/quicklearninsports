@@ -9,6 +9,7 @@ Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll
 | `index.html` | Home: hero, culture, 01 to 06 |
 | `_stories/`, `_athletes/`, `_services/` | Content the team edits |
 | `_watch/` | Topic pages for search, built from the YouTube channel. Answers come from the channel's own videos |
+| `next/`, `_data/next.yml`, `_data/players.yml`, `assets/js/ball.js`, `next.js`, `assets/css/next.css` | Preview of the new homepage at `/next/` (noindex): 3D football, one accent colour, player cards |
 | `docs/channel-map.csv` | Every channel video by niche, with views on 29 Nov 2026 |
 | `_data/settings.yml`, `journeys.yml`, `gallery.yml` | Homepage text, stats, cards, photos |
 | `_data/images.json` | Sizes of the prepared images (`_includes/pic.html` uses it) |
@@ -32,7 +33,11 @@ Story covers, athlete photos and Journey photos are stills from the channel's ow
 
 ## Waiting on the team
 
-- Original photos (the stills are 720p), 3 to 6 per story, and written consent for athletes and minors.
+- Decision: keep the current homepage or switch to the preview at `/next/`.
+- Player cards: names, positions and ratings from the coaches, and parents' consent for public ratings of players under 18.
+- Check the city list and the places in `_data/next.yml`. The photo files have no location.
+- Written consent on file for every child shown. The Dec 2026 photos come from the Drive folder "QUICKLEARNINSPORTS - WEBSITE".
+- Original photos for the stories (still 720p video frames), 3 to 6 per story.
 - Contact email, GA4 ID, domain.
 - Lost Heroes teaser link and release date, if a new film is coming. The section currently plays the 2022 documentary.
 - Episode numbers (now in site order), services copy and selected work.
