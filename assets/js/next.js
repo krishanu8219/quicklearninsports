@@ -52,7 +52,7 @@
     filmIn.style.transform = `translate3d(0,${(y - H / 2).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
     shade.style.opacity = 1 - span(0.03, 0.2);
     const gone = hp > 0.95; film.style.visibility = gone ? 'hidden' : ''; if (window.__qlsFilm) window.__qlsFilm(!gone);
-    const w = ease(span(0.03, 0.42)); sets.forEach((set) => set.forEach((el, i) => {
+    sets.forEach((set) => set.forEach((el, i) => { const w = ease(i ? span(0.12, 0.42) : span(0.03, 0.27)); // the first word clears the way for the second
       const k = mix(from[i].h / to[i].h, 1, w); el.style.transform = `translate3d(${((from[i].x - to[i].x) * (1 - w)).toFixed(1)}px,${((from[i].y - to[i].y) * (1 - w)).toFixed(1)}px,0) scale(${k.toFixed(4)})`;
     }));
     sets[1][0].parentElement.style.opacity = 1 - span(0.44, 0.52); // the copy in front of the film steps back before the ball arrives
