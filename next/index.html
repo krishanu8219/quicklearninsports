@@ -59,9 +59,12 @@ sitemap: false
 
 <span class="k-anchor" id="trials"></span>
 <section class="k-goal" data-k="goal">
-  <div class="k-lay k-lay--word"><h2 class="h k-hero__h"><span>{{ n.trials.title }}</span></h2></div>
+  <div class="k-lay k-lay--word"><h2 class="h k-hero__h"><span data-word>{{ n.trials.title }}</span></h2></div>
   <div class="k-lay k-lay--ui">
     <div class="k-kicker" data-kicker role="img" aria-label="{{ n.trials.kick_alt }}"><img src="{{ "/assets/img/cut/kick.webp" | relative_url }}" alt="" width="2485" height="2073" loading="lazy" decoding="async"></div>
+    <div class="k-poster"><p class="h k-poster__h" aria-hidden="true"><span data-word-end>{{ n.trials.title }}</span></p>
+      {%- assign six = site.data.images["cut/c-six"] %}
+      <img data-three src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async"></div>
     <div class="k-goal__cta"><p class="k-sub">{{ n.trials.line }}</p><a class="btn btn--k btn--l" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a></div>
   </div>
 </section>

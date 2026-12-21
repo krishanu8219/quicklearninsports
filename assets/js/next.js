@@ -29,7 +29,11 @@
       to = sets[0].map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, h: r.height }; });
     }
     if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); }
-    if (ball) layPath();
+    if (ball) { // the word TRIALS: from the horizon to the poster
+      word.style.transform = ''; const a = word.getBoundingClientRect(), b = wordEnd.getBoundingClientRect(), la = $('.k-lay--word').getBoundingClientRect(), lb = $('.k-poster').getBoundingClientRect();
+      wordTo = { x: b.left - lb.left - (a.left - la.left), y: b.top - lb.top - (a.top - la.top), k: b.width / a.width };
+      layPath();
+    }
   };
   const say = $$('[data-kw]', K.say), city = $$('[data-kw]', K.city), par = $$('[data-par]');
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
@@ -81,13 +85,19 @@
   const px = (w) => { const d = CAM - w.z; return { x: W / 2 + (w.x / d / FOV) * (H / 2), y: H / 2 - (((w.y - CY) / d + TILT) / FOV) * (H / 2), r: (w.r / d / FOV) * (H / 2) }; };
   const HX = 1.55, HY = 1.0, RB = 0.2; // where it hits the net, in the goal's own space
   const netZ = (y) => -(2.1 + (0.95 - 2.1) * ((y + 1) / 2.9));
-  const settled = () => { const G = goalAt(); return { ...fromGoal(G, HX, -1 + RB, netZ(-1 + RB) + RB + 0.32), r: RB }; };
-  let clock = null, busy = false;
+  let clock = null, busy = false, fade = 0, wasT = 0, kickOk = false;
+  const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };
+  const spot = () => { // the ball at the end of the poster: rolled out of the net, close to the viewer
+    const uy = wide() ? -0.6 : -0.45, D = (1.32 - RB) / (TILT - FOV * uy); return { x: ((W * (wide() ? 0.86 : 0.85) - W / 2) * 2 / H) * FOV * D, y: -1 + RB, z: CAM - D, r: RB };
+  };
   const shot = (from, now) => {
     const b = K.goal.getBoundingClientRect(), dy = b.top > 0 ? b.top : Math.min(0, b.bottom - H), G = goalAt();
     if (b.top > H * 0.55) clock = null; else if (clock === null && b.top <= H * 0.12) clock = now;
     if (scrollY > sOut && clock !== null) clock = Math.min(clock, now - 9000); // gone past: the goal has been scored
-    const T = clock === null ? -1 : (now - clock) / 1000; busy = T >= 0 && T < 3.2;
+    const T = clock === null ? -1 : (now - clock) / 1000;
+    const done = HIT + FLY + 0.25, want = T < done ? 0 : Math.max(clamp((T - 2.5) / 1.1), clamp((prog(K.goal) - 0.3) / 0.35), scrollY > sOut ? 1 : 0), sec = Math.min(0.05, (now - wasT) / 1000); wasT = now;
+    fade += clamp(want - fade, -sec * 3, sec * (scrollY > sOut ? 4 : 1.3)); if (T < 0) fade = Math.max(0, fade - sec * 4);
+    const F = ease(fade); busy = (T >= 0 && T < 3.8) || (fade > 0 && fade < 1);
     const kw = kicker.offsetWidth, kh = kicker.offsetHeight, kx = kicker.offsetLeft, ky = kicker.offsetTop, u = (p) => (p * 2) / H;
     const D = 1.32 / (TILT - FOV * (1 - u(ky + kh * 0.993))); // how far away the feet are
     const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
@@ -103,10 +113,15 @@
       w = q < 1 ? { x: mix(P0.x, P1.x, f), y: mix(P0.y, HY, f) + Math.sin(q * Math.PI) * 0.5, z: mix(P0.z, P1.z, f), r: mix(P0.r, RB, f) } : { ...P1, r: RB };
       spinX = -4 - f * 14 - out * 3;
     }
+    if (F > 0) { const S = spot(); w = { x: mix(w.x, S.x, F), y: mix(w.y, S.y, F), z: mix(w.z, S.z, F), r: RB }; spinX += F * 9; }
+    word.style.transform = F ? `translate3d(${(wordTo.x * F).toFixed(1)}px,${(wordTo.y * F).toFixed(1)}px,0) scale(${mix(1, wordTo.k, F).toFixed(4)})` : '';
+    kicker.style.opacity = kickOk ? clamp(1 - fade * 1.9) : 0;
+    const t3 = ease(clamp((fade - 0.38) / 0.62)); three.style.opacity = t3; three.style.transform = `translate3d(0,${((1 - t3) * 7).toFixed(2)}%,0)`;
+    K.goal.classList.toggle('is-poster', fade > 0.72);
     const i = T < 0 ? 0 : Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
     kickImg.style.transform = `translate3d(${(-(n % 7) * 100) / 7}%,${(-Math.floor(n / 7) * 100) / 3}%,0)`;
     K.goal.classList.toggle('is-goal', T > HIT + FLY);
-    return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, rx: spinX, rz: 0, f: 1, on: true, snap: true, gone: scrollY > sOut };
+    return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, rx: spinX, rz: 0, f: clamp(1 - fade * 1.45), on: true, snap: true, gone: scrollY > sOut };
   };
 
   /* ---------- the path: out of the net, between the photos and cards, over the cities, past the stories, onto the centre spot ---------- */
@@ -116,7 +131,7 @@
   const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
   const layPath = () => {
     const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
-    const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(settled()), top = rest();
+    const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(spot()), top = rest();
     const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
     sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
     A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.16, r], [xr, gap, gap - H * 0.62, r], [xl, gap, gap - H * 0.38, r], [xl, C.t, C.t - H * 0.66, r], [xr, C.t, C.t - H * 0.42, r], [xr, D.b - 18, D.b - H * 0.68, r], [word.left + word.width / 2, D.b - 18, D.b - H * 0.44, r]];
@@ -195,7 +210,7 @@
     skip = !skip; if (idle && skip && !first) return; // half rate when nothing moves
     if (g.world) { // the goal scene works in real 3D positions
       const w = g.world; cur.ry += dt * 0.1;
-      ball.draw({ ...w, ox: 0, oy: g.oy, rx: 0.35 + g.rx, ry: cur.ry, rz: g.rz, floor: 1, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, dim: 1, goal: g.goal, yaw: g.yaw, net: g.net, rev: g.gone ? 0 : 1 });
+      ball.draw({ ...w, ox: 0, oy: g.oy, rx: 0.35 + g.rx, ry: cur.ry, rz: g.rz, floor: g.f, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1, dim: 1, goal: g.goal, yaw: g.yaw, net: g.net, rev: g.gone ? 0 : 1 });
       hop = vy = 0; if (first) { first = false; stage.classList.add('on'); } return;
     }
     const k = first || g.snap || moved > H ? 1 : 1 - Math.exp(-dt * 13);
@@ -226,8 +241,8 @@
   /* photos that wait off to the side never count as near the screen, so fetch them once their section is close */
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; }); } }), { rootMargin: '120% 0px' });
   [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
-  addEventListener('load', () => { kickImg.loading = 'eager'; }); // the shot needs its player ready
-  const ready = () => kickImg.decode().catch(() => {}).then(() => kicker.classList.add('is-ready')); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
+  addEventListener('load', () => { kickImg.loading = three.loading = 'eager'; }); // the shot and the poster need their players ready
+  const ready = () => kickImg.decode().catch(() => {}).then(() => { kickOk = true; kicker.classList.add('is-ready'); if (fade === 0) kicker.style.opacity = 1; }); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
 
   /* ---------- player cards ---------- */
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };

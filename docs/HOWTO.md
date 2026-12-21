@@ -37,7 +37,7 @@ Edit `_data/players.yml`. Yellow cards are club players, white cards are para at
 
 All headlines are in `_data/next.yml` and read as one story from top to bottom, so change them together. City names and timestamps are there too. If you change the number of cities, change "Ten cities" too. The times come from the photo files.
 
-The kick in Trials is 19 frames of the film `final.mp4` (33.0 to 33.75 s) plus two in-betweens, cut out and packed in `assets/img/cut/kick.webp`, 7 across and 3 down.
+Trials opens with a goal, then fades into the poster of three trialists (`c-six.webp`). The kick is 19 frames of the film `final.mp4` (33.0 to 33.75 s) plus two in-betweens, cut out and packed in `assets/img/cut/kick.webp`, 7 across and 3 down.
 
 ## Black and white, or colour
 
