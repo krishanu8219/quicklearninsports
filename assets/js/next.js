@@ -13,34 +13,65 @@
   /* ---------- the ball ---------- */
   const ball = !reduce && !save && window.QLSBall ? window.QLSBall(canvas, { strict: true, scale: Math.min(devicePixelRatio || 1, 1.5) }) : null;
   if (reduce) root.classList.add('k-flat');
-  if (!ball) { stage.classList.add('is-still'); root.classList.add('k-nogl'); }
+  if (!ball) { stage.classList.add('is-still'); root.classList.add('k-nogl'); } else root.classList.add('k-live');
+  canvas.style.visibility = 'hidden';
+
+  const lay = $('[data-lay]'), ui = $('[data-ui]'), open = $('[data-open]'), film = $('[data-film]'), filmIn = $('[data-film-in]'), shade = $('[data-shade]');
+  const slots = $$('[data-slot]'), sets = $$('[data-words]').map((h) => $$('span', h)), all2 = sets.flat();
+  let from = [], to = [], hp = 0, hole = { R: 0, y: 0 };
 
   const measure = () => {
     W = root.clientWidth; H = canvas.clientHeight || innerHeight;
+    if (ball) { // where each headline word starts (over the film) and ends (on the horizon)
+      all2.forEach((w) => { w.style.transform = ''; });
+      const o = lay.getBoundingClientRect(), u = ui.getBoundingClientRect();
+      from = slots.map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - u.left, y: r.top - u.top, h: r.height }; });
+      to = sets[0].map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, h: r.height }; });
+    }
     if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); }
   };
-  const heroRow = $('.k-hero__row', K.hero), say = $$('[data-kw]', K.say), city = $$('[data-kw]', K.city), par = $$('[data-par]');
+  const say = $$('[data-kw]', K.say), city = $$('[data-kw]', K.city), par = $$('[data-par]');
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
   const enter = (el, k = 1) => clamp((H - el.getBoundingClientRect().top) / (H * k));
+  /* screen position in px -> what the shader needs */
+  const FOV = 0.36, CAM = 5.2, CY = 0.32, TILT = 0.045;
+  const natural = (y) => ((y - CY) / CAM + TILT) / FOV; // height on screen (-1..1) of a point above the ground
+  const world = (px) => (px / H) * 2 * FOV * CAM;
+  const rest = () => { // the ball at rest on the centre spot
+    const r = W < 768 ? Math.min(W * 0.36, H * 0.2) : Math.min(H * 0.21, W * 0.2);
+    return { x: W / 2, y: H / 2 - natural(-1 + world(r)) * (H / 2), r };
+  };
+  const span = (a, b) => clamp((hp - a) / (b - a));
+  /* the film closes from the full screen to exactly the size and place of the ball */
+  const opening = () => {
+    hp = prog(K.hero); const g = rest(), t = span(0.04, 0.5), e = ease(t), S = Math.min(W, H);
+    const R0 = Math.hypot(W, H) / 2 + 2, R = R0 * Math.pow((g.r * 0.985) / R0, e);
+    const s = Math.min(1, (2 * R * 1.08) / S), mv = clamp((1 - s) / (1 - (2 * g.r * 1.08) / S)), y = mix(H / 2, g.y, mv);
+    hole = { R: t > 0 ? R : 0, y };
+    film.style.clipPath = t > 0 ? `circle(${R.toFixed(1)}px at ${W / 2}px ${y.toFixed(1)}px)` : 'none';
+    filmIn.style.transform = `translate3d(0,${(y - H / 2).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    shade.style.opacity = 1 - span(0.03, 0.2);
+    const gone = hp > 0.95; film.style.visibility = gone ? 'hidden' : ''; if (window.__qlsFilm) window.__qlsFilm(!gone);
+    const w = ease(span(0.03, 0.42)); sets.forEach((set) => set.forEach((el, i) => {
+      const k = mix(from[i].h / to[i].h, 1, w); el.style.transform = `translate3d(${((from[i].x - to[i].x) * (1 - w)).toFixed(1)}px,${((from[i].y - to[i].y) * (1 - w)).toFixed(1)}px,0) scale(${k.toFixed(4)})`;
+    }));
+    sets[1][0].parentElement.style.opacity = 1 - span(0.44, 0.52); // the copy in front of the film steps back before the ball arrives
+    const o = 1 - span(0.01, 0.1); open.style.opacity = o; open.style.visibility = o ? '' : 'hidden';
+    K.hero.classList.toggle('is-ball', hp > 0.55);
+  };
   let tp = 0;
   const page = () => { // everything on the page that follows the scroll, apart from the ball
     if (reduce) return;
     const a = prog(K.say), b = prog(K.city); tp = prog(K.track);
-    const o = 1 - clamp((scrollY / H - 0.01) / (W < 768 ? 0.07 : 0.2)); heroRow.style.opacity = o; heroRow.style.visibility = o ? '' : 'hidden'; // gone before the ball reaches it
+    if (ball) opening();
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
     city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
     row.style.transform = `translate3d(${-tp * run}px,0,0)`;
     par.forEach((p) => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) p.style.transform = `translate3d(0,${(r.top / H) * H * +p.dataset.par * -1}px,0)`; });
   };
 
-  /* screen position in px -> what the shader needs */
-  const FOV = 0.36, CAM = 5.2, CY = 0.32, TILT = 0.045;
-  const natural = (y) => ((y - CY) / CAM + TILT) / FOV; // height on screen (-1..1) of a point above the ground
-  const world = (px) => (px / H) * 2 * FOV * CAM;
   const target = () => {
-    const narrow = W < 768, rp0 = narrow ? Math.min(W * 0.36, H * 0.2) : Math.min(H * 0.21, W * 0.2);
-    const ground = (rp) => H / 2 - natural(-1 + world(rp)) * (H / 2);
-    const hero = { x: W / 2, y: ground(rp0), r: rp0, f: 1, d: 1 };
+    const narrow = W < 768, hero = { ...rest(), f: 1, d: 1 };
     const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0, d: 0.075 };
     const ct = { x: narrow ? W * 0.72 : W * 0.8, y: H * 0.52, r: narrow ? W * 0.3 : Math.min(H * 0.27, W * 0.17), f: 0, d: 0.075 };
     const lr = narrow ? 24 : clamp(H * 0.05, 30, 48), pad = narrow ? 20 : 64, ly = H * (narrow ? 0.91 : 0.938) - 3;
@@ -48,7 +79,11 @@
     const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = K.end.getBoundingClientRect().top;
     if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0 };
-    const a = clamp(scrollY / (H * 0.95)); let s = M(hero, st, ease(a)); s.f = 1 - clamp(a * 1.9);
+    if (hp < 1) { // black panels first, then the film plays in the white ones, then leather
+      const rev = hp < 0.8 ? 0.45 * span(0.48, 0.58) : 0.45 + 0.55 * span(0.8, 0.95);
+      return { ...hero, f: ease(span(0.28, 0.5)), rev, hole: rev < 1 ? hole : null, on: hp > 0.28, snap: true, rz: 0 };
+    }
+    const a = clamp((scrollY - K.hero.offsetTop - K.hero.offsetHeight + H) / (H * 0.95)); let s = M(hero, st, ease(a)); s.f = 1 - clamp(a * 1.9);
     s = M(s, ct, ease(enter(K.city))); const c = ease(enter(K.track));
     s = M(s, line(tp), c); s.rz = -(tp * len) / lr;
     const d = enter(K.trials); // kicked off the line as the trials arrive
@@ -76,7 +111,7 @@
     cur.ry += dt * (idle ? 0.32 : 0.16) + spin * dt * 0.6; const rx = 0.35 + scrollY / H * 0.8 + (cur.sx = (cur.sx || 0) + spin * dt);
     const r = world(cur.r), lift = cur.f > 0 ? hop : 0, wy = -1 + r, ny = H / 2 - natural(wy) * (H / 2);
     const lp = lift ? (natural(wy) - natural(wy + lift)) * (H / 2) : 0;
-    ball.draw({ x: 0, y: wy + lift, z: 0, r, ox: ((cur.x - W / 2) * 2) / H, oy: -((cur.y - ny) * 2) / H, rx, ry: cur.ry, rz: g.rz || 0, floor: cur.f, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1 + (1 - cur.d) * 0.5, dim: cur.d, box: { x: cur.x, y: cur.y + lp, r: cur.r * 1.12 + 3 } });
+    ball.draw({ x: 0, y: wy + lift, z: 0, r, ox: ((cur.x - W / 2) * 2) / H, oy: -((cur.y - ny) * 2) / H, rx, ry: cur.ry, rz: g.rz || 0, floor: cur.f, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000, glow: 1 + (1 - cur.d) * 0.5, dim: cur.d, rev: g.rev, hole: g.hole && g.hole.R ? [0, ((ny - g.hole.y) * 2) / H + natural(wy), ((g.hole.R - 1) * 2) / H] : null, box: { x: cur.x, y: cur.y + lp, r: cur.r * 1.12 + 3 } });
     if (first) { first = false; stage.classList.add('on'); }
     if (raw > 25 && !idle) { if (++slow > 14 && ball.scale > 0.55) { ball.setScale(ball.scale * 0.82); slow = 0; } } else slow = Math.max(0, slow - 1);
   };

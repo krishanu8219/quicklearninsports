@@ -10,15 +10,32 @@ noindex: true
 sitemap: false
 ---
 {%- assign s = site.data.settings -%}{%- assign n = site.data.next -%}{%- assign pl = site.data.players -%}
-<div class="k-stage" data-stage aria-hidden="true"><img class="k-still" src="{{ "/assets/img/cut/ball-still.webp" | relative_url }}" alt="" width="1200" height="750" data-still><canvas data-ball></canvas></div>
+<div class="k-stage" data-stage aria-hidden="true"><canvas data-ball></canvas></div>
 
-<section class="k-hero" data-k="hero">
-  <h1 class="h k-hero__h"><span>India</span> <span>plays</span></h1>
-  <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
-  <div class="k-hero__row">
-    <p class="k-hero__p">From the ground up.</p>
-    <a class="btn btn--k" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a>
-    <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
+<section class="k-hero k-open" data-k="hero" data-hero>
+  <div class="k-lay k-lay--film" data-lay>
+    <h1 class="h k-hero__h" data-words><span>India</span> <span>plays</span></h1>
+    <div class="k-film" data-film><div class="k-film__in" data-film-in>
+      <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-hero-video>
+        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
+        <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
+        <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+      </video></div>
+      <div class="hero__shade" data-shade aria-hidden="true"></div></div>
+    <p class="h k-hero__h" data-words aria-hidden="true"><span>India</span> <span>plays</span></p>
+  </div>
+  <div class="k-lay k-lay--ui" data-ui>
+    <div class="k-open__in" data-open>
+      <p class="h hero__h k-open__h"><span class="k-open__w" aria-hidden="true"><span data-slot>India</span> <span data-slot>plays</span></span><span class="out">From the ground up.</span></p>
+      <div class="hero__row">
+        <div class="hero__l"><p class="hero__p">{{ s.hero.intro }}</p>
+          <a class="btn btn--k" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a></div>
+        <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
+      </div>
+      <div class="rec lab"><i aria-hidden="true"></i><span aria-hidden="true">Rec</span><span data-tc aria-hidden="true">00:00:00</span><button type="button" data-pause aria-label="Pause background video">Pause</button></div>
+    </div>
+    <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
   </div>
 </section>
 

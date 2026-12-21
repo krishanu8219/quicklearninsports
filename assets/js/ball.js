@@ -4,7 +4,8 @@
   const FS = `
 precision highp float;
 uniform vec2 uRes; uniform vec2 uOff; uniform vec3 uBall; uniform float uRad; uniform mat3 uRot;
-uniform float uFloor; uniform float uLit; uniform vec2 uMouse; uniform float uT; uniform vec3 uAcc; uniform float uGlow; uniform float uDim;
+uniform float uFloor; uniform float uLit; uniform vec2 uMouse; uniform float uT; uniform vec3 uAcc; uniform float uGlow; uniform float uDim; uniform float uRev; uniform vec3 uHole;
+float gPent,gSeam,gFace;
 const float PH=1.618033988749895;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -37,6 +38,7 @@ vec3 env(vec3 d){
   c+=uAcc*.55*smoothstep(.26,0.,abs(y-.02))*smoothstep(-.2,.9,d.z)*uGlow;
   return c;
 }
+vec3 tone(vec3 c){c=c*1.12/(1.+c*.3);c=pow(max(c,0.),vec3(.4545));return mix(c,c*c*(3.-2.*c),.35);}
 vec3 shade(vec3 pos,vec3 n,vec3 rd,float r){
   vec3 o=n*uRot; float pent,seam; pat(o,pent,seam);
   float e=.0035,pe,s1,s2,s3; vec3 t=normalize(cross(n,vec3(.31,.9,.2))),b=cross(n,t);
@@ -58,7 +60,7 @@ vec3 shade(vec3 pos,vec3 n,vec3 rd,float r){
   vec3 H=normalize(L1-rd); float rough=mix(.42,.3,pent);
   float sp=pow(max(dot(nn,H),0.),mix(38.,90.,pent))*mix(.32,.75,pent);
   vec3 c=alb*(vec3(1.)*d1*1.3+vec3(.9)*d2*.38+vec3(.022))*ao*uDim;
-  c+=sp*h0*uDim; vec3 rf=reflect(rd,normalize(mix(sn,nn,.12)));
+  c+=sp*h0*uDim; gPent=pent;gSeam=h0;gFace=max(dot(n,-rd),0.); vec3 rf=reflect(rd,normalize(mix(sn,nn,.12)));
   c+=env(rf)*(.035+.45*fr)*mix(.35,1.,pent)*h0*ao*uDim;
   c+=uAcc*(d3*alb*.75+pow(1.-max(dot(n,-rd),0.),3.)*.85*smoothstep(-.1,.7,dot(n,normalize(vec3(.8,.1,-.5)))))*uGlow;
   return c;
@@ -86,21 +88,24 @@ void main(){
     float pool=exp(-dot(dd,dd)*.13); g+=vec3(.028)*pool*uLit;
     float line=smoothstep(.055,.035,abs(length(p.xz-vec2(0.,-1.2))-2.9))+smoothstep(.055,.035,abs(p.z+1.2));
     g+=line*vec3(.3)*smoothstep(.12,.75,fbm(p.xz*7.))*(.18+pool*.9);
-    float sh=smoothstep(uRad*(1.15+hgt*.5),uRad*.1,length(dd+vec2(-.12,.1)*hgt)); g*=1.-sh*.93/(1.+hgt*1.4);
+    float sh=smoothstep(uRad*(1.15+hgt*.5),uRad*.1,length(dd+vec2(-.12,.1)*hgt)); g*=1.-sh*.93/(1.+hgt*1.4)*min(uRev*3.,1.);
     vec3 rc=env(rr)*.9; float ed; float th=hit(p+vec3(0.,.001,0.),rr,uBall,uRad,ed);
-    if(th>0.){vec3 q=p+rr*th; rc=shade(q,normalize(q-uBall),rr,uRad);}
+    if(th>0.&&uRev>0.){vec3 q=p+rr*th; rc=mix(rc,shade(q,normalize(q-uBall),rr,uRad),min(uRev*1.6,1.));}
     col=(g+rc*f)*far*(.3+.7*smoothstep(-1.,-.42,uv.y)); al=smoothstep(26.,9.,t);
   }
-  float ed; float t=hit(ro,rd,uBall,uRad,ed);
-  float cov=smoothstep(px,-px,ed);
-  if(cov>0.){vec3 q=ro+rd*(t>0.?t:-dot(ro-uBall,rd)); vec3 n=normalize(q-uBall);
-    vec3 c=shade(q,n,rd,uRad); col=mix(col,c,cov); al=max(al,cov);}
   /* floodlight haze */
-  float hz=fbm(uv*1.4+vec2(uT*.02,uT*.008)); 
-  float haze=.016*uFloor*smoothstep(-.2,1.2,uv.y)*(.2+hz)*uLit; col+=haze;
-  col=col*1.12/(1.+col*.3); col=pow(max(col,0.),vec3(.4545)); col=mix(col,col*col*(3.-2.*col),.35);
-  col+=(hash(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022*al;
-  float a=max(cov,al*uFloor); gl_FragColor=vec4(mix(col*uFloor,col,cov)*max(a,step(.001,uFloor)*.999),a);
+  float hz=fbm(uv*1.4+vec2(uT*.02,uT*.008));
+  col+=.016*smoothstep(-.2,1.2,uv.y)*(.2+hz)*uLit;
+  vec4 F=vec4((tone(col)+(hash(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022*al)*uFloor,al*uFloor);
+  if(uHole.z>0.)F*=smoothstep(-1.5,1.5,(length(uv-uHole.xy)-uHole.z)*uRes.y*.5);
+  float ed; float t=hit(ro,rd,uBall,uRad,ed); float cov=smoothstep(px,-px,ed); vec4 S=vec4(0.);
+  if(cov>0.&&uRev>0.){vec3 q=ro+rd*(t>0.?t:-dot(ro-uBall,rd)); vec3 T=tone(shade(q,normalize(q-uBall),rd,uRad));
+    T+=(hash(gl_FragCoord.xy+fract(uT)*61.)-.5)*.022;
+    /* uRev 0 to .35: black panels and seams arrive. .35 to .55: the film plays in the white panels. to 1: leather */
+    float show=smoothstep(0.,.35,uRev),fill=smoothstep(.55,1.,uRev),edge=pow(1.-gFace,1.7);
+    S=gPent>.5?vec4(T,1.):vec4(mix(T*.13,T,fill),max(mix(min(.04+1.05*edge,1.),1.,fill),1.-gSeam));
+    S*=show*cov;}
+  gl_FragColor=S+F*(1.-S.a);
 }`;
   window.QLSBall = (canvas, opt = {}) => {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !!opt.strict });
@@ -114,7 +119,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim', 'uRev', 'uHole'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
     let scale = opt.scale || 1;
     const size = () => {
       const w = Math.max(2, Math.round(canvas.clientWidth * scale)), h = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -134,7 +139,8 @@ void main(){
         const cx = Math.cos(s.rx), sx = Math.sin(s.rx), cy = Math.cos(s.ry), sy = Math.sin(s.ry), cz = Math.cos(s.rz), sz = Math.sin(s.rz);
         gl.uniformMatrix3fv(U.uRot, false, [cy * cz, cy * sz, -sy, sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy, cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy]);
         gl.uniform1f(U.uFloor, s.floor); gl.uniform1f(U.uLit, s.lit); gl.uniform2f(U.uMouse, s.mx, s.my);
-        gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow); gl.uniform1f(U.uDim, s.dim === undefined ? 1 : s.dim);
+        gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow); gl.uniform1f(U.uDim, s.dim === undefined ? 1 : s.dim); gl.uniform1f(U.uRev, s.rev === undefined ? 1 : s.rev);
+        const o = s.hole || [0, 0, 0]; gl.uniform3f(U.uHole, o[0], o[1], o[2]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };

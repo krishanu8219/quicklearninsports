@@ -3,24 +3,40 @@
 .k{background:#000}
 .k-stage{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .k-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
-.k-stage.on canvas{opacity:1}.k-stage.on .k-still{opacity:0}
-.k-still{position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;transform:translate(-50%,-50%);transition:opacity .5s}
-.k-stage.is-still{position:absolute;height:100svh}
 .btn--k{background:var(--k);border-color:var(--k);color:#000}
 .btn--k:hover{background:#fff;border-color:#fff;color:#000}
-.k-nogl .k-hero::after,.k-nogl .k-end::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.k-nogl .k-end::after{content:"";position:absolute;inset:auto 0 0;height:30%;z-index:2;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .is-next .ruler i{background:repeating-linear-gradient(90deg,var(--k) 0 1px,transparent 1px 9px)}
 
-/* hero: the words stand on the horizon, the ball sits in front */
+.k-stage.on canvas{opacity:1}
+.k-stage.is-still{display:none}
+
+/* opening: the film fills the screen, then closes into the ball. The headline grows to the horizon behind it. */
+.k-lay{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.k-lay--film{z-index:0;background:#000}
+.k-lay--ui{z-index:3;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.k-lay--ui a,.k-lay--ui button{pointer-events:auto}
+.k-film,.k-film__in{position:absolute;inset:0}
+.k-film__in{will-change:transform}
+.k-lay--film .k-hero__h span{transform-origin:0 0;will-change:transform}
+.k-lay--film .k-hero__h{opacity:0}
+.k-open__in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(24px,4vh,44px)}
+.k-open__w{display:block}
+.k-open__w span{display:inline-block;line-height:.8;padding-block:.06em}
+.k-lay--film .k-hero__h span{padding-block:.06em}
+.k-open__h .out{display:block}
+.k-open .k-kick{display:none}
+.k-live .k-hero.k-open{height:340vh;height:340svh}
+.k-live .k-lay--film .k-hero__h{opacity:1}
+.k-live .k-open__w{visibility:hidden}
+.k-live .k-open.is-ball .k-kick{display:block}
+
+/* the words stand on the horizon, the ball sits in front */
 .k-hero,.k-end{position:relative;height:100vh;height:100svh;min-height:560px}
 .k-hero__h{position:absolute;left:0;right:0;bottom:55.5%;z-index:0;display:flex;justify-content:center;gap:.2em;font-size:min(21.4vw,46svh);line-height:.8;white-space:nowrap;letter-spacing:-.012em}
 .k-hero__h span{display:block}
-.js .k-hero .k-hero__h span{animation:kup 1.1s var(--ez) both}
-.js .k-hero .k-hero__h span+span{animation-delay:.12s}
-@keyframes kup{from{transform:translateY(14%);opacity:0}}
 .k-hero__row{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;align-items:flex-end;gap:28px}
 .k-hero__p{font:600 clamp(19px,1.7vw,28px)/1.15 var(--b);letter-spacing:-.02em;margin-right:auto;max-width:12em;text-wrap:balance}
-.k-hero .btn--k{order:3}
 .k-kick{position:absolute;z-index:3;left:50%;top:58%;width:min(46svh,80vw);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;transform:translate(-50%,-50%);cursor:pointer}
 .k-kick:focus-visible{outline:2px solid var(--k)}
 
@@ -131,8 +147,6 @@
   .k-hero__h{flex-direction:column;align-items:center;gap:.03em;font-size:min(43vw,21svh);bottom:57%}
   .k-hero__row{flex-wrap:wrap;gap:16px 18px}
   .k-hero__p{width:100%}
-  .k-hero .stats{gap:20px;margin-left:auto}.k-hero .stats dd{font-size:30px}
-  .k-hero .btn--k{order:0}
   .k-kick{top:62%}
   .k-say h2{font-size:min(25.5vw,19svh);max-width:4.2em}
   .k-city p{font-size:min(16.6vw,10.4svh)}
@@ -146,12 +160,11 @@
   .k-line{bottom:9svh}
   .pc{width:74vw;max-width:330px}
 }
-@media(max-height:560px) and (orientation:landscape){.k-hero .stats{display:none}}
 /* no motion, or no WebGL: a still ball in the hero, a normal sideways row for the morning */
 .k-flat .k-say{height:auto}.k-flat .k-city{height:auto}
 .k-flat .k-say__in,.k-flat .k-city__in{position:relative;height:auto;padding-block:var(--sec)}
 .k-flat [data-kw]{color:#fff!important}
 .k-flat .k-track{height:auto}.k-flat .k-track__stick{position:relative;height:auto;overflow-x:auto}
 .k-flat .k-track__row{height:auto;padding-bottom:90px}.k-flat .k-line{display:none}
-@media(prefers-reduced-motion:reduce){.pc__in{transition:none}.js .k-hero .k-hero__h span{animation:none}}
+@media(prefers-reduced-motion:reduce){.pc__in{transition:none}}
 .k-nogl .k-end{background:url(../img/cut/ball-still.webp) center/auto 100% no-repeat}

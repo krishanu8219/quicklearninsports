@@ -73,7 +73,7 @@
   const go = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   if (hv) {
     const tall = matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
-    const stages = [hv, cv].map((bw) => ({ bw, c: null, seen: false, poster: tall ? bw.dataset.posterM : bw.getAttribute('poster') }));
+    const stages = [hv, cv].filter(Boolean).map((bw) => ({ bw, c: null, seen: false, poster: tall ? bw.dataset.posterM : bw.getAttribute('poster') }));
     const posters = () => stages.forEach((s) => {
       s.bw.poster = inColour() ? (tall ? s.bw.dataset.colourPosterM : s.bw.dataset.colourPoster) : s.poster;
     });
@@ -100,7 +100,7 @@
       s.c = v;
     };
     const apply = () => stages.forEach((s) => {
-      const on = s.seen && !userPaused && !boxOpen && !document.hidden;
+      const on = s.seen && !s.off && !userPaused && !boxOpen && !document.hidden;
       if (inColour()) {
         if (on && !s.c) addColour(s);
         if (s.c) { if (on && s.c.paused) go(s.c); else if (!on) s.c.pause(); }
@@ -125,6 +125,7 @@
       apply();
     };
     window.__qlsVideo = apply;
+    window.__qlsFilm = (show) => { if (!stages[0].off === show) return; stages[0].off = !show; apply(); };
     const io = new IntersectionObserver((es) => { es.forEach((e) => { stages.find((s) => s.bw === e.target).seen = e.isIntersecting; }); apply(); }, { rootMargin: '0px 0px 10% 0px' });
     stages.forEach((s) => io.observe(s.bw));
     document.addEventListener('visibilitychange', apply);
