@@ -1,6 +1,6 @@
 {%- assign s = site.data.settings -%}
 <footer class="ftr">
-  {%- unless page.preview_home %}
+  {%- unless page.home %}
   <p class="ftr__big" data-r>Every corner.<br><span class="out">Every player.</span></p>
   <a class="btn btn--w btn--l" href="{{ "/contact/" | relative_url }}" data-r>Tell us your story</a>
   {%- endunless %}
@@ -10,6 +10,8 @@
       <li><a href="{{ "/watch/" | relative_url }}">Watch</a></li>
       <li><a href="{{ "/watch/2v2-football-challenge/" | relative_url }}">2v2 Challenge</a></li>
       <li><a href="{{ "/watch/football-trials-india/" | relative_url }}">Football trials</a></li>
+      <li><a href="{{ "/gallery/" | relative_url }}">Gallery</a></li>
+      <li><a href="{{ "/support/" | relative_url }}">Support an athlete</a></li>
     </ul>
     <ul class="ftr__soc lab">
       <li><a href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></li>

@@ -6,7 +6,7 @@ permalink: /support/
 solid_header: true
 ---
 {%- assign at = site.athletes | sort: "order" -%}
-<section class="phead wrap"><p class="lab lab--n">03 / Beyond Limits</p><h1 class="h h--1">Support an athlete</h1></section>
+<section class="phead wrap"><p class="lab lab--n">Beyond Limits</p><h1 class="h h--1">Support an athlete</h1></section>
 <section class="wrap pb"><div class="aths">{% for a in at %}
   <a class="ath" href="https://www.youtube.com/watch?v={{ a.video }}" data-yt="{{ a.video }}" data-ev="athlete_play" data-r>
     <span class="card__img">{% include pic.html name=a.photo alt=a.name sizes="(min-width: 900px) 23vw, (min-width: 620px) 45vw, 90vw" %}<span class="play play--s">{% include play.html %}</span></span>

@@ -2,122 +2,113 @@
 layout: default
 home: true
 title: Home
+description: Films, podcasts and football trials from the streets and grounds where Indian sport begins.
 ---
-{%- assign s = site.data.settings -%}
-<section class="hero" data-hero>
-  <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura, in black and white" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-hero-video>
-    <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-    <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
-    <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
-    <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-  </video>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__in">
-    <h1 class="h hero__h"><span class="ln"><span>{{ s.hero.line_solid }}</span></span> <span class="ln out"><span>{{ s.hero.line_outline }}</span></span></h1>
-    <div class="hero__row">
-      <div class="hero__l">
-        <p class="hero__p">{{ s.hero.intro }}</p>
-        <a class="btn hero__film" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a>
+{%- assign s = site.data.settings -%}{%- assign n = site.data.next -%}{%- assign pl = site.data.players -%}
+<div class="k-stage" data-stage aria-hidden="true"><canvas data-ball></canvas></div>
+<svg class="k-path" data-path aria-hidden="true"></svg>
+<canvas class="k-mini" data-mini aria-hidden="true"></canvas>
+
+<section class="k-hero k-open" data-k="hero" data-hero>
+  <div class="k-lay k-lay--film" data-lay>
+    <h1 class="h k-hero__h" data-words><span>India</span> <span>plays</span></h1>
+    <div class="k-film" data-film><div class="k-film__in" data-film-in>
+      <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-hero-video>
+        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
+        <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
+        <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
+      </video></div>
+      <div class="hero__shade" data-shade aria-hidden="true"></div></div>
+    <p class="h k-hero__h" data-words aria-hidden="true"><span>India</span> <span>plays</span></p>
+  </div>
+  <div class="k-lay k-lay--ui" data-ui>
+    <div class="k-open__in" data-open>
+      <p class="h hero__h k-open__h"><span class="k-open__w" aria-hidden="true"><span data-slot>India</span> <span data-slot>plays</span></span><span class="out">From the ground up.</span></p>
+      <div class="hero__row">
+        <div class="hero__l"><p class="hero__p">{{ s.hero.intro }}</p>
+          <a class="btn btn--k" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a></div>
+        <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
       </div>
-      <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
+      <div class="rec lab"><i aria-hidden="true"></i><span aria-hidden="true">Rec</span><span data-tc aria-hidden="true">00:00:00</span><button type="button" data-pause aria-label="Pause background video">Pause</button></div>
     </div>
-  </div>
-  <div class="rec lab"><i aria-hidden="true"></i><span aria-hidden="true">Rec</span><span data-tc aria-hidden="true">00:00:00</span><button type="button" data-pause aria-label="Pause background video">Pause</button></div>
-</section>
-
-<section class="culture" data-culture aria-label="{{ s.culture.words | join: " " }}">
-  <div class="culture__stick">
-    <video muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" aria-hidden="true" tabindex="-1" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-culture-video>
-      <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-      <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
-      <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
-      <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-    </video>
-    <div class="culture__lift" data-culture-lift aria-hidden="true"></div>
-    <div class="culture__mask" data-culture-mask><h2 class="h culture__h">{% for w in s.culture.words %}<span class="w" data-w>{{ w }}</span> {% endfor %}</h2></div>
+    <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
   </div>
 </section>
 
-<section class="sec wrap" id="stories">
-  <p class="lab lab--n">01 / The Podcast</p>
-  <div class="sec__hd"><h2 class="h h--2" data-r>Stories from<br>every corner</h2><a class="lab lnk" href="{{ "/stories/" | relative_url }}">All stories <i aria-hidden="true">&rarr;</i></a></div>
-  <div class="cards cards--step">
-    {%- assign latest = site.stories | sort: "date" | reverse -%}
-    {%- for st in latest limit: 3 %}{% include story-card.html s=st %}{% endfor %}
-  </div>
+<section class="k-say" data-k="say" aria-label="{{ s.culture.words | join: " " }}">
+  <div class="k-say__in"><h2 class="h">{% for w in s.culture.words %}<span data-kw>{{ w }}</span> {% endfor %}</h2><p data-kw>{{ n.what }}</p></div>
 </section>
 
-<section class="sec sec--w" id="next-gen">
-  <div class="wrap">
-    <p class="lab lab--n">02 / Next Gen</p>
-    <h2 class="vh">Next Gen</h2>
-    <div class="tiles">{% for t in s.next_gen %}
-      <a class="tile" href="{{ t.link | relative_url }}" data-tile data-r>{% include pic.html name=t.image alt=t.alt sizes="(min-width: 700px) 46vw, 92vw" %}<span class="h tile__t">{{ t.label }}</span></a>{% endfor %}
+<section class="k-track" data-k="track">
+  <div class="k-track__stick">
+    <div class="k-track__row" data-row>
+      <header class="k-track__hd"><h2 class="h">{{ n.morning.title }}</h2><p class="k-sub">{{ n.morning.line }}</p><p class="lab">{{ n.morning.date }}</p></header>
+      {%- for x in n.morning.shots %}
+      <figure class="k-shot{% if x.wide %} k-shot--w{% endif %}{% cycle "", " k-shot--lo" %}"><div>{% include pic.html name=x.image alt=x.alt sizes="(min-width: 900px) 50vw, 90vw" %}</div><figcaption class="h">{{ x.t }}</figcaption></figure>
+      {%- endfor %}
     </div>
+    <div class="k-line" aria-hidden="true"></div>
   </div>
 </section>
 
-<section class="beyond" id="beyond-limits">
-  <div class="beyond__img" data-r>{% include pic.html name=s.beyond.image alt=s.beyond.alt sizes="(min-width: 900px) 50vw, 100vw" %}</div>
-  <div class="beyond__in wrap">
-    <p class="lab lab--n">03 / Beyond Limits</p>
-    <h2 class="h h--2" data-r>{{ s.beyond.headline }}</h2>
-    <p class="lead" data-r>{{ s.beyond.line }}</p>
-    <a class="btn btn--w btn--l" href="{{ "/support/" | relative_url }}" data-r>Support an athlete</a>
-    <p class="lab beyond__c">{{ s.beyond.credit }}</p>
+<span class="k-anchor" id="trials"></span>
+<section class="k-goal" data-k="goal">
+  <div class="k-lay k-lay--word"><h2 class="h k-hero__h"><span data-word>{{ n.trials.title }}</span></h2></div>
+  <div class="k-lay k-lay--ui">
+    <div class="k-kicker" data-kicker role="img" aria-label="{{ n.trials.kick_alt }}"><img src="{{ "/assets/img/cut/kick.webp" | relative_url }}" alt="" width="2485" height="2073" loading="lazy" decoding="async"></div>
+    <div class="k-poster"><p class="h k-poster__h" aria-hidden="true"><span data-word-end>{{ n.trials.title }}</span></p>
+      {%- assign six = site.data.images["cut/c-six"] %}
+      <img data-three src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async"></div>
+    <div class="k-goal__cta"><p class="k-sub">{{ n.trials.line }}</p><a class="btn btn--k btn--l" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a></div>
   </div>
 </section>
 
-<section class="sec" id="journeys">
-  <div class="wrap">
-    <p class="lab lab--n">04 / The Journey</p>
-    <h2 class="h h--2" data-r>The road to matchday</h2>
+<section class="k-trials" data-k="trials">
+  <div class="k-trials__top">
+    <h2 class="h k-trials__h">Trials</h2>
+    {%- assign six = site.data.images["cut/c-six"] %}
+    <img class="k-trials__six" src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async" data-par="-.12">
+    <div class="k-trials__cta"><p class="k-sub">{{ n.trials.line }}</p><a class="btn btn--k btn--l" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a></div>
   </div>
-  <div class="road" tabindex="0" role="group" aria-label="Journey chapters, scroll sideways on small screens">{% for c in site.data.journeys.chapters %}
-    <a class="chap" href="https://www.youtube.com/watch?v={{ c.video }}" data-yt="{{ c.video }}"{% if c.start %} data-start="{{ c.start }}"{% endif %} data-ev="journey_play" data-r>
-      <span class="chap__img">{% include pic.html name=c.image alt=c.alt sizes="(min-width: 900px) 23vw, 76vw" %}<span class="play play--s">{% include play.html %}</span></span>
-      <span class="chap__t"><span class="lab">{{ forloop.index | prepend: "0" }}</span> {{ c.title }}</span>
-      <span class="lab chap__m">{{ c.place }}<br>{{ c.date }}</span>
-    </a>{% endfor %}
+  <div class="wrap k-trials__g">
+    {%- for x in n.trials.shots %}<figure>{% include pic.html name=x.image alt=x.alt sizes="(min-width: 900px) 46vw, 92vw" %}<figcaption class="h">{{ x.t }}</figcaption></figure>{% endfor -%}
+  </div>
+  <p class="lab wrap k-trials__c">{{ n.trials.place }}, {{ n.trials.date }}</p>
+</section>
+
+<section class="k-cards" data-k="cards" id="players">
+  <div class="wrap k-cards__hd"><h2 class="h h--2">{{ n.players }}</h2><p>{{ n.players_note }}</p></div>
+  <div class="k-deck" tabindex="0" role="group" aria-label="Player cards, scroll sideways">
+    {%- for p in pl.players %}{% include player-card.html p=p attrs=pl.attributes %}{% endfor %}
+    {%- for p in pl.para %}{% assign a = nil %}{% for x in site.athletes %}{% if x.slug == p.athlete %}{% assign a = x %}{% endif %}{% endfor %}{% include player-card.html p=p a=a %}{% endfor %}
   </div>
 </section>
 
-<section class="sec wrap" id="watch">
-  <p class="lab lab--n">Watch</p>
-  <h2 class="vh">Watch by topic</h2>
-  <div class="idx">
-    {%- assign top = site.watch | where_exp: "t", "t.home_order" | sort: "home_order" -%}
-    {%- for tp in top %}{% include idx-row.html t=tp %}{% endfor %}
-  </div>
-  <a class="lab lnk idx__all" href="{{ "/watch/" | relative_url }}">All topics <i aria-hidden="true">&rarr;</i></a>
+<section class="k-city" data-k="city">
+  <div class="k-city__in"><h2 class="h k-city__h">{{ n.cities_title }}</h2>
+    <p class="h">{% for c in n.cities %}<span data-kw>{{ c }}</span>&#32;{% endfor %}</p></div>
 </section>
 
-<section class="lost" id="the-lost-heroes">
-  {% include pic.html name=s.lost_heroes.image alt=s.lost_heroes.alt sizes="100vw" %}
-  <div class="lost__in wrap">
-    <p class="lab lab--n">05 / The Lost Heroes</p>
-    <h2 class="h lost__h" data-r>{{ s.lost_heroes.title_top }}<br>{{ s.lost_heroes.title_bottom }}</h2>
-    <div class="lost__row">
-      <a class="play play--l" href="https://www.youtube.com/watch?v={{ s.lost_heroes.video }}" data-yt="{{ s.lost_heroes.video }}" data-ev="teaser_play" aria-label="{{ s.lost_heroes.play_label }}">{% include play.html %}</a>
-      <p class="lab">{{ s.lost_heroes.status }}<br>{{ s.lost_heroes.status_detail }}</p>
-      <a class="lab lnk" href="{{ "/the-lost-heroes/" | relative_url }}">About the film <i aria-hidden="true">&rarr;</i></a>
-    </div>
+<section class="k-st wrap" data-k="stories" id="stories">
+  <h2 class="h h--2">{{ n.stories | join: "<br>" }}</h2>
+  {%- assign latest = site.stories | sort: "date" | reverse %}
+  <div class="k-st__l">{% for x in latest %}
+    <a href="{{ x.url | relative_url }}"><span class="k-st__i">{% include pic.html name=x.cover alt="" sizes="(min-width: 900px) 20vw, 34vw" %}</span><span class="h k-st__t">{{ x.title }}</span><span class="k-st__m">{{ x.guest }}<br>{{ x.region }}</span></a>{% endfor %}
+    <a href="{{ "/the-lost-heroes/" | relative_url }}"><span class="k-st__i">{% include pic.html name=s.lost_heroes.image alt="" sizes="(min-width: 900px) 20vw, 34vw" %}</span><span class="h k-st__t">The Lost Heroes</span><span class="k-st__m">{{ s.lost_heroes.status }}<br>{{ s.lost_heroes.status_detail }}</span></a>
   </div>
 </section>
 
-<section class="sec sec--w" id="services">
-  <div class="wrap">
-    <p class="lab lab--n">06 / What we do</p>
-    <h2 class="vh">Services</h2>
-    <div class="svcs">
-      {%- assign svs = site.services | sort: "order" -%}
-      {%- for x in svs %}
-      <article class="svc" data-r>
-        <p class="lab">{{ x.order | prepend: "0" | slice: -2, 2 }}</p>
-        <h3 class="svc__t"><a href="{{ x.url | relative_url }}">{{ x.title }}</a></h3>
-        <p class="svc__p">{{ x.line }}</p>
-        <a class="lab lnk" href="{{ "/contact/" | relative_url }}?service={{ x.slug }}" aria-label="Enquire about {{ x.title }}">Enquire <i aria-hidden="true">&rarr;</i></a>
-      </article>{% endfor %}
-    </div>
-  </div>
+<section class="k-svc" data-k="services" id="services">
+  <div class="wrap"><div class="k-svc__hd"><h2 class="h h--2">{{ n.work | join: "<br>" }}</h2><p class="k-sub">{{ n.work_for }}</p></div>
+    <div class="k-svc__l">{% assign svs = site.services | sort: "order" %}{% for x in svs %}
+      <a href="{{ x.url | relative_url }}"><span class="h">{{ x.title }}</span><span>{{ x.line }}</span></a>{% endfor %}
+    </div></div>
+</section>
+
+<section class="k-end" data-k="end">
+  <h2 class="h k-hero__h"><span>Your</span> <span>turn</span></h2>
+  <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
+  <div class="k-hero__row"><p class="k-hero__p">Play. Tell a story. Back a player.</p>
+    <div class="k-end__b"><a class="btn btn--k btn--l" href="{{ "/contact/" | relative_url }}">Talk to us</a><a class="btn btn--l" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></div></div>
 </section>

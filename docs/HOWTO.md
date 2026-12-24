@@ -23,9 +23,7 @@ Watch topics → pick one → add its YouTube ID, title and kind. The picture co
 
 Watch topics → pick one → Written guide. Each step needs a title and a few short lines. Add the YouTube ID and the second it starts at, and the step gets a "Watch at 1:24" link. Set "Last checked" whenever you re-check fees, dates or prices. Recheck the trials guide at the start of each season (IKF fee and birth years, AIFF rules).
 
-## Player cards (preview homepage)
-
-The preview is at `/next/` and is hidden from Google. The current homepage is untouched until the team decides.
+## Homepage and player cards
 
 Edit `_data/players.yml`. Yellow cards are club players, white cards are para athletes.
 

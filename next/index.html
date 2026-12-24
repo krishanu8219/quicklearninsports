@@ -1,119 +1,14 @@
 ---
-layout: default
-title: Preview
-seo_title: "New homepage preview"
-description: Preview of the new QuickLearnInSports homepage.
+layout: null
 permalink: /next/
-preview_home: true
-music: true
-noindex: true
 sitemap: false
 ---
-{%- assign s = site.data.settings -%}{%- assign n = site.data.next -%}{%- assign pl = site.data.players -%}
-<div class="k-stage" data-stage aria-hidden="true"><canvas data-ball></canvas></div>
-<svg class="k-path" data-path aria-hidden="true"></svg>
-<canvas class="k-mini" data-mini aria-hidden="true"></canvas>
-
-<section class="k-hero k-open" data-k="hero" data-hero>
-  <div class="k-lay k-lay--film" data-lay>
-    <h1 class="h k-hero__h" data-words><span>India</span> <span>plays</span></h1>
-    <div class="k-film" data-film><div class="k-film__in" data-film-in>
-      <video class="hero__v" muted loop playsinline preload="none" poster="{{ "/assets/img/hero-poster-1080.webp" | relative_url }}" data-poster-m="{{ "/assets/img/hero-poster-720.webp" | relative_url }}" aria-label="Street football, boxing and gallis in Mathura" data-colour="{{ "/assets/video/hero-colour-1080.mp4" | relative_url }}" data-colour-m="{{ "/assets/video/hero-colour-720.mp4" | relative_url }}" data-colour-poster="{{ "/assets/img/hero-poster-colour-1080.webp" | relative_url }}" data-colour-poster-m="{{ "/assets/img/hero-poster-colour-720.webp" | relative_url }}" data-hero-video>
-        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-        <source media="(max-width: 767px) and (orientation: portrait)" src="{{ "/assets/video/hero-720.mp4" | relative_url }}" type="video/mp4">
-        <source src="{{ "/assets/video/hero-1080.mp4" | relative_url }}" type="video/mp4">
-        <source src="{{ "/assets/video/hero-1080.webm" | relative_url }}" type='video/webm; codecs="vp9"'>
-      </video></div>
-      <div class="hero__shade" data-shade aria-hidden="true"></div></div>
-    <p class="h k-hero__h" data-words aria-hidden="true"><span>India</span> <span>plays</span></p>
-  </div>
-  <div class="k-lay k-lay--ui" data-ui>
-    <div class="k-open__in" data-open>
-      <p class="h hero__h k-open__h"><span class="k-open__w" aria-hidden="true"><span data-slot>India</span> <span data-slot>plays</span></span><span class="out">From the ground up.</span></p>
-      <div class="hero__row">
-        <div class="hero__l"><p class="hero__p">{{ s.hero.intro }}</p>
-          <a class="btn btn--k" href="https://www.youtube.com/watch?v={{ s.hero.film_video }}" data-yt="{{ s.hero.film_video }}" data-ev="film_play"><span class="tri">{% include play.html %}</span>Watch the film</a></div>
-        <dl class="stats">{% for x in s.stats %}<div><dt class="lab">{{ x.label }}</dt><dd>{{ x.value }}</dd></div>{% endfor %}</dl>
-      </div>
-      <div class="rec lab"><i aria-hidden="true"></i><span aria-hidden="true">Rec</span><span data-tc aria-hidden="true">00:00:00</span><button type="button" data-pause aria-label="Pause background video">Pause</button></div>
-    </div>
-    <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
-  </div>
-</section>
-
-<section class="k-say" data-k="say" aria-label="{{ s.culture.words | join: " " }}">
-  <div class="k-say__in"><h2 class="h">{% for w in s.culture.words %}<span data-kw>{{ w }}</span> {% endfor %}</h2><p data-kw>{{ n.what }}</p></div>
-</section>
-
-<section class="k-track" data-k="track">
-  <div class="k-track__stick">
-    <div class="k-track__row" data-row>
-      <header class="k-track__hd"><h2 class="h">{{ n.morning.title }}</h2><p class="k-sub">{{ n.morning.line }}</p><p class="lab">{{ n.morning.date }}</p></header>
-      {%- for x in n.morning.shots %}
-      <figure class="k-shot{% if x.wide %} k-shot--w{% endif %}{% cycle "", " k-shot--lo" %}"><div>{% include pic.html name=x.image alt=x.alt sizes="(min-width: 900px) 50vw, 90vw" %}</div><figcaption class="h">{{ x.t }}</figcaption></figure>
-      {%- endfor %}
-    </div>
-    <div class="k-line" aria-hidden="true"></div>
-  </div>
-</section>
-
-<span class="k-anchor" id="trials"></span>
-<section class="k-goal" data-k="goal">
-  <div class="k-lay k-lay--word"><h2 class="h k-hero__h"><span data-word>{{ n.trials.title }}</span></h2></div>
-  <div class="k-lay k-lay--ui">
-    <div class="k-kicker" data-kicker role="img" aria-label="{{ n.trials.kick_alt }}"><img src="{{ "/assets/img/cut/kick.webp" | relative_url }}" alt="" width="2485" height="2073" loading="lazy" decoding="async"></div>
-    <div class="k-poster"><p class="h k-poster__h" aria-hidden="true"><span data-word-end>{{ n.trials.title }}</span></p>
-      {%- assign six = site.data.images["cut/c-six"] %}
-      <img data-three src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async"></div>
-    <div class="k-goal__cta"><p class="k-sub">{{ n.trials.line }}</p><a class="btn btn--k btn--l" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a></div>
-  </div>
-</section>
-
-<section class="k-trials" data-k="trials">
-  <div class="k-trials__top">
-    <h2 class="h k-trials__h">Trials</h2>
-    {%- assign six = site.data.images["cut/c-six"] %}
-    <img class="k-trials__six" src="{{ "/assets/img/cut/c-six.webp" | relative_url }}" width="{{ six.ow }}" height="{{ six.oh }}" alt="Three players in numbered trial bibs, eyes on a high ball" loading="lazy" decoding="async" data-par="-.12">
-    <div class="k-trials__cta"><p class="k-sub">{{ n.trials.line }}</p><a class="btn btn--k btn--l" href="{{ "/watch/football-trials-india/#guide" | relative_url }}">How to get selected</a></div>
-  </div>
-  <div class="wrap k-trials__g">
-    {%- for x in n.trials.shots %}<figure>{% include pic.html name=x.image alt=x.alt sizes="(min-width: 900px) 46vw, 92vw" %}<figcaption class="h">{{ x.t }}</figcaption></figure>{% endfor -%}
-  </div>
-  <p class="lab wrap k-trials__c">{{ n.trials.place }}, {{ n.trials.date }}</p>
-</section>
-
-<section class="k-cards" data-k="cards" id="players">
-  <div class="wrap k-cards__hd"><h2 class="h h--2">{{ n.players }}</h2><p>{{ n.players_note }}</p></div>
-  <div class="k-deck" tabindex="0" role="group" aria-label="Player cards, scroll sideways">
-    {%- for p in pl.players %}{% include player-card.html p=p attrs=pl.attributes %}{% endfor %}
-    {%- for p in pl.para %}{% assign a = nil %}{% for x in site.athletes %}{% if x.slug == p.athlete %}{% assign a = x %}{% endif %}{% endfor %}{% include player-card.html p=p a=a %}{% endfor %}
-  </div>
-</section>
-
-<section class="k-city" data-k="city">
-  <div class="k-city__in"><h2 class="h k-city__h">{{ n.cities_title }}</h2>
-    <p class="h">{% for c in n.cities %}<span data-kw>{{ c }}</span>&#32;{% endfor %}</p></div>
-</section>
-
-<section class="k-st wrap" data-k="stories" id="stories">
-  <h2 class="h h--2">{{ n.stories | join: "<br>" }}</h2>
-  {%- assign latest = site.stories | sort: "date" | reverse %}
-  <div class="k-st__l">{% for x in latest %}
-    <a href="{{ x.url | relative_url }}"><span class="k-st__i">{% include pic.html name=x.cover alt="" sizes="(min-width: 900px) 20vw, 34vw" %}</span><span class="h k-st__t">{{ x.title }}</span><span class="k-st__m">{{ x.guest }}<br>{{ x.region }}</span></a>{% endfor %}
-    <a href="{{ "/the-lost-heroes/" | relative_url }}"><span class="k-st__i">{% include pic.html name=s.lost_heroes.image alt="" sizes="(min-width: 900px) 20vw, 34vw" %}</span><span class="h k-st__t">The Lost Heroes</span><span class="k-st__m">{{ s.lost_heroes.status }}<br>{{ s.lost_heroes.status_detail }}</span></a>
-  </div>
-</section>
-
-<section class="k-svc" data-k="services" id="services">
-  <div class="wrap"><div class="k-svc__hd"><h2 class="h h--2">{{ n.work | join: "<br>" }}</h2><p class="k-sub">{{ n.work_for }}</p></div>
-    <div class="k-svc__l">{% assign svs = site.services | sort: "order" %}{% for x in svs %}
-      <a href="{{ x.url | relative_url }}"><span class="h">{{ x.title }}</span><span>{{ x.line }}</span></a>{% endfor %}
-    </div></div>
-</section>
-
-<section class="k-end" data-k="end">
-  <h2 class="h k-hero__h"><span>Your</span> <span>turn</span></h2>
-  <button class="k-kick" type="button" data-kick aria-label="Kick the ball"></button>
-  <div class="k-hero__row"><p class="k-hero__p">Play. Tell a story. Back a player.</p>
-    <div class="k-end__b"><a class="btn btn--k btn--l" href="{{ "/contact/" | relative_url }}">Talk to us</a><a class="btn btn--l" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></div></div>
-</section>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>QuickLearnInSports</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ "/" | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ "/" | relative_url }}">
+<p><a href="{{ "/" | relative_url }}">The new homepage has moved here.</a></p>
+</html>

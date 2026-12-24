@@ -1,4 +1,4 @@
-/* Preview homepage: one football carries the page from the first screen to the last. */
+/* Homepage: one football carries the page from the first screen to the last. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const root = document.documentElement;
@@ -230,6 +230,10 @@
   all(); addEventListener('resize', all); addEventListener('load', all);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   if (ball && window.ResizeObserver) { let h = 0; new ResizeObserver(() => { const n = document.documentElement.scrollHeight; if (Math.abs(n - h) > 2) { h = n; layPath(); } }).observe(document.body); }
+  const nav = performance.getEntriesByType('navigation')[0]; let touched = !location.hash || (nav && nav.type !== 'navigate');
+  const jump = () => { if (touched) return; const to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, () => { touched = true; }, { passive: true, once: true }));
+  jump(); addEventListener('load', () => { jump(); setTimeout(() => { jump(); touched = true; }, 700); });
   let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; page(); }); } }, { passive: true });
   if (ball) {
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { m.x = (e.clientX / W) * 2 - 1; m.y = 1 - (e.clientY / H) * 2; } }, { passive: true });

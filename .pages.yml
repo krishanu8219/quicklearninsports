@@ -131,7 +131,7 @@ content:
           - { name: video, label: YouTube video ID, type: string }
           - { name: image, label: Image, type: image }
   - name: journeys
-    label: The Journey
+    label: The Journey (not on the homepage now)
     type: file
     path: _data/journeys.yml
     fields:
@@ -148,3 +148,49 @@ content:
           - { name: alt, label: Photo description, type: string }
           - { name: video, label: YouTube video ID, type: string }
           - { name: start, label: Start at (seconds), type: number }
+  - name: homepage
+    label: Homepage headlines
+    type: file
+    path: _data/next.yml
+    fields:
+      - { name: what, label: Line under We build sports culture, type: string }
+      - { name: players, label: Player cards headline, type: string }
+      - { name: players_note, label: Player cards note, type: string }
+      - { name: cities_title, label: "Cities headline (keep the number right)", type: string }
+      - { name: stories, label: "Stories headline (one item per line)", type: string, list: true }
+      - { name: work, label: "Services headline (one item per line)", type: string, list: true }
+      - { name: work_for, label: Services line, type: string }
+      - { name: cities, label: Cities, type: string, list: true }
+      - name: morning
+        label: Sunday morning
+        type: object
+        fields:
+          - { name: title, label: Headline, type: string }
+          - { name: line, label: Line, type: string }
+          - { name: date, label: Date, type: string }
+          - name: shots
+            label: Photos
+            type: object
+            list: true
+            fields:
+              - { name: t, label: Time, type: string }
+              - { name: image, label: Photo, type: string }
+              - { name: alt, label: Photo description, type: string }
+              - { name: wide, label: Wide photo, type: boolean }
+      - name: trials
+        label: Trials
+        type: object
+        fields:
+          - { name: title, label: Word, type: string }
+          - { name: line, label: Line, type: string }
+          - { name: kick_alt, label: Description of the kick, type: string }
+          - { name: place, label: Place, type: string }
+          - { name: date, label: Date, type: string }
+          - name: shots
+            label: Photos
+            type: object
+            list: true
+            fields:
+              - { name: t, label: Time, type: string }
+              - { name: image, label: Photo, type: string }
+              - { name: alt, label: Photo description, type: string }
