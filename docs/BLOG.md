@@ -22,6 +22,8 @@ On that Mac use `.venv/bin/python` instead of `python3`: it has the picture tool
 1. `python3 scripts/podcast.py queue` lists the episodes without a post, then long videos that may be one. Read the description of those first.
 2. `python3 scripts/podcast.py fetch ID DIR` saves captions (`.txt`, with `[m:ss = seconds]` marks), details (`.desc`) and four
    pictures. Wait 30 seconds before the next episode. If YouTube answers 429 or asks for a sign-in, stop. Do not work around it.
+   Then the site owner can open the video in their own browser, signed in, and use "Show transcript" under the description.
+   No transcript there means the video has no captions: the team adds them in YouTube Studio first (Zy-0Xcwk4xY waits for this).
 3. Read the whole transcript. `hi-orig` is what was said. An `en-orig` file next to it is a machine translation: a help, not a source.
 4. Write `_blog/short-search-phrase.md` in the shape below.
 5. `python3 scripts/podcast.py thumb ID` saves the video's own thumbnail. It is the picture of the post, on the card and at the top.
