@@ -2,7 +2,7 @@
  * Saves website form submissions to a Google Sheet and emails them to the team.
  * Set-up steps are in docs/HOWTO.md. Change the address below before deploying.
  */
-const TEAM_EMAIL = 'CHANGE-ME@example.com';
+const TEAM_EMAIL = 'contact@quicklearninsports.com';
 
 function doPost(e) {
   const p = e.parameter || {};

@@ -263,6 +263,8 @@ a:hover>.play,a:hover .play--s,.play--l:hover{transform:scale(1.06)}
 .two>h2.lab{color:var(--t3)}
 .side a{display:inline-block;padding:8px 0}
 .side i{font-style:normal}
+.mail{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.side .mail{font-size:16px}
 .side a:hover{text-decoration:underline;text-underline-offset:5px}
 .lines li{font:400 clamp(30px,4vw,60px)/1.08 var(--d);text-transform:uppercase;padding:18px 0;border-top:1px solid var(--ln)}
 .lines li:last-child{border-bottom:1px solid var(--ln)}

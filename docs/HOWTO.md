@@ -49,9 +49,9 @@ Upload photos in colour. The site shows them in black and white, and the Colour 
 
 ## Connect the forms
 
-Until this is done, the forms copy the message and open the Instagram DM.
+Until this is done, Send opens an email to the address in `_data/settings.yml` (`email`) with everything filled in, and offers the Instagram DM as a backup. The visitor still has to press send in their mail app.
 
-1. Make a Google Sheet. Extensions → Apps Script. Paste `docs/forms-apps-script.gs` and set `TEAM_EMAIL`.
+1. Make a Google Sheet. Extensions → Apps Script. Paste `docs/forms-apps-script.gs`. It sends to `TEAM_EMAIL`, already set.
 2. Deploy → New deployment → Web app. Execute as: Me. Access: Anyone.
 3. Copy the web app URL into `form_endpoint` in `_config.yml`.
 

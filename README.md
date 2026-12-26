@@ -43,6 +43,6 @@ Story covers, athlete photos and Journey photos are stills from the channel's ow
 - Check the city list and the places in `_data/next.yml`. The photo files have no location.
 - Photos from the Drive folder "QUICKLEARNINSPORTS - WEBSITE" (Dec 2026): Krishanu confirmed on 21 Dec 2026 that consent is in place. Ask again for any new photo of a child.
 - Original photos for the stories (still 720p video frames), 3 to 6 per story.
-- Contact email, GA4 ID, domain.
+- GA4 ID, domain.
 - Lost Heroes teaser link and release date, if a new film is coming. The section currently plays the 2022 documentary.
 - Episode numbers (now in site order), services copy and selected work.

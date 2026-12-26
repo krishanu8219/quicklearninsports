@@ -313,12 +313,16 @@
         btn.disabled = false;
         return;
       }
-      // No inbox connected yet (form_endpoint in _config.yml is empty): hand over to Instagram.
+      // No inbox connected yet (form_endpoint in _config.yml is empty): open an email with everything filled in.
       const text = ['name', 'email', 'phone', 'service', 'help', 'message'].filter((k) => data.get(k)).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${data.get(k)}`).join('\n');
       let copied = false;
       try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* clipboard blocked */ }
-      const a = Object.assign(document.createElement('a'), { href: form.dataset.dm, target: '_blank', rel: 'noopener', textContent: 'Open Instagram DM' });
-      msg.replaceChildren(copied ? 'Message copied. Paste it in our DM: ' : 'Send us this in a DM: ', a);
+      const about = data.get('service') || (kind === 'support' ? 'Support an athlete' : 'Message');
+      const mail = Object.assign(document.createElement('a'), { textContent: form.dataset.mail,
+        href: `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`${about}: ${data.get('name')}`)}&body=${encodeURIComponent(text.replace(/\r?\n/g, '\r\n'))}` });
+      const dm = Object.assign(document.createElement('a'), { href: form.dataset.dm, target: '_blank', rel: 'noopener', textContent: 'Instagram DM' });
+      msg.replaceChildren('Your email is ready. Press send in your mail app. ', copied ? 'No mail app? We copied your message. Paste it to ' : 'No mail app? Write to ', mail, ' or in our ', dm, '.');
+      mail.click();
     });
   });
 })();

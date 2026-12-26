@@ -1,5 +1,5 @@
 {%- comment -%} include.kind = contact | support | service ; include.service = slug {%- endcomment -%}
-<form class="form" data-form="{{ include.kind }}" data-endpoint="{{ site.form_endpoint }}" data-dm="{{ site.data.settings.social.instagram_dm }}" method="post" novalidate>
+<form class="form" data-form="{{ include.kind }}" data-endpoint="{{ site.form_endpoint }}" data-mail="{{ site.data.settings.email }}" data-dm="{{ site.data.settings.social.instagram_dm }}" method="post" novalidate>
   <input type="hidden" name="form" value="{{ include.kind }}">
   <input type="hidden" name="page" value="{{ page.url }}">
   <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
