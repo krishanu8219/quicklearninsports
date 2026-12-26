@@ -8,9 +8,9 @@ lang: en
 timezone: Asia/Kolkata
 future: true
 
-# Forms: paste the Google Apps Script web app URL here (see docs/HOWTO.md).
-# While this is empty, forms hand the visitor over to the Instagram DM instead.
-form_endpoint: ""
+# Forms go here: a Cloudflare Worker that emails the team through Resend (see docs/HOWTO.md).
+# If it does not answer, or this is empty, Send opens an email with everything filled in.
+form_endpoint: "https://forms.icy-math-cb91.workers.dev"
 
 # Analytics: GA4 measurement ID, e.g. G-XXXXXXXXXX. Nothing loads while empty.
 ga4_id: ""

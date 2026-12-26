@@ -49,7 +49,7 @@ Upload photos in colour. The site shows them in black and white, and the Colour 
 
 ## Connect the forms
 
-Until this is done, Send opens an email to the address in `_data/settings.yml` (`email`) with everything filled in, and offers the Instagram DM as a backup. The visitor still has to press send in their mail app.
+Done on 26 Dec 2026 with Resend: the visitor presses Send and the email arrives at contact@quicklearninsports.com. If the Worker does not answer, Send opens an email with everything filled in, and offers the Instagram DM as a backup.
 
 ### With Resend: the visitor presses Send and the email arrives
 
@@ -58,11 +58,11 @@ Resend sends the email. A small free Cloudflare Worker sits in between and keeps
 1. resend.com: done on 26 Dec 2026. The domain is added and these records are in Squarespace (Domains > DNS settings): TXT `resend._domainkey`,
    CNAME `rsend`, CNAME `send`, TXT `_dmarc`. Leave them there, and leave the Google MX, `v=spf1` and `google._domainkey` records alone.
    Never turn on "Enable receiving" in Resend or add its MX record: the team's email would stop arriving in Google.
-2. When the domain says Verified: API keys > Create, permission "Sending access".
-3. cloudflare.com: create an account for QuickLearnInSports with a team email. Its address shows in the site's public code, so do not share an
-   account with another project. Workers > Create > paste `docs/forms-resend-worker.js` > Deploy.
-4. In the Worker: Settings > Variables and secrets > add the secret `RESEND_API_KEY` with the key from step 2.
-5. Copy the Worker's address (`https://….workers.dev`) into `form_endpoint` in `_config.yml`, then send a test from the contact page.
+2. Resend key "Website forms": sending only, only from this domain. To replace it: Resend > API keys > Create API key with the same choices.
+3. cloudflare.com, signed in as contact@quicklearninsports.com: the Worker is called `forms`. Its code is `docs/forms-resend-worker.js` on one line.
+   To change it: edit that file, then Workers & Pages > forms > Edit code > paste > Deploy.
+4. The key is the Worker's secret `RESEND_API_KEY` (forms > Settings > Variables and secrets).
+5. The Worker's address is `form_endpoint` in `_config.yml`. After any change, send a test from the contact page.
 
 If the Worker does not answer, the form falls back to opening an email.
 
