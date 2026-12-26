@@ -34,7 +34,7 @@ Watch topics → pick one → Written guide. Each step needs a title and a few s
 Edit `_data/players.yml`. Yellow cards are club players, white cards are para athletes.
 
 - Each club player needs a name, position, shirt number, foot, level and six ratings from 1 to 99: Pace, Finish, Vision, Touch, Press, Engine. The big number is their average.
-- The four yellow cards are samples with made-up ratings. Replace them with what the coaches decide, then delete `sample: true`.
+- The four yellow cards (The Winger, The Captain, The Playmaker, The Engine) are roles, not named players. Do not put a real name on one of them without the ratings the coaches gave that player.
 - Leave `ratings` out for a player who has not been assessed yet.
 - For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough.
 - A new photo needs its background removed and saved as `assets/img/cut/<name>.webp`, with its size in `_data/images.json`.

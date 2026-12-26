@@ -10,7 +10,6 @@
       <div class="pc__b"><h3 class="h">{{ p.name }}</h3>
         {%- if p.ratings %}<ul>{% for r in p.ratings %}<li><b>{{ r }}</b><span>{{ include.attrs[forloop.index0] }}</span></li>{% endfor %}</ul>
         {%- else %}<p class="pc__a"><b class="h">{{ p.big }}</b><span>{{ p.line }}</span></p>{% endif %}</div>
-      {%- if p.sample %}<span class="pc__s">Sample</span>{% endif %}
     </div>
     <div class="pc__k" inert>
       <p class="h pc__kn">{{ p.name }}</p>
