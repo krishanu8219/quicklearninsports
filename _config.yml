@@ -44,6 +44,12 @@ defaults:
 plugins:
   - jekyll-sitemap
 
+# Jekyll skips names that start with "_", but some YouTube video IDs do.
+include:
+  - .htaccess
+  - "_*.webp"
+  - "_*.jpg"
+
 exclude:
   - README.md
   - docs
