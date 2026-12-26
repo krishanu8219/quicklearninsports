@@ -1,0 +1,17 @@
+# The donation block on /support/. Empty lines stay hidden on the site.
+donate_url: https://pages.razorpay.com/bsfdonation   # Braj Sports Foundation's own Razorpay page
+phone: "+91 63979 20829"
+whatsapp: "916397920829"        # country code and number, digits only
+email: contact@brajsportsfoundation.com
+pan_note: "For more than ₹2,000 the page asks for your PAN."
+tax_note: ""                    # e.g. the 80G line, once the foundation confirms the wording
+
+# Bank transfer. Copy these from the foundation, letter by letter, then check them twice.
+bank: []
+#  - { label: "Account name", value: "" }
+#  - { label: "Account number", value: "" }
+#  - { label: "IFSC", value: "" }
+
+# Fundraisers with a target. raised and goal are plain numbers.
+campaigns: []
+#  - { title: "", line: "", raised: 0, goal: 0, url: "" }

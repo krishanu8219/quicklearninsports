@@ -1,0 +1,38 @@
+# Checks the YouTube channel about every 15 days (1st and 16th of the month, 08:30 in India)
+# and adds new videos to the Watch pages. Run it any time: Actions > New videos from YouTube > Run workflow.
+name: New videos from YouTube
+
+on:
+  schedule:
+    - cron: "0 3 1,16 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the new videos
+  pages: write      # to ask GitHub Pages for a rebuild
+
+concurrency: youtube-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yt-dlp pillow
+      - run: python scripts/youtube_sync.py
+      - name: Publish if there is something new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/videos.json _data/images.json assets/img/v
+          git commit -m "New videos from YouTube"
+          git pull --rebase origin main
+          git push
+          gh api --method POST "repos/${{ github.repository }}/pages/builds"

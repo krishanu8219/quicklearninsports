@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- assign body = content | replace: '<p><a href="https://www.youtube.com/watch?v=', '<p class="post__at"><a class="lab lnk" data-moment data-ev="blog_moment" href="https://www.youtube.com/watch?v=' -%}
+{%- assign cov = "b/" | append: page.video -%}
+{%- assign mins = content | number_of_words | divided_by: 200 | plus: 1 -%}
+{%- assign tp = site.watch | where: "slug", page.topic | first -%}
+{%- assign all = site.blog | sort: "video_date" | reverse -%}
+{%- assign at = 0 -%}{%- for x in all -%}{%- if x.url == page.url -%}{%- assign at = forloop.index -%}{%- endif -%}{%- endfor -%}
+<article>
+  <header class="post__top wrap">
+    <div class="post__hd">
+      <p class="lab lab--n"><a href="{{ "/blog/" | relative_url }}">Blog</a> / {{ page.category }}</p>
+      <h1 class="h">{{ page.title }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <p class="lab post__m">{{ page.guest }}, {{ page.role }}<br>{{ mins }} min read / {{ page.date | date: "%-d %b %Y" }}</p>
+    </div>
+    <div class="post__img">{% include pic.html name=cov alt=page.guest sizes="(min-width: 900px) 34vw, 1px" loading="eager" %}</div>
+  </header>
+  <div class="sec sec--w"><div class="wrap post__g">
+    <aside class="post__side">
+      <h2 class="lab">In short</h2>
+      <ul>{% for p in page.points %}<li>{{ p }}</li>{% endfor %}</ul>
+    </aside>
+    <div class="post">
+      <a class="yt yt--in" href="https://www.youtube.com/watch?v={{ page.video }}" data-yt-inline="{{ page.video }}" data-ev="podcast_play" aria-label="Play the episode with {{ page.guest | escape }}">
+        {% assign th = "v/" | append: page.video %}{% include pic.html name=th alt="" sizes="(min-width: 1000px) 720px, 92vw" loading="eager" %}
+        <span class="play">{% include play.html %}</span><span class="lab yt__t">Full episode / {{ page.length }}</span>
+      </a>
+      {{ body }}
+      {%- if page.faq %}
+      <h2>Questions</h2>
+      <div class="faq">{% for x in page.faq %}<div><h3>{{ x.q }}</h3><p>{{ x.a }}</p></div>{% endfor %}</div>
+      {%- endif %}
+      <p class="post__src">Written from our episode "{{ page.video_title }}", published on {{ page.video_date | date: "%-d %B %Y" }}. The views are the guest's own. Quotes from Hindi are translated.</p>
+      {%- if tp %}
+      <p><a class="lab lnk" href="{{ tp.url | relative_url }}">More on {{ tp.title }} <i aria-hidden="true">&rarr;</i></a></p>
+      {%- endif %}
+      <div class="post__sh">
+        <a class="btn btn--solid" href="https://wa.me/?text={{ page.title | append: " " | append: site.url | append: site.baseurl | append: page.url | url_encode }}" target="_blank" rel="noopener" data-ev="share">WhatsApp</a>
+        <button class="btn" type="button" data-copy="{{ page.url | absolute_url }}" data-ev="share">Copy link</button>
+      </div>
+    </div>
+  </div></div>
+</article>
+{%- if all.size > 1 %}
+<section class="wrap sec"><p class="lab lab--n">Read next</p><div class="cards">
+{%- for i in (0..2) -%}{%- assign k = at | plus: i | modulo: all.size -%}{%- assign nx = all[k] -%}{%- if nx.url != page.url -%}{% include post-card.html p=nx %}{%- endif -%}{%- endfor -%}
+</div></section>
+{%- endif %}

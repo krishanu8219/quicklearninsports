@@ -19,6 +19,12 @@ Edit `_data/settings.yml` (headline, intro, stats, Lost Heroes line, links). Jou
 
 Watch topics → pick one → add its YouTube ID, title and kind. The picture comes from YouTube until a prepared thumbnail is added. `docs/channel-map.csv` lists all 1,105 videos by niche (29 Nov 2026).
 
+## New videos and blog posts
+New videos arrive by themselves on the 1st and 16th of each month. To fetch them today: GitHub > Actions > New videos from YouTube > Run workflow. The blog is for podcasts only. Everything about both is in [BLOG.md](BLOG.md).
+
+## Donation details
+The yellow block on the Support page reads `_data/support.yml` (Pages CMS: Donation details). Bank details, the 80G line and fundraisers stay hidden until you fill them in. Check every digit twice: it is where people send money.
+
 ## Write or update a guide
 
 Watch topics → pick one → Written guide. Each step needs a title and a few short lines. Add the YouTube ID and the second it starts at, and the step gets a "Watch at 1:24" link. Set "Last checked" whenever you re-check fees, dates or prices. Recheck the trials guide at the start of each season (IKF fee and birth years, AIFF rules).

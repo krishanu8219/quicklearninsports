@@ -1,7 +1,7 @@
 /* QuickLearnInSports. Black and white by default. All photos are stored in colour and toned here,
    so the Colour button (html[data-tone=colour]) only has to change --tone. */
 :root{
-  --bg:#000;--fg:#fff;--sf:#111;--sf2:#1a1a1a;--ln:#262626;--t2:#bdbdbd;--t3:#8a8a8a;
+  --k:#ffd21f;--bg:#000;--fg:#fff;--sf:#111;--sf2:#1a1a1a;--ln:#262626;--t2:#bdbdbd;--t3:#8a8a8a;
   --pad:clamp(20px,5vw,64px);--sec:72px;
   --d:'Anton',Impact,'Haettenschweiler','Arial Narrow Bold',sans-serif;
   --b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -56,6 +56,8 @@ ul{list-style:none}
 .btn:hover{background:#fff;color:#000}
 .btn--w{background:#fff;color:#000}
 .btn--w:hover{background:#000;color:#fff}
+.btn--k{background:var(--k);border-color:var(--k);color:#000}
+.btn--k:hover{background:#fff;border-color:#fff;color:#000}
 .btn--l{min-height:56px;padding:0 28px;font-size:13px}
 .sec--w .btn--solid{background:#000;color:#fff;border-color:#000}
 .sec--w .btn--solid:hover{background:#fff;color:#000}
@@ -451,3 +453,70 @@ a:hover>.play,a:hover .play--s,.play--l:hover{transform:scale(1.06)}
   .w{color:#fff;-webkit-text-stroke:0}
   @view-transition{navigation:none}
 }
+
+/* blog post */
+.post__top{display:grid;gap:clamp(32px,5vw,88px);padding-top:clamp(120px,12vw,180px);padding-bottom:clamp(40px,5vw,80px)}
+.post__top .lab--n{margin-bottom:18px}
+.post__top .lab--n a:hover{text-decoration:underline;text-underline-offset:5px}
+.post__top h1{font-size:clamp(46px,5.6vw,100px)}
+.post__top .lead{margin-top:24px;max-width:46ch}
+.post__m{margin-top:28px;color:var(--t3)}
+.post__img{display:none}
+.post__img img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--tone);transition:filter .8s}
+@media(min-width:900px){.post__top{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end}.post__img{display:block}}
+.post__g{display:grid;gap:clamp(36px,5vw,64px)}
+.post__side .lab{color:#595959;margin-bottom:14px}
+.post__side li{padding:12px 0;border-top:1px solid #d9d9d9;font-size:16px;line-height:1.45;color:#222}
+.post{max-width:720px}
+.post>.yt{margin-bottom:clamp(32px,4vw,56px);color:#fff}
+.post p,.post>ul,.post>ol{font-size:clamp(18px,1.3vw,20px);line-height:1.62;color:#222;margin-bottom:1.1em}
+.post>ul,.post>ol{padding-left:1.2em}
+.post>ul{list-style:disc}
+.post li{margin-bottom:.45em}
+.post h2{font:400 clamp(32px,3vw,50px)/1.04 var(--d);text-transform:uppercase;text-wrap:balance;margin:1.5em 0 .5em}
+.post>p a:not(.lab),.post li a{text-decoration:underline;text-underline-offset:3px}
+.post blockquote{margin:1.6em 0;padding:22px 0 0;border-top:4px solid #000}
+.post blockquote p{font:600 clamp(24px,2.1vw,34px)/1.25 var(--b);letter-spacing:-.02em;color:#000;text-wrap:pretty}
+.post__at .lab{font-size:12px;color:#000}
+.post__at .lab::before{content:"";width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.post .faq>div{border-color:#d9d9d9}
+.post .faq h3{margin:0 0 6px;font:600 clamp(18px,1.35vw,21px)/1.3 var(--b);letter-spacing:-.01em}
+.post .faq p{color:#333;font-size:17px;margin:0;max-width:none}
+.post .post__src{font-size:15px;color:#595959;border-top:1px solid #d9d9d9;padding-top:18px;margin-top:28px}
+.post__sh{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.post__sh .btn{border-color:#000;color:#000}
+.post__sh .btn--solid{background:#000;color:#fff}
+.post__sh .btn:hover{background:#000;color:#fff}
+@media(min-width:1000px){.post__g{grid-template-columns:minmax(0,3fr) minmax(0,7fr);column-gap:clamp(56px,7vw,128px)}.post__side{position:sticky;top:104px;align-self:start}}
+
+/* support: foundation and donation */
+.phead a.phead__g{margin-top:28px}
+.bsf{display:grid;gap:clamp(32px,5vw,88px)}
+.bsf__img{overflow:hidden;aspect-ratio:4/5;background:var(--sf)}
+.bsf__img img{width:100%;height:100%;object-fit:cover;filter:var(--tone);transition:filter .8s}
+.bsf__t .lab--n{margin-bottom:18px}
+.bsf__t .lead{margin-top:22px;max-width:46ch}
+.bsf__l{margin-top:clamp(28px,3vw,48px);border-bottom:1px solid var(--ln)}
+.bsf__l a{display:grid;gap:2px;padding:16px 0;border-top:1px solid var(--ln);transition:padding .3s var(--ez)}
+.bsf__l a:hover{padding-left:10px}
+.bsf__l strong{font:600 20px/1.3 var(--b)}
+.bsf__l span{color:var(--t2);font-size:16px}
+@media(min-width:900px){.bsf{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.give{background:var(--k);color:#000}
+.give__g{display:grid;gap:clamp(40px,5vw,88px)}
+.give__p{font-size:clamp(18px,1.4vw,21px);line-height:1.45;max-width:40ch;margin:20px 0 28px}
+.give__b{background:#000;border-color:#000;color:#fff}
+.give__b:hover{background:#fff;border-color:#fff;color:#000}
+.give__n{border-bottom:1px solid #000;align-self:end}
+.give__n div{border-top:1px solid #000;padding:14px 0 16px}
+.give__n dd{font:600 clamp(18px,1.6vw,24px)/1.3 var(--b);overflow-wrap:anywhere}
+.give__n dd.h{font:400 clamp(40px,4.8vw,80px)/1.05 var(--d);margin-top:4px}
+.give__n a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.give__c{display:grid;gap:24px}
+.give__c a{display:grid;gap:6px;border-top:1px solid #000;padding-top:14px}
+.give__c strong{font:600 20px/1.3 var(--b)}
+.give__c i{height:10px;border:1px solid #000;background:linear-gradient(#000,#000) 0/var(--p) 100% no-repeat}
+.give__f{margin-top:18px;max-width:30ch;color:#333}
+@media(min-width:900px){.give__g{grid-template-columns:1fr 1fr}.give__c{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.wg .vgrid+.sgrid{margin-top:16px}
+.vgrid+.sgrid{margin-top:32px}

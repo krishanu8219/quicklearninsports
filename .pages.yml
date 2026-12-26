@@ -94,6 +94,69 @@ content:
             fields:
               - { name: t, label: Name, type: string }
               - { name: u, label: Link, type: string }
+  - name: blog
+    label: Blog (podcasts only)
+    type: collection
+    path: _blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, guest, category, video_date]
+      primary: title
+      sort: [video_date, title]
+      default: { sort: video_date, order: desc }
+    fields:
+      - { name: title, label: "Headline (under 60 letters)", type: string, required: true }
+      - { name: seo_title, label: "Search title (under 60 letters)", type: string }
+      - { name: description, label: "Search description (under 160 letters)", type: text }
+      - { name: date, label: Published, type: date, required: true }
+      - { name: updated, label: "Last changed (blank = never)", type: date }
+      - { name: category, label: Subject, type: select, options: { values: [Pathways, Training, Indian football, Para sport, Mind, Other sports] } }
+      - { name: topic, label: "Watch topic (the last part of its address)", type: string }
+      - { name: video, label: "YouTube video ID", type: string, required: true }
+      - { name: video_title, label: Video name, type: string }
+      - { name: video_date, label: Video date, type: date }
+      - { name: length, label: "Video length, e.g. 45:34", type: string }
+      - { name: guest, label: Guest, type: string }
+      - { name: role, label: Guest role, type: string }
+      - { name: lead, label: Opening line, type: text }
+      - { name: points, label: In short, type: string, list: true }
+      - name: faq
+        label: Questions and answers
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+      - { name: body, label: Text, type: rich-text }
+  - name: support
+    label: Donation details
+    type: file
+    path: _data/support.yml
+    format: yaml
+    fields:
+      - { name: donate_url, label: Donation page, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: whatsapp, label: "WhatsApp (digits only, with 91)", type: string }
+      - { name: email, label: Email, type: string }
+      - { name: pan_note, label: PAN line, type: string }
+      - { name: tax_note, label: "Tax line, e.g. 80G", type: string }
+      - name: bank
+        label: Bank transfer (check every digit)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: value, label: Value, type: string }
+      - name: campaigns
+        label: Fundraisers
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: line, label: Line, type: string }
+          - { name: raised, label: Raised in rupees, type: number }
+          - { name: goal, label: Goal in rupees, type: number }
+          - { name: url, label: Link, type: string }
   - name: athletes
     label: Athletes
     type: collection

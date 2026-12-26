@@ -1,15 +1,49 @@
 ---
 layout: default
 title: Support an athlete
-description: Meet the para athletes on our podcast and offer kit, coaching or sponsorship.
+description: Meet the para athletes on our podcast, donate to Braj Sports Foundation, or offer kit, coaching or sponsorship.
 permalink: /support/
 solid_header: true
 ---
 {%- assign at = site.athletes | sort: "order" -%}
-<section class="phead wrap"><p class="lab lab--n">Beyond Limits</p><h1 class="h h--1">Support an athlete</h1></section>
+{%- assign d = site.data.support -%}
+<section class="phead wrap"><p class="lab lab--n">Beyond Limits</p><h1 class="h h--1">Support an athlete</h1>
+  <a class="btn btn--k btn--l phead__g" href="#donate">Donate</a></section>
 <section class="wrap pb"><div class="aths">{% for a in at %}
   <a class="ath" href="https://www.youtube.com/watch?v={{ a.video }}" data-yt="{{ a.video }}" data-ev="athlete_play" data-r>
     <span class="card__img">{% include pic.html name=a.photo alt=a.name sizes="(min-width: 900px) 23vw, (min-width: 620px) 45vw, 90vw" %}<span class="play play--s">{% include play.html %}</span></span>
     <span class="lab">{{ a.sport }}</span><span class="card__t">{{ a.name }}</span><span class="card__q">{{ a.story }}</span>
   </a>{% endfor %}</div></section>
-<section class="sec sec--w" id="form"><div class="wrap two"><div><h2 class="h h--3">How can you help?</h2></div>{% include form.html kind="support" %}</div></section>
+<section class="sec sec--line" id="foundation"><div class="wrap bsf">
+  <div class="bsf__img">{% include pic.html name="n-river" alt="Four players in Braj Sports Foundation shirts cleaning a river bank" sizes="(min-width: 900px) 40vw, 90vw" %}</div>
+  <div class="bsf__t">
+    <p class="lab lab--n">Where we come from</p>
+    <h2 class="h h--3">Braj Sports Foundation</h2>
+    <p class="lead">QuickLearnInSports is a spin-off of Braj Sports Foundation in Mathura. The foundation works on the ground. We film the players, so more people know them and back them.</p>
+    <ul class="bsf__l">
+      <li><a href="{{ "/watch/football-trials-india/" | relative_url }}"><strong>Football trials</strong><span>Trials for under-15 players</span></a></li>
+      <li><a href="{{ "/watch/braj-legacy-cup/" | relative_url }}"><strong>Braj Legacy Cup</strong><span>Matches for clubs, schools and colleges in Mathura</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=3qqQI7CmH7Q" data-yt="3qqQI7CmH7Q" data-ev="athlete_play"><strong>Pawan Dagur</strong><span>The foundation supports this 5000 metre runner</span></a></li>
+    </ul>
+  </div>
+</div></section>
+<section class="sec give" id="donate"><div class="wrap give__g">
+  <div>
+    <h2 class="h h--2">Donate</h2>
+    <p class="give__p">Your money goes to Braj Sports Foundation. You choose the amount on its Razorpay page. {{ d.pan_note }}{% if d.tax_note != "" %} {{ d.tax_note }}{% endif %}</p>
+    <a class="btn btn--l give__b" href="{{ d.donate_url }}" target="_blank" rel="noopener" data-ev="donate_click">Donate on Razorpay</a>
+  </div>
+  <dl class="give__n">
+    {%- for b in d.bank %}
+    <div><dt class="lab">{{ b.label }}</dt><dd class="h">{{ b.value }}</dd></div>{% endfor %}
+    <div><dt class="lab">Call</dt><dd class="h"><a href="tel:{{ d.phone | remove: " " }}">{{ d.phone }}</a></dd></div>
+    <div><dt class="lab">WhatsApp</dt><dd><a href="https://wa.me/{{ d.whatsapp }}" target="_blank" rel="noopener">Message the foundation</a></dd></div>
+    <div><dt class="lab">Email</dt><dd><a href="mailto:{{ d.email }}">{{ d.email }}</a></dd></div>
+  </dl>
+  {%- if d.campaigns.size > 0 %}
+  <div class="give__c">{% for c in d.campaigns %}{% assign pc = c.raised | times: 100 | divided_by: c.goal %}
+    <a href="{{ c.url | default: d.donate_url }}" target="_blank" rel="noopener"><strong>{{ c.title }}</strong><span>{{ c.line }}</span><i style="--p:{{ pc }}%"></i><span class="lab">₹{{ c.raised }} of ₹{{ c.goal }}</span></a>{% endfor %}
+  </div>
+  {%- endif %}
+</div></section>
+<section class="sec sec--w" id="form"><div class="wrap two"><div><h2 class="h h--3">Back one athlete</h2><p class="give__f">Offer kit, coaching or sponsorship. Tell us who you want to help.</p></div>{% include form.html kind="support" %}</div></section>

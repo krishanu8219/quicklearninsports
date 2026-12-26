@@ -8,6 +8,7 @@
     <nav class="nav" aria-label="Main">
       <a href="{{ "/watch/" | relative_url }}">Watch</a>
       <a href="{% if page.home %}#stories{% else %}{{ "/stories/" | relative_url }}{% endif %}">Stories</a>
+      <a href="{{ "/blog/" | relative_url }}">Blog</a>
       <a href="{% unless page.home %}{{ home }}{% endunless %}#trials">Trials</a>
       <a href="{% unless page.home %}{{ home }}{% endunless %}#players">Players</a>
       <a href="{% unless page.home %}{{ home }}{% endunless %}#services">Work with us</a>
@@ -30,6 +31,7 @@
   <nav aria-label="Mobile">
     <a href="{{ "/watch/" | relative_url }}">Watch</a>
     <a href="{% if page.home %}#stories{% else %}{{ "/stories/" | relative_url }}{% endif %}">Stories</a>
+    <a href="{{ "/blog/" | relative_url }}">Blog</a>
     <a href="{% unless page.home %}{{ home }}{% endunless %}#trials">Trials</a>
     <a href="{% unless page.home %}{{ home }}{% endunless %}#players">Players</a>
     <a href="{% unless page.home %}{{ home }}{% endunless %}#services">Work with us</a>

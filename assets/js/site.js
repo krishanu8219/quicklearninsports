@@ -238,6 +238,8 @@
     if (a) ev(a.dataset.ev, { link_url: a.href || a.dataset.copy || '' });
     const y = e.target.closest('[data-yt]');
     if (y && !(e.metaKey || e.ctrlKey || e.shiftKey)) { if (openBox(y.dataset.yt, y.dataset.start, 'vert' in y.dataset)) e.preventDefault(); return; }
+    const m = e.target.closest('[data-moment]');
+    if (m && !(e.metaKey || e.ctrlKey || e.shiftKey)) { const q = new URL(m.href).searchParams; if (openBox(q.get('v'), parseInt(q.get('t'), 10) || 0)) e.preventDefault(); return; }
     const i = e.target.closest('[data-yt-inline]');
     if (i && !i.classList.contains('is-on') && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
       e.preventDefault();

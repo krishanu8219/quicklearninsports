@@ -1,0 +1,5 @@
+{%- assign p = include.p -%}{%- assign key = "b/" | append: p.video -%}
+<a class="card" href="{{ p.url | relative_url }}" data-sport="{{ p.category | slugify }}" data-r>
+  <span class="card__img">{% include pic.html name=key alt=p.guest sizes="(min-width: 900px) 30vw, (min-width: 620px) 45vw, 90vw" %}</span>
+  <span class="lab">{{ p.category }} / {{ p.guest }}</span><span class="card__t">{{ p.title }}</span><span class="card__q">{{ p.points.first }}</span>
+</a>

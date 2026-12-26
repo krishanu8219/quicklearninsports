@@ -20,6 +20,8 @@ layout: default
   </div>
   {%- endif %}
 </section>
+{%- assign fresh = site.data.videos | where: "topic", page.slug | where_exp: "v", "v.hide != true" -%}
+{%- assign reads = site.blog | where: "topic", page.slug | sort: "video_date" | reverse -%}
 {%- assign used = "" -%}
 {%- if page.guide %}
 {% include guide.html %}
@@ -32,6 +34,16 @@ layout: default
 {%- endif %}
 {%- if shorts.size > 1 or f.kind == "video" and shorts.size > 0 %}
 <section class="wrap pb sgrid{% if page.guide and longs.size < 2 %} pt{% endif %}">{% for v in page.videos %}{% if v.kind == "short" and v.id != f.id %}{% unless used contains v.id %}{% include vid.html v=v %}{% endunless %}{% endif %}{% endfor %}</section>
+{%- endif %}
+{%- if fresh.size > 0 %}
+{%- assign fl = fresh | where: "kind", "video" -%}{%- assign fs = fresh | where: "kind", "short" %}
+<section class="wrap pb"><h2 class="lab lab--n">Latest from the channel</h2>
+  {%- if fl.size > 0 %}<div class="vgrid">{% for v in fl limit: 6 %}{% include vid.html v=v %}{% endfor %}</div>{% endif %}
+  {%- if fs.size > 0 %}<div class="sgrid">{% for v in fs limit: 12 %}{% include vid.html v=v %}{% endfor %}</div>{% endif %}
+</section>
+{%- endif %}
+{%- if reads.size > 0 %}
+<section class="wrap pb"><h2 class="lab lab--n">Read on the blog</h2><div class="cards">{% for p in reads limit: 6 %}{% include post-card.html p=p %}{% endfor %}</div></section>
 {%- endif %}
 {%- if page.note %}<p class="lab wrap pb note">{{ page.note }}</p>{% endif %}
 <section class="sec sec--w"><div class="wrap">

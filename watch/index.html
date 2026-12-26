@@ -8,6 +8,14 @@ solid_header: true
 ---
 {%- assign groups = "Series,Skills,Pathways,Body and kit,Beyond football" | split: "," -%}
 <section class="phead wrap"><h1 class="h h--1">Watch</h1></section>
+{%- assign fresh = site.data.videos | where_exp: "v", "v.hide != true" -%}
+{%- if fresh.size > 0 %}
+{%- assign fl = fresh | where: "kind", "video" -%}{%- assign fs = fresh | where: "kind", "short" %}
+<section class="wrap wg"><h2 class="lab">Latest from the channel</h2>
+  {%- if fl.size > 0 %}<div class="vgrid">{% for v in fl limit: 3 %}{% include vid.html v=v %}{% endfor %}</div>{% endif %}
+  {%- if fs.size > 0 %}<div class="sgrid">{% for v in fs limit: 6 %}{% include vid.html v=v %}{% endfor %}</div>{% endif %}
+</section>
+{%- endif %}
 {%- for g in groups %}
 {%- assign ts = site.watch | where: "group", g | sort: "order" %}
 <section class="wrap wg"><h2 class="lab">{{ g }}</h2><div class="idx">{% for t in ts %}{% include idx-row.html t=t %}{% endfor %}</div></section>

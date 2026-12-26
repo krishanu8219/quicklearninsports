@@ -25,6 +25,9 @@ collections:
   watch:
     output: true
     permalink: /watch/:name/
+  blog:
+    output: true
+    permalink: /blog/:name/
   athletes:
     output: false
 
@@ -35,6 +38,8 @@ defaults:
     values: { layout: service }
   - scope: { path: "", type: watch }
     values: { layout: watch, solid_header: true }
+  - scope: { path: "", type: blog }
+    values: { layout: post, solid_header: true }
 
 plugins:
   - jekyll-sitemap
@@ -42,5 +47,6 @@ plugins:
 exclude:
   - README.md
   - docs
+  - scripts
   - serve.mjs
   - node_modules

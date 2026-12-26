@@ -1,0 +1,46 @@
+# The blog and the automatic videos
+
+## Videos: fully automatic
+`.github/workflows/youtube.yml` runs on GitHub on the 1st and 16th of each month (about every 15 days). It runs
+`scripts/youtube_sync.py`, which lists the channel, adds every new long video and Short to `_data/videos.json`, saves the
+thumbnails, picks a Watch topic from the title, and publishes. No computer has to be on.
+
+- Run it now: GitHub > Actions > New videos from YouTube > Run workflow.
+- Wrong topic or title? Edit the entry in `_data/videos.json`. `"hide": true` takes a video off the site. The robot never changes old entries.
+- To teach it new words, edit `TOPICS` in the script. Brands that need a "Partner" label are in `BRANDS`.
+
+## Blog: podcasts only
+Each post is one podcast episode, written from its captions. Only full episodes (8 minutes or more) from the playlists
+"Sports Interviews" and "Sports Podcast" count. Episodes that already have a story in `_stories/` are left out.
+
+### Steps for one post
+1. `python3 scripts/podcast.py queue` lists the episodes without a post, newest first.
+2. `python3 scripts/podcast.py fetch ID DIR` saves captions (`.txt`, with `[m:ss = seconds]` marks), details (`.desc`) and four
+   pictures. Wait 30 seconds before the next episode. If YouTube answers 429 or asks for a sign-in, stop. Do not work around it.
+3. Read the whole transcript. `hi-orig` is what was said. An `en-orig` file next to it is a machine translation: a help, not a source.
+4. Write `_blog/short-search-phrase.md` in the shape below.
+5. Look at the pictures. `python3 scripts/podcast.py cover ID DIR/ID-thumb.jpg X Y W` cuts a 4:5 portrait of the guest (left, top,
+   width in pixels). No lettering in the cut. Use a still (`ID-1.jpg` to `ID-3.jpg`) if it is better. Look at the result.
+6. `python3 scripts/podcast.py check --captions DIR _blog/FILE.md` must say ok.
+7. Read the post against the transcript once more: every quote, number, name and date.
+8. Commit, push, wait for the Pages build, open the live page.
+
+### Shape
+Copy the top part of any file in `_blog/`. Category is one of: Pathways, Training, Indian football, Para sport, Mind, Other sports.
+Topic is a file name from `_watch/` without `.md`. `date` is the day of publishing, `video_date` the day of the video.
+
+### Writing rules
+- 500 to 950 words, four to seven `##` headings that say something. Two or three questions people really type into Google.
+- One to three quotes as `>`. English quotes word for word. Hindi quotes are a faithful, short translation.
+- After most sections: `[Watch at 12:40](https://www.youtube.com/watch?v=ID&t=760s)`.
+- Plain English, short sentences. No hype, no long dashes, no exclamation marks, no emoji.
+- Only what is in the episode. Say whose claim it is. Captions mishear names and numbers: check them in the description, or leave them out.
+- Do not guess anyone's pronouns. Use the name or "they".
+- Never say or hint that a named person, club, school or association broke a rule or a law, even if the guest does.
+- No private details: health, family trouble, money deals, addresses. No medical promises.
+
+### Do not publish on your own. Ask the team first when
+- the guest is under 18, or the episode is mainly about a child
+- the episode is mostly an accusation against someone
+- the captions are too poor to be sure of the main facts
+- it is about GESP (the team took it off the site)
