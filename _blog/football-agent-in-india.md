@@ -11,13 +11,13 @@ video_date: 2026-11-30
 length: "1:11:17"
 guest: "Sonu Lamba"
 role: "FIFA-licensed football agent, founder of Four Flags"
-lead: "A player's contract with an agent cannot be longer than two years under FIFA rules, says agent Sonu Lamba. Some young players in India still sign for five, because nobody has told them."
+lead: "A player's contract with an agent cannot be longer than two years under FIFA rules, says agent Sonu Lamba. Lamba says some young players in India still sign for five, because they do not know the rule."
 points:
   - "The coach works on the pitch. The agent handles everything outside it."
   - "Before you sign with an agent, check their record and talk to senior players."
   - "Read the length, the facilities and the exit clause of every contract."
   - "Clubs look at talent first, then at character, habits and steady form."
-  - "FIFA does not let a child change country only to play football."
+  - "Lamba says FIFA does not let a child change country only to play football."
 faq:
   - q: "What does a football agent do?"
     a: "Sonu Lamba says an agent looks after everything outside the pitch, from contracts and choosing a club to housing and personal problems. The coach looks after the football."
@@ -83,15 +83,19 @@ You do not need a famous tournament to be noticed.
 
 > You are playing the smallest local tournament, someone is watching you. You are playing a school match, someone is watching you.
 
-[Watch at 69:04](https://www.youtube.com/watch?v=cclW4Sl749Q&t=4144s)
+[Watch at 1:09:04](https://www.youtube.com/watch?v=cclW4Sl749Q&t=4144s)
 
-## FIFA protects children who want to move abroad
+## A child cannot move abroad only for football
 
 Lamba says a minor cannot move to another country only for football. If a parent already works in England, the child can join a club there. If the family moves because the child was selected, that is not allowed.
 
-This matters because of match numbers. Lamba says a 12-year-old in India is not far behind a child of the same age in Spain. The gap grows between 12 and 18, because the Spanish child plays many more matches. Lamba wants children in India to get 30 to 50 matches a year in their own city.
+This matters because of match numbers. Lamba says a 12-year-old in India is not far behind a child of the same age in Spain. The gap grows between 12 and 18, because the Spanish child plays many more matches.
 
 [Watch at 59:55](https://www.youtube.com/watch?v=cclW4Sl749Q&t=3595s)
+
+Lamba wants a child in Delhi or Mathura to get 30 to 50 strong matches a year without travelling to another state.
+
+[Watch at 48:15](https://www.youtube.com/watch?v=cclW4Sl749Q&t=2895s)
 
 ## Parents and players both have a job
 
@@ -99,7 +103,7 @@ Lamba tells players not to expect support if they train for two hours, then slee
 
 > If you want your parents to support you, support your parents too, by doing the right thing.
 
-[Watch at 66:03](https://www.youtube.com/watch?v=cclW4Sl749Q&t=3963s)
+[Watch at 1:06:03](https://www.youtube.com/watch?v=cclW4Sl749Q&t=3963s)
 
 Safety matters too. If anyone harasses you, even in a small way, Lamba says to tell your captain. If you cannot do that, go to the AIFF. Lamba says nobody is so powerful that you need to be afraid.
 
