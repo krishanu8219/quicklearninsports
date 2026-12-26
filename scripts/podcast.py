@@ -79,7 +79,9 @@ def fetch(vid, out):
                                "--no-simulate", "-o", os.path.join(out, "%(id)s.%(ext)s"), f"https://www.youtube.com/watch?v={vid}"],
                        capture_output=True, text=True, timeout=180)
     if r.returncode:
-        sys.exit("YouTube said no: " + r.stderr.strip()[-300:])
+        why = next((x for x in r.stderr.splitlines() if x.startswith("ERROR")), r.stderr.strip())[:200]
+        stop = re.search(r"429|sign in|not a bot|too many", r.stderr, re.I)
+        sys.exit(("STOP FOR TODAY, YouTube refused: " if stop else "YouTube said no: ") + why)
     open(os.path.join(out, vid + ".desc"), "w", encoding="utf8").write(r.stdout)
     for f in sorted(glob.glob(os.path.join(out, vid + ".*.vtt"))):
         lines, last, cur = [], "", -99
