@@ -76,10 +76,12 @@ If the Worker does not answer, the form falls back to opening an email.
 
 Put the GA4 ID in `ga4_id` in `_config.yml`. Events already wired: `youtube_click`, `story_read`, `support_submit`, `contact_submit`, `teaser_play`, `film_play`, `podcast_play`, `journey_play`, `share`, `tone_change`.
 
-## Move to your own domain
+## The domain
 
-1. GitHub repo → Settings → Pages → Custom domain.
-2. In `_config.yml` set `url` to the domain and `baseurl` to `""`.
+quicklearninsports.com has opened this site since 26 Dec 2026. The `CNAME` file and `url` in `_config.yml` must keep that name.
+In Squarespace (Domains > DNS settings) the website records are: four A records and four AAAA records on `@` for GitHub Pages
+(185.199.108.153, .109.153, .110.153, .111.153 and 2606:50c0:8000::153, 8001, 8002, 8003), and CNAME `www` to `krishanu8219.github.io`.
+Do not add the "Squarespace Defaults" preset again: it would send visitors back to the Squarespace page.
 
 ## Add Hindi later
 

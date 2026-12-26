@@ -2,8 +2,8 @@
 title: QuickLearnInSports
 tagline: We Build Sports Culture
 description: Films, podcasts and stories from the streets and grounds where Indian sport begins.
-url: https://krishanu8219.github.io
-baseurl: /quicklearninsports   # set to "" when the site moves to its own domain
+url: https://quicklearninsports.com
+baseurl: ""   # the site has its own domain (see the CNAME file)
 lang: en
 timezone: Asia/Kolkata
 future: true

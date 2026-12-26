@@ -1,6 +1,6 @@
 # QuickLearnInSports website
 
-Live: https://krishanu8219.github.io/quicklearninsports/
+Live: https://quicklearninsports.com/ (the old https://krishanu8219.github.io/quicklearninsports/ forwards there)
 
 Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll, built by GitHub Pages on every push to `main`. No build step, no dependencies. Team guide: [docs/HOWTO.md](docs/HOWTO.md).
 
