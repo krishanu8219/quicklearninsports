@@ -55,8 +55,9 @@ Until this is done, Send opens an email to the address in `_data/settings.yml` (
 
 Resend sends the email. A small free Cloudflare Worker sits in between and keeps the Resend key secret. Never put the key in this repository.
 
-1. resend.com: create an account. Domains > Add domain > `quicklearninsports.com`. Add the DNS records it shows in Squarespace
-   (Domains > DNS settings). Only add records. Leave the Google MX record and the existing `v=spf1` record alone, or the team's email stops working.
+1. resend.com: done on 26 Dec 2026. The domain is added and these records are in Squarespace (Domains > DNS settings): TXT `resend._domainkey`,
+   CNAME `rsend`, CNAME `send`, TXT `_dmarc`. Leave them there, and leave the Google MX, `v=spf1` and `google._domainkey` records alone.
+   Never turn on "Enable receiving" in Resend or add its MX record: the team's email would stop arriving in Google.
 2. When the domain says Verified: API keys > Create, permission "Sending access".
 3. cloudflare.com: create an account for QuickLearnInSports with a team email. Its address shows in the site's public code, so do not share an
    account with another project. Workers > Create > paste `docs/forms-resend-worker.js` > Deploy.
