@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- assign body = content | replace: '<p><a href="https://www.youtube.com/watch?v=', '<p class="post__at"><a class="lab lnk" data-moment data-ev="blog_moment" href="https://www.youtube.com/watch?v=' -%}
+{%- assign calt = page.cover_alt | default: page.guest -%}
 {%- assign cov = "b/" | append: page.video -%}
 {%- assign mins = content | number_of_words | divided_by: 200 | plus: 1 -%}
 {%- assign tp = site.watch | where: "slug", page.topic | first -%}
@@ -15,7 +16,7 @@ layout: default
       <p class="lead">{{ page.lead }}</p>
       <p class="lab post__m">{{ page.guest }}, {{ page.role }}<br>{{ mins }} min read / {{ page.date | date: "%-d %b %Y" }}</p>
     </div>
-    <div class="post__img">{% include pic.html name=cov alt=page.guest sizes="(min-width: 900px) 34vw, 1px" loading="eager" %}</div>
+    <div class="post__img">{% include pic.html name=cov alt=calt sizes="(min-width: 900px) 34vw, 1px" loading="eager" %}</div>
   </header>
   <div class="sec sec--w"><div class="wrap post__g">
     <aside class="post__side">

@@ -7,5 +7,5 @@
   {%- else -%}<img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="{{ v.title | escape }}" loading="lazy" decoding="async">{%- endif -%}
   <span class="play{% unless include.big %} play--s{% endunless %}">{% include play.html %}</span></span>
   <span class="vid__t">{{ v.title }}</span>
-  <span class="lab vid__m">{% if v.views %}{{ v.views }} views{% endif %}{% if v.views and v.length and v.kind == "video" %} / {% endif %}{% if v.length and v.kind == "video" %}{{ v.length }}{% endif %}{% if v.partner %} / Partner{% endif %}</span>
+  <span class="lab vid__m">{% if v.views %}{{ v.views }} views{% endif %}{% if v.views and v.length and v.kind == "video" %} / {% endif %}{% if v.length and v.kind == "video" %}{{ v.length }}{% endif %}{% if v.partner %}{% if v.views or v.length and v.kind == "video" %} / {% endif %}Partner{% endif %}</span>
 </a>

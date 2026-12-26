@@ -11,6 +11,7 @@ video_date: 2026-02-13
 length: "56:56"
 guest: "Rohan Jagtap"
 role: "Coach and scout, founder of Nirmik United Football Academy"
+cover_alt: "Player in a number 6 bib watching a high ball"
 lead: "Ask your coach one question: what is my next step after this team? Scout Rohan Jagtap says a player who trains fully has the right to a clear answer."
 points:
   - "Ask your coach for a path from your age group to a club."
