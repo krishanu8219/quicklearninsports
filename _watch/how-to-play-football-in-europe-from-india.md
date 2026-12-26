@@ -5,7 +5,7 @@ description: "The real route from an Indian ground to a European club, with Spai
 intro: "The real route from here to there."
 group: "Pathways"
 order: 2
-total_views: "38K"
+total_views: "39K"
 cover: v/97CXYiAuvHY
 faq:
   - q: "How can an Indian footballer reach Europe?"
@@ -68,4 +68,22 @@ videos:
     date: "2025-10-06"
     length: "1:02"
     iso: PT1M2S
+  - id: "Ky_pFVdsAmI"
+    title: "Football for grassroots with Aryaman Trehan"
+    kind: video
+    date: "2025-04-20"
+    length: "46:25"
+    iso: PT46M25S
+  - id: "KPglWkR-KI4"
+    title: "Eric Benny on Indian players abroad"
+    kind: video
+    date: "2025-03-29"
+    length: "1:04:39"
+    iso: PT1H4M39S
+  - id: "hD0__SUDpVg"
+    title: "Jyoti Chouhan on the road from Sardarpur to Dinamo Zagreb"
+    kind: video
+    date: "2024-09-05"
+    length: "32:57"
+    iso: PT32M57S
 ---

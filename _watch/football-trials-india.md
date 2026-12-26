@@ -98,6 +98,60 @@ videos:
     date: "2026-02-22"
     length: "1:06:38"
     iso: PT1H6M38S
+  - id: "vYinNNc1MYE"
+    title: "Rohit Parashar on 50 years in Indian football"
+    kind: video
+    date: "2026-12-12"
+    length: "55:19"
+    iso: PT55M19S
+  - id: "cclW4Sl749Q"
+    title: "Sonu Lamba on being a football agent in India"
+    kind: video
+    date: "2026-11-30"
+    length: "1:11:17"
+    iso: PT1H11M17S
+  - id: "hvOuifywoJA"
+    title: "Building lifelong careers in football, with Coach Massimo"
+    kind: video
+    date: "2025-06-25"
+    length: "58:10"
+    iso: PT58M10S
+  - id: "wIHs2n0bXko"
+    title: "Football and education, with Prose Edu"
+    kind: video
+    date: "2025-06-15"
+    length: "55:07"
+    iso: PT55M7S
+  - id: "lr_6rQ9TJ4k"
+    title: "Hitesh Joshi on India Khelo Football season 5"
+    kind: video
+    date: "2025-02-08"
+    length: "38:06"
+    iso: PT38M6S
+  - id: "CugTjX53kcU"
+    title: "Yugal, partner scout at India Khelo Football"
+    kind: video
+    date: "2025-02-04"
+    length: "8:11"
+    iso: PT8M11S
+  - id: "azM1iTLRWOU"
+    title: "Nimesh Pitale on football scouting in India"
+    kind: video
+    date: "2024-11-20"
+    length: "1:00:51"
+    iso: PT1H0M51S
+  - id: "brhLADAFtzo"
+    title: "Salience Foundation: changing sport in Ranchi, with Neelkanth"
+    kind: video
+    date: "2024-10-16"
+    length: "39:36"
+    iso: PT39M36S
+  - id: "P_J3UIhOIlU"
+    title: "Hitesh Joshi on India Khelo Football and scouting"
+    kind: video
+    date: "2024-09-01"
+    length: "47:51"
+    iso: PT47M51S
 guide:
   title: "How to get selected in a football trial"
   lead: "Where to find trials, what selectors look at, what it costs and what to avoid. Checked against the official sites on 30 November 2026."

@@ -5,7 +5,7 @@ description: "Interviews with Indian para athletes and coaches in archery, rowin
 intro: "Archers, rowers, runners and the coaches behind them."
 group: "Beyond football"
 order: 1
-total_views: "7.1K"
+total_views: "12K"
 cover: v/Vr3BAkG6qmA
 videos:
   - id: "Vr3BAkG6qmA"
@@ -52,4 +52,11 @@ videos:
     title: "Ankur Dhama at Rio 2016"
     kind: short
     views: "1.5K"
+  - id: "8dRSqpvf1Zk"
+    title: "Payal Nag and coach Kuldeep Vedwan at the para archery nationals"
+    kind: video
+    views: "5.1K"
+    date: "2025-01-14"
+    length: "8:29"
+    iso: PT8M29S
 ---

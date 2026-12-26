@@ -5,7 +5,7 @@ description: "Long conversations with the coaches, players and founders building
 intro: "Coaches, players and founders, at full length."
 group: "Series"
 order: 4
-total_views: "8.1K"
+total_views: "11K"
 cover: v/TRegdhqeY3U
 videos:
   - id: "TRegdhqeY3U"
@@ -101,4 +101,71 @@ videos:
     date: "2025-05-28"
     length: "47:18"
     iso: PT47M18S
+  - id: "9H9DzzCLZP0"
+    title: "Mind Matter Performance founders on sports psychology"
+    kind: video
+    date: "2025-08-22"
+    length: "34:25"
+    iso: PT34M25S
+  - id: "OMPDM5R0bD8"
+    title: "Sleep and mental health for footballers, part 1"
+    kind: video
+    date: "2025-08-13"
+    length: "42:12"
+    iso: PT42M12S
+  - id: "oosbm0FSLDI"
+    title: "Minlun Sat on building the Tribal Football Foundation"
+    kind: video
+    date: "2025-07-26"
+    length: "50:10"
+    iso: PT50M10S
+  - id: "deVG8AfS-XM"
+    title: "Building champion mindsets with Amit Gadkari"
+    kind: video
+    date: "2025-07-03"
+    length: "35:52"
+    iso: PT35M52S
+  - id: "kaxKymy46qQ"
+    title: "Grassroots sport in Bihar with Alpha Sports Academy"
+    kind: video
+    date: "2025-05-02"
+    length: "35:42"
+    iso: PT35M42S
+  - id: "91_9ps2pVS4"
+    title: "360D Sports: in conversation with Karthik Yanamandra"
+    kind: video
+    date: "2025-01-23"
+    length: "41:53"
+    iso: PT41M53S
+  - id: "-YI4qkW9HRE"
+    title: "Inside India Khelo Football with Nirja Shekhawat"
+    kind: video
+    views: "1.4K"
+    date: "2025-01-07"
+    length: "46:39"
+    iso: PT46M39S
+  - id: "zk4Y1L2kGso"
+    title: "Pratik Bhatia, from footballer to sports consultant"
+    kind: video
+    date: "2024-12-24"
+    length: "28:23"
+    iso: PT28M23S
+  - id: "vGZsSrPpVzE"
+    title: "Julia Farr of Borussia Dortmund on Indian football"
+    kind: video
+    date: "2024-11-26"
+    length: "31:03"
+    iso: PT31M3S
+  - id: "7EoYms8ttkM"
+    title: "The OffsideMen on Indian football culture"
+    kind: video
+    date: "2024-10-25"
+    length: "1:05:32"
+    iso: PT1H5M32S
+  - id: "pUPrGLYGWaE"
+    title: "Sports, a way of life, with Dr Kanishka Pandey"
+    kind: video
+    date: "2024-09-27"
+    length: "34:40"
+    iso: PT34M40S
 ---

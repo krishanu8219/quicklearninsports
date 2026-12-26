@@ -66,4 +66,16 @@ videos:
     date: "2026-05-20"
     length: "1:49"
     iso: PT1M49S
+  - id: "RhthB2xrUoc"
+    title: "Sports, Maidaan and life with Rabia J"
+    kind: video
+    date: "2024-07-08"
+    length: "39:27"
+    iso: PT39M27S
+  - id: "WbvQfzTIVuI"
+    title: "The makers of The Lost Heroes, with The Cinebois"
+    kind: video
+    date: "2023-02-25"
+    length: "34:20"
+    iso: PT34M20S
 ---
