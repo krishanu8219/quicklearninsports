@@ -51,6 +51,21 @@ Upload photos in colour. The site shows them in black and white, and the Colour 
 
 Until this is done, Send opens an email to the address in `_data/settings.yml` (`email`) with everything filled in, and offers the Instagram DM as a backup. The visitor still has to press send in their mail app.
 
+### With Resend: the visitor presses Send and the email arrives
+
+Resend sends the email. A small free Cloudflare Worker sits in between and keeps the Resend key secret. Never put the key in this repository.
+
+1. resend.com: create an account. Domains > Add domain > `quicklearninsports.com`. Add the DNS records it shows in Squarespace
+   (Domains > DNS settings). Only add records. Leave the Google MX record and the existing `v=spf1` record alone, or the team's email stops working.
+2. When the domain says Verified: API keys > Create, permission "Sending access".
+3. cloudflare.com: create an account. Workers > Create > paste `docs/forms-resend-worker.js` > Deploy.
+4. In the Worker: Settings > Variables and secrets > add the secret `RESEND_API_KEY` with the key from step 2.
+5. Copy the Worker's address (`https://….workers.dev`) into `form_endpoint` in `_config.yml`, then send a test from the contact page.
+
+If the Worker does not answer, the form falls back to opening an email.
+
+### Or with a Google Sheet
+
 1. Make a Google Sheet. Extensions → Apps Script. Paste `docs/forms-apps-script.gs`. It sends to `TEAM_EMAIL`, already set.
 2. Deploy → New deployment → Web app. Execute as: Me. Access: Anyone.
 3. Copy the web app URL into `form_endpoint` in `_config.yml`.

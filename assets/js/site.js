@@ -309,14 +309,16 @@
       if (form.dataset.endpoint) {
         btn.disabled = true; msg.textContent = 'Sending…';
         try {
-          await fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: data });
+          const sheet = form.dataset.endpoint.includes('script.google.com'); // a Google script gives no readable answer
+          const r = await fetch(form.dataset.endpoint, { method: 'POST', mode: sheet ? 'no-cors' : 'cors', body: data });
+          if (!sheet && !r.ok) throw new Error(r.status);
           form.reset(); msg.textContent = 'Sent. We will write back.';
           ev(kind === 'support' ? 'support_submit' : 'contact_submit', { service: data.get('service') || data.get('help') || '' });
-        } catch (err) { msg.textContent = 'That did not send. Check your connection and try again.'; }
-        btn.disabled = false;
-        return;
+          btn.disabled = false;
+          return;
+        } catch (err) { btn.disabled = false; }
       }
-      // No inbox connected yet (form_endpoint in _config.yml is empty): open an email with everything filled in.
+      // No inbox connected (form_endpoint in _config.yml is empty), or it did not answer: open an email with everything filled in.
       const text = ['name', 'email', 'phone', 'service', 'help', 'message'].filter((k) => data.get(k)).map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${data.get(k)}`).join('\n');
       let copied = false;
       try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* clipboard blocked */ }
