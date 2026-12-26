@@ -13,7 +13,11 @@ thumbnails, picks a Watch topic from the title, and publishes. No computer has t
 Each post is one podcast episode, written from its captions. Only full episodes (8 minutes or more) from the playlists
 "Sports Interviews" and "Sports Podcast" count. Episodes that already have a story in `_stories/` are left out.
 
+New posts are written by a scheduled task in the Claude app on Krishanu's Mac ("QLS blog: new podcasts"), on the 1st and 16th at 10:00,
+after the video robot. It needs the app open and the Mac awake. If it was closed, the task runs when the app opens next.
+
 ### Steps for one post
+On that Mac use `.venv/bin/python` instead of `python3`: it has the picture tool.
 1. `python3 scripts/podcast.py queue` lists the episodes without a post, newest first.
 2. `python3 scripts/podcast.py fetch ID DIR` saves captions (`.txt`, with `[m:ss = seconds]` marks), details (`.desc`) and four
    pictures. Wait 30 seconds before the next episode. If YouTube answers 429 or asks for a sign-in, stop. Do not work around it.
