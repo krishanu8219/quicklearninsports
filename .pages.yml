@@ -118,7 +118,6 @@ content:
       - { name: length, label: "Video length, e.g. 45:34", type: string }
       - { name: guest, label: Guest, type: string }
       - { name: role, label: Guest role, type: string }
-      - { name: cover_alt, label: "Cover description, if it does not show the guest", type: string }
       - { name: lead, label: Opening line, type: text }
       - { name: points, label: In short, type: string, list: true }
       - name: faq

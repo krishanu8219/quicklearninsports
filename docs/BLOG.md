@@ -10,21 +10,21 @@ thumbnails, picks a Watch topic from the title, and publishes. No computer has t
 - To teach it new words, edit `TOPICS` in the script. Brands that need a "Partner" label are in `BRANDS`.
 
 ## Blog: podcasts only
-Each post is one podcast episode, written from its captions. Only full episodes (8 minutes or more) from the playlists
-"Sports Interviews" and "Sports Podcast" count. Episodes that already have a story in `_stories/` are left out.
+Each post is one podcast episode, written from its captions. An episode is a talk of 8 minutes or more, in the playlists "Sports Interviews"
+and "Sports Podcast" or anywhere else on the channel. Episodes with a story in `_stories/` are not written twice: the story shows on the
+blog page when it has a `video_date` and a `category`.
 
 New posts are written by a scheduled task in the Claude app on the site owner's Mac ("QLS blog: new podcasts"), on the 1st and 16th at 10:00,
 after the video robot. It needs the app open and the Mac awake. If it was closed, the task runs when the app opens next.
 
 ### Steps for one post
 On that Mac use `.venv/bin/python` instead of `python3`: it has the picture tool.
-1. `python3 scripts/podcast.py queue` lists the episodes without a post, newest first.
+1. `python3 scripts/podcast.py queue` lists the episodes without a post, then long videos that may be one. Read the description of those first.
 2. `python3 scripts/podcast.py fetch ID DIR` saves captions (`.txt`, with `[m:ss = seconds]` marks), details (`.desc`) and four
    pictures. Wait 30 seconds before the next episode. If YouTube answers 429 or asks for a sign-in, stop. Do not work around it.
 3. Read the whole transcript. `hi-orig` is what was said. An `en-orig` file next to it is a machine translation: a help, not a source.
 4. Write `_blog/short-search-phrase.md` in the shape below.
-5. Look at the pictures. `python3 scripts/podcast.py cover ID DIR/ID-thumb.jpg X Y W` cuts a 4:5 portrait of the guest (left, top,
-   width in pixels). No lettering in the cut. Use a still (`ID-1.jpg` to `ID-3.jpg`) if it is better. Look at the result.
+5. `python3 scripts/podcast.py thumb ID` saves the video's own thumbnail. It is the picture of the post, on the card and at the top.
 6. `python3 scripts/podcast.py check --captions DIR _blog/FILE.md` must say ok.
 7. Read the post against the transcript once more: every quote, number, name and date.
 8. Commit, push, wait for the Pages build, open the live page.

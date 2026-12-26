@@ -254,12 +254,15 @@
   /* ---------- filters: /stories/?sport=rugby, /gallery/?sport=boxing ---------- */
   const filt = $('[data-filter]');
   if (filt) {
-    const items = $$('[data-items] > *'), empty = $('[data-empty]'), btns = $$('[data-f]', filt);
+    const items = $$('[data-items] > *'), empty = $('[data-empty]'), btns = $$('[data-f]', filt), more = $('[data-more]'), step = more ? Number($('[data-items]').dataset.page) || 12 : Infinity;
+    let cap = step;
     const set = (v, push) => {
       if (!btns.some((b) => b.dataset.f === v)) v = 'all';
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === v)));
       let n = 0;
-      items.forEach((it) => { const on = v === 'all' || it.dataset.sport === v; it.hidden = !on; if (on) n++; });
+      if (push) cap = step;
+      items.forEach((it) => { const on = v === 'all' || it.dataset.sport === v; if (on) n++; it.hidden = !on || n > cap; });
+      if (more) { more.hidden = n <= cap; more.onclick = () => { const next = items.filter((it) => it.hidden && (v === 'all' || it.dataset.sport === v))[0]; cap += step; set(v, false); if (next) next.focus({ preventScroll: true }); }; }
       if (empty) empty.hidden = n > 0;
       if (push) history.replaceState(null, '', v === 'all' ? location.pathname : `?sport=${v}`);
     };

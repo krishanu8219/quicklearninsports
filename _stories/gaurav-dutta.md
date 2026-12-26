@@ -1,6 +1,8 @@
 ---
 title: "Back Into the Water"
 date: 2025-11-28
+video_date: 2025-11-28   # also shows the story on the blog page
+category: "Para sport"
 region: "India"
 sport: "Para sport"
 guest: "Col. Gaurav Dutta"

@@ -1,5 +1,6 @@
-{%- assign p = include.p -%}{%- assign palt = p.cover_alt | default: p.guest -%}{%- assign key = "b/" | append: p.video -%}
-<a class="card" href="{{ p.url | relative_url }}" data-sport="{{ p.category | slugify }}" data-r>
-  <span class="card__img">{% include pic.html name=key alt=palt sizes="(min-width: 900px) 30vw, (min-width: 620px) 45vw, 90vw" %}</span>
-  <span class="lab">{{ p.category }} / {{ p.guest }}</span><span class="card__t">{{ p.title }}</span><span class="card__q">{{ p.points.first }}</span>
+{%- comment -%} A podcast post, or a story that has a video_date. The picture is the video's own thumbnail. {%- endcomment -%}
+{%- assign p = include.p -%}{%- assign key = "v/" | append: p.video -%}{%- assign cat = p.category | default: p.sport -%}{%- assign says = p.points.first | default: p.description -%}
+<a class="card card--w" href="{{ p.url | relative_url }}" data-sport="{{ cat | slugify }}" data-r>
+  <span class="card__img">{% include pic.html name=key alt="" sizes="(min-width: 900px) 30vw, (min-width: 620px) 45vw, 90vw" %}</span>
+  <span class="lab">{{ cat }} / {{ p.guest }}</span><span class="card__t">{{ p.title }}</span><span class="card__q">{{ says }}</span>
 </a>

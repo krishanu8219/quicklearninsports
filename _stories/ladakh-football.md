@@ -1,6 +1,8 @@
 ---
 title: "Football at 11,000 Feet"
 date: 2025-10-29
+video_date: 2025-10-29   # also shows the story on the blog page
+category: "Indian football"
 region: "Ladakh"
 sport: "Football"
 guest: "Tsering Angmo"

@@ -168,7 +168,7 @@ def main():
             e = {"id": v["id"], "title": title, "kind": kind, "date": dates.get(v["id"], ""), "topic": topic(title)}
             if v["sec"] and kind == "video":
                 e["length"] = clock(v["sec"])
-            if kind == "video" and (v["id"] in pods or re.search("podcast", v["raw"], re.I)) and (v["sec"] >= PODCAST_MIN or not v["sec"]):
+            if kind == "video" and (v["id"] in pods or re.search("podcast|interview|conversation", v["raw"], re.I)) and (v["sec"] >= PODCAST_MIN or not v["sec"]):
                 e["podcast"] = True
                 e["topic"] = "indian-sports-podcast"
             if re.search(BRANDS, v["raw"], re.I):

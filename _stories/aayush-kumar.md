@@ -1,6 +1,8 @@
 ---
 title: "From Lunch Break to Madrid"
 date: 2026-11-16
+video_date: 2026-11-16   # also shows the story on the blog page
+category: "Pathways"
 region: "Delhi to Madrid"
 sport: "Football"
 guest: "Aayush Kumar"

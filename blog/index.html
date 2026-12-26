@@ -6,9 +6,10 @@ description: "Our podcasts, written down. Coaches, scouts and athletes on trials
 permalink: /blog/
 solid_header: true
 ---
-{%- assign all = site.blog | sort: "video_date" | reverse -%}
+{%- assign tales = site.stories | where_exp: "x", "x.video_date" -%}
+{%- assign all = site.blog | concat: tales | sort: "video_date" | reverse -%}
 {%- assign cats = all | map: "category" | uniq | sort -%}
 <section class="phead wrap"><p class="lab lab--n">Our podcasts, written down</p><h1 class="h h--1">Blog</h1>
   <div class="filt" data-filter="sport" role="group" aria-label="Filter by subject"><button type="button" class="lab" data-f="all" aria-pressed="true">All</button>{% for c in cats %}<button type="button" class="lab" data-f="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>{% endfor %}</div>
 </section>
-<section class="wrap pb"><div class="cards" data-items>{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-empty hidden>No posts here yet.</p></section>
+<section class="wrap pb"><div class="cards" data-items data-page="12">{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-empty hidden>No posts here yet.</p><button class="btn btn--l more" type="button" data-more hidden>Show more</button></section>

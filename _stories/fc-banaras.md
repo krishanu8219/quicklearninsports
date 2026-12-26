@@ -1,6 +1,8 @@
 ---
 title: "Fifty Trials, One Railway Pass"
 date: 2026-10-25
+video_date: 2026-10-25   # also shows the story on the blog page
+category: "Indian football"
 region: "Varanasi"
 sport: "Football"
 guest: "Coach Vivek"

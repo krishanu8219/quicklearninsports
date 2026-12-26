@@ -3,7 +3,7 @@
 
     python3 scripts/podcast.py queue               episodes with no story or post yet, newest first
     python3 scripts/podcast.py fetch ID DIR        captions, details and pictures of one episode into DIR
-    python3 scripts/podcast.py cover ID PIC X Y W  cuts a 4:5 portrait (left, top, width) from a 1280x720 picture
+    python3 scripts/podcast.py thumb ID            saves the video thumbnail, the picture of the post
     python3 scripts/podcast.py check [FILE ...]    checks posts; add --captions DIR to compare quotes too
 
 Needs yt-dlp and pillow. YouTube limits caption downloads: fetch one episode at a time, wait 30 seconds
@@ -13,7 +13,10 @@ import glob, io, json, os, re, shutil, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAYLISTS = ["PL_ymZwnSkFZasQ9cF_17Sfbp02gyCwqBQ", "PL_ymZwnSkFZYR6iqxATdeTEfSR5HmYxIO"]
+CHANNEL = "https://www.youtube.com/@quicklearninsports/videos"
 MIN = 480
+TALK = r"podcast|interview|conversation"
+NOT_TALK = r"\b\d+\s?v\s?s?\s?\d+\b|challenge|highlights|\bvs\b|\blive\b|review|boots?\b|fields of hope"
 SKIP = {
     "1G8p16a9Vjc",   # GESP: stays off the site
     "jXgHCLBmMYM", "fs9nYC4Wnww", "kU8K3tXpmLU",   # films, not conversations
@@ -37,13 +40,14 @@ def field(fm, k):
 
 
 def queue():
+    """Podcast playlists first, then every other long video on the channel: not every episode is in a playlist."""
     done = set(SKIP)
     for p in glob.glob(ROOT + "/_blog/*.md") + glob.glob(ROOT + "/_stories/*.md"):
         done.add(field(front(p)[0], "video"))
-    seen = set()
-    for pl in PLAYLISTS:
-        r = subprocess.run(yt() + ["--flat-playlist", "--no-warnings", "--print", "%(id)s\t%(duration)s\t%(title)s",
-                                   f"https://www.youtube.com/playlist?list={pl}"], capture_output=True, text=True, timeout=120)
+    seen, maybe = set(), []
+    for n, u in enumerate([f"https://www.youtube.com/playlist?list={x}" for x in PLAYLISTS] + [CHANNEL]):
+        r = subprocess.run(yt() + ["--flat-playlist", "--no-warnings", "--print", "%(id)s\t%(duration)s\t%(title)s", u],
+                           capture_output=True, text=True, timeout=120)
         if r.returncode and not r.stdout:
             sys.exit("YouTube refused the list: " + r.stderr.strip()[-200:])
         for line in r.stdout.splitlines():
@@ -51,7 +55,14 @@ def queue():
             if i in done or i in seen or d in ("NA", "") or float(d) < MIN:
                 continue
             seen.add(i)
-            print(i, f"{int(float(d))//60} min", t, sep=" | ")
+            row = " | ".join((i, f"{int(float(d))//60} min", t))
+            if n < len(PLAYLISTS) or re.search(TALK, t, re.I):
+                print(row)
+            elif not re.search(NOT_TALK, t, re.I):
+                maybe.append(row)
+    if maybe:
+        print("\nLong videos that may be podcasts. Read the description, then write the post or add the ID to SKIP:")
+        print("\n".join(maybe))
 
 
 def seconds(v):
@@ -100,33 +111,31 @@ def fetch(vid, out):
             print("no picture", n, e)
 
 
-def cover(vid, pic, x, y, w):
+def thumb(vid):
+    """The video's own thumbnail, 640 and 1280 wide. Small old thumbnails are cut to 16:9 and enlarged."""
     from PIL import Image
-    x, y, w = int(x), int(y), int(w)
-    h = round(w * 1.25)
-    im = Image.open(pic).convert("RGB")
-    if x < 0 or y < 0 or x + w > im.width or y + h > im.height:
-        sys.exit(f"box {x},{y} {w}x{h} does not fit in {im.size}")
-    im = im.crop((x, y, x + w, y + h))
-    d = os.path.join(ROOT, "assets", "img", "b")
-    os.makedirs(d, exist_ok=True)
-    for W in (400, 800):
-        o = im.resize((W, W * 5 // 4), Image.LANCZOS)
-        o.save(f"{d}/{vid}-{W}.jpg", quality=80, optimize=True, progressive=True)
-        o.save(f"{d}/{vid}-{W}.webp", quality=76, method=6)
     p = os.path.join(ROOT, "_data", "images.json")
     data = json.load(open(p, encoding="utf8"))
-    data["b/" + vid] = {"w": [400, 800], "ow": 800, "oh": 1000}
-    if data.get("v/" + vid, {}).get("ow", 0) < 1280:   # the wide picture on the video player
-        raw = urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg", timeout=30).read()
-        im = Image.open(io.BytesIO(raw)).convert("RGB")
-        for W in (640, 1280):
-            o = im.resize((W, W * 9 // 16), Image.LANCZOS)
-            o.save(f"{ROOT}/assets/img/v/{vid}-{W}.jpg", quality=78, optimize=True, progressive=True)
-            o.save(f"{ROOT}/assets/img/v/{vid}-{W}.webp", quality=74, method=6)
-        data["v/" + vid] = {"w": [640, 1280], "ow": 1280, "oh": 720}
+    if data.get("v/" + vid, {}).get("ow", 0) >= 1280:
+        return print("already there")
+    for n in ("maxresdefault", "sddefault", "hqdefault"):
+        try:
+            im = Image.open(io.BytesIO(urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/{n}.jpg", timeout=30).read())).convert("RGB")
+            break
+        except Exception:
+            continue
+    else:
+        sys.exit("no thumbnail for " + vid)
+    h = round(im.width * 9 / 16)
+    if im.height > h:
+        im = im.crop((0, (im.height - h) // 2, im.width, (im.height - h) // 2 + h))
+    for W in (640, 1280):
+        o = im.resize((W, W * 9 // 16), Image.LANCZOS)
+        o.save(f"{ROOT}/assets/img/v/{vid}-{W}.jpg", quality=78, optimize=True, progressive=True)
+        o.save(f"{ROOT}/assets/img/v/{vid}-{W}.webp", quality=74, method=6)
+    data["v/" + vid] = {"w": [640, 1280], "ow": 1280, "oh": 720}
     json.dump(data, open(p, "w", encoding="utf8"), indent=1)
-    print("saved b/" + vid)
+    print("saved", vid, "from", n)
 
 
 def check(files, capdir):
@@ -149,8 +158,8 @@ def check(files, capdir):
             e.append("topic is not a page in _watch/")
         if not re.fullmatch(r"[\w-]{11}", vid):
             e.append("video id is wrong")
-        if "b/" + vid not in images:
-            e.append("no cover: run podcast.py cover")
+        if images.get("v/" + vid, {}).get("ow", 0) < 1280:
+            e.append("no picture: run podcast.py thumb " + vid)
         words = len(body.split())
         if not 380 <= words <= 1100:
             e.append(f"{words} words, wanted 400 to 1100")
@@ -188,8 +197,9 @@ if a[:1] == ["queue"]:
     queue()
 elif a[:1] == ["fetch"] and len(a) == 3:
     fetch(a[1], a[2])
-elif a[:1] == ["cover"] and len(a) == 6:
-    cover(*a[1:])
+elif a[:1] == ["thumb"] and len(a) >= 2:
+    for i in a[1:]:
+        thumb(i)
 elif a[:1] == ["check"]:
     rest, cap = a[1:], ""
     if "--captions" in rest:

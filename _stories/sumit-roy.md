@@ -1,6 +1,8 @@
 ---
 title: "A Free Jersey in Kolkata"
 date: 2026-08-13
+video_date: 2026-08-13   # also shows the story on the blog page
+category: "Other sports"
 region: "Kolkata"
 sport: "Rugby"
 guest: "Sumit Kumar Roy"
