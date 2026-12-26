@@ -58,7 +58,8 @@ Resend sends the email. A small free Cloudflare Worker sits in between and keeps
 1. resend.com: create an account. Domains > Add domain > `quicklearninsports.com`. Add the DNS records it shows in Squarespace
    (Domains > DNS settings). Only add records. Leave the Google MX record and the existing `v=spf1` record alone, or the team's email stops working.
 2. When the domain says Verified: API keys > Create, permission "Sending access".
-3. cloudflare.com: create an account. Workers > Create > paste `docs/forms-resend-worker.js` > Deploy.
+3. cloudflare.com: create an account for QuickLearnInSports with a team email. Its address shows in the site's public code, so do not share an
+   account with another project. Workers > Create > paste `docs/forms-resend-worker.js` > Deploy.
 4. In the Worker: Settings > Variables and secrets > add the secret `RESEND_API_KEY` with the key from step 2.
 5. Copy the Worker's address (`https://….workers.dev`) into `form_endpoint` in `_config.yml`, then send a test from the contact page.
 
