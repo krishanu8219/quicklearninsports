@@ -227,7 +227,7 @@
       };
       $$('[data-side]', toss).forEach((b) => b.addEventListener('click', () => pick(b.dataset.side === 'on')));
       toss.addEventListener('cancel', (e) => { e.preventDefault(); pick(false); }); // Esc: carry on without music
-      toss.showModal();
+      root.classList.add('is-toss'); toss.addEventListener('close', () => root.classList.remove('is-toss')); toss.showModal();
       addEventListener('load', () => { make(); load().catch(() => { bufP = null; }); }); // ready before they choose
     } else if (AC && saved !== 'off' && !saver) {
       EV.forEach((n) => addEventListener(n, auto, true));

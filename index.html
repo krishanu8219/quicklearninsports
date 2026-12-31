@@ -5,9 +5,9 @@ title: Home
 description: Films, podcasts and football trials from the streets and grounds where Indian sport begins.
 ---
 {%- assign s = site.data.settings -%}{%- assign n = site.data.next -%}{%- assign pl = site.data.players -%}
-<div class="k-stage" data-stage aria-hidden="true"><canvas data-ball></canvas></div>
+<div class="k-rail" data-rail aria-hidden="true"><div class="k-stage" data-stage><canvas data-ball></canvas></div></div>
 <div class="k-path" data-path aria-hidden="true"></div>
-<canvas class="k-mini" data-mini aria-hidden="true"></canvas>
+<div class="k-rail k-rail--mini" data-rail-mini aria-hidden="true"><div class="k-pin"><canvas class="k-mini" data-mini></canvas></div></div>
 
 <section class="k-hero k-open" data-k="hero" data-hero>
   <div class="k-lay k-lay--film" data-lay>

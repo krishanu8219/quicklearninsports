@@ -9,9 +9,11 @@
   const K = Object.fromEntries($$('[data-k]').map((e) => [e.dataset.k, e]));
   const stage = $('[data-stage]'), canvas = $('[data-ball]'), row = $('[data-row]');
   let W = innerWidth, H = innerHeight, run = 0;
-  /* The scenes follow `sy`, a scroll position that glides after the real one, so a quick flick still plays out in full. */
+  /* `sc` is the real scroll position. On a touch screen the scenes follow it exactly: the finger is already smooth, and anything that trails behind it feels broken.
+     A mouse wheel moves in steps, so there `sy` rounds them off, never more than a few dozen pixels behind. */
+  const touch = matchMedia('(pointer: coarse)').matches;
   let sy = scrollY, sc = sy; // sc: the real scroll position, read once at the start of a frame
-  const glide = (dt) => { const d = sc - sy; if (!d) return false; const e = clamp(d, -H * 0.2, H * 0.2) * Math.exp(-dt * 9); sy = Math.abs(e) < 0.3 ? sc : sc - e; return true; };
+  const glide = (dt) => { const d = sc - sy; if (!d) return false; const e = touch ? 0 : clamp(d, -H * 0.08, H * 0.08) * Math.exp(-dt * 16); sy = Math.abs(e) < 0.3 ? sc : sc - e; return true; };
   /* One football, one orientation for the whole page. Every scene only asks for a spin, in radians a second, and the ball
      eases towards it like something with weight, so it never snaps, and never turns faster than the eye can follow. */
   const cap = (v) => 4 * Math.tanh(v / 4);
@@ -26,14 +28,17 @@
   const pose = () => { const [w, x, y, z] = q; return [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y), 2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x), 2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]; }; // columns, as the shader reads them
 
   /* ---------- the ball ---------- */
-  const ball = !reduce && !save && window.QLSBall ? window.QLSBall(canvas, { strict: true, scale: Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.3e6 / (innerWidth * innerHeight))) }) : null;
+  const plain = /[?&]plain\b/.test(location.search); // /?plain shows the page without the 3D ball, to compare on a slow phone
+  const ball = !reduce && !save && !plain && window.QLSBall ? window.QLSBall(canvas, { strict: true, scale: Math.min(devicePixelRatio || 1, touch ? 1.2 : 1.5, Math.sqrt(2.3e6 / (innerWidth * innerHeight))) }) : null;
   if (reduce) root.classList.add('k-flat');
   if (!ball) { stage.classList.add('is-still'); root.classList.add('k-nogl'); } else root.classList.add('k-live');
   canvas.style.visibility = 'hidden';
 
   const lay = $('[data-lay]'), ui = $('[data-ui]'), open = $('[data-open]'), film = $('[data-film]'), filmIn = $('[data-film-in]'), shade = $('[data-shade]');
+  const rail = $('[data-rail]'), railMini = $('[data-rail-mini]'), at0 = new Map();
+  const lay2 = (el, t, h) => { const k = `${Math.round(t)},${Math.round(h)}`; if (at0.get(el) !== k) { at0.set(el, k); el.style.top = `${t}px`; el.style.height = `${h}px`; } }; // where a rail starts, how far it runs
   const slots = $$('[data-slot]'), sets = $$('[data-words]').map((h) => $$('span', h)), all2 = sets.flat();
-  let from = [], to = [], hp = 0, hole = { R: 0, y: 0 };
+  let rowAnim = null, rowRun = -1, from = [], to = [], hp = 0, hole = { R: 0, y: 0 };
 
   const G0 = new Map(); let kg = {}, land0 = [], cityH = 0, wasHp = -1; // where everything sits on the page, measured once, not in every frame
   const survey = () => {
@@ -50,7 +55,9 @@
       from = slots.map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - u.left, y: r.top - u.top, h: r.height }; });
       to = sets[0].map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, h: r.height }; });
     }
-    if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); }
+    if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); if (window.ViewTimeline && row.animate && rowRun !== run) { // the browser itself ties the row to the scroll
+      rowRun = run; if (rowAnim) rowAnim.cancel(); rowAnim = null; try { rowAnim = row.animate({ transform: ['translate3d(0,0,0)', `translate3d(${-run}px,0,0)`] }, { timeline: new ViewTimeline({ subject: K.track, inset: '0px' }), rangeStart: 'contain 0%', rangeEnd: 'contain 100%', fill: 'both' }); } catch (e) { /* the script moves it instead */ }
+    } }
     survey();
     if (ball) { // the word TRIALS: from the horizon to the poster
       word.style.transform = ''; const a = word.getBoundingClientRect(), b = wordEnd.getBoundingClientRect(), la = $('.k-lay--word').getBoundingClientRect(), lb = $('.k-poster').getBoundingClientRect();
@@ -95,7 +102,7 @@
     if (ball) opening();
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
     if (!mini) city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
-    row.style.transform = `translate3d(${-tp * run}px,0,0)`;
+    if (!rowAnim) row.style.transform = `translate3d(${-tp * run}px,0,0)`;
     par.forEach((p) => { const g = G0.get(p), t = g.t - sy; if (t + g.h > -H * 0.3 && t < H * 1.3) p.style.transform = `translate3d(0,${(t * +p.dataset.par * -1).toFixed(1)}px,0)`; });
   };
 
@@ -112,13 +119,13 @@
   /* the strip of 21 pictures is large, so only the one that is needed is drawn, on a canvas the size of the player */
   const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; kc.width = 355; kc.height = 691; let sheet = null;
   const kickFrame = (n) => { if (n === kickN || !sheet) return; kickN = n; k2.clearRect(0, 0, 355, 691); k2.drawImage(sheet, (n % 7) * 355, Math.floor(n / 7) * 691, 355, 691, 0, 0, 355, 691); };
-  let clock = null, fade = 0, wasT = 0, kickOk = false;
+  let busy = false, clock = null, fade = 0, wasT = 0, kickOk = false;
   const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };
   const spot = () => { // the ball at the end of the poster: rolled out of the net, close to the viewer
     const uy = wide() ? -0.6 : -0.45, D = (1.32 - RB) / (TILT - FOV * uy); return { x: ((W * (wide() ? 0.86 : 0.85) - W / 2) * 2 / H) * FOV * D, y: -1 + RB, z: CAM - D, r: RB };
   };
   const shot = (from, now) => {
-    const g0t = G0.get(K.goal), b = { top: g0t.t - sc, bottom: g0t.t + g0t.h - sc }, dy = b.top > 0 ? b.top : Math.min(0, b.bottom - H), G = goalAt();
+    const g0t = G0.get(K.goal), b = { top: g0t.t - sc, bottom: g0t.t + g0t.h - sc }, dy = Math.max(0, b.top), G = goalAt(); // on the way out the canvas leaves with its section by itself
     if (b.top > H * 0.55) clock = null; else if (clock === null && b.top <= H * 0.12) clock = now;
     if (sy > sOut && clock !== null) clock = Math.min(clock, now - 12000); // gone past: the goal has been scored
     const T = clock === null ? -1 : ((now - clock) / 1000) * 0.8; // a touch of slow motion
@@ -148,6 +155,7 @@
     const i = T < 0 ? 0 : Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
     kickFrame(n);
     K.goal.classList.toggle('is-goal', T > HIT + FLY);
+    busy = (T >= 0 && T < HIT + FLY + 4) || fade !== want;
     return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, sx, f: clamp(1 - fade * 1.45), on: true, snap: true, gone: sy > sOut };
   };
 
@@ -206,7 +214,8 @@
     } else if (y >= sLand) { chalk(0, lines[0].all); chalk(1, lines[1].all); }
     seq.forEach((c, i) => { const w = city[c]; w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); });
     if (!p) { if (M0.on) { M0.on = false; mc.style.visibility = 'hidden'; } return; }
-    if (M0.on && sec) { spinTo.x = cap((p.y + Y - M0.y) / p.r / sec); spinTo.y = 0; spinTo.z = cap(-(p.x - M0.x) / p.r / sec); } M0.x = p.x; M0.y = p.y + Y; // it rolls the way it moves
+    const pinned = y >= A[A.length - 1][2] && y < Z[0][2]; if (pinned) lay2(railMini, gc.t, gc.h - cityH); else lay2(railMini, 0, 0); p.y += pinned ? -inTop : Y; const abY = p.y + (pinned ? gc.t : 0);
+    if (M0.on && sec && pinned === M0.pin) { spinTo.x = cap((abY - M0.y) / p.r / sec); spinTo.y = 0; spinTo.z = cap(-(p.x - M0.x) / p.r / sec); } M0.x = p.x; M0.y = abY; M0.pin = pinned; // it rolls the way it moves
     turn(sec);
     const side = (p.r * 2) / 0.86, sig = `${p.x.toFixed(1)},${p.y.toFixed(1)},${p.r.toFixed(1)}`;
     if (sig === M0.sig && M0.on && Math.hypot(w3.x, w3.y, w3.z) < 0.02) return; M0.sig = sig;
@@ -223,7 +232,7 @@
     const len = W - 2 * pad - 2 * lr, line = (p) => ({ x: pad + lr + p * len, y: ly - lr, r: lr, f: 0, d: 1 });
     const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = top(K.end);
-    if (et < H) return { ...hero, y: hero.y + et, on: et > -H, snap: true, dy: et, rz: 0, rev: sy >= sLand ? 1 : 0 };
+    if (et < H * 1.3) return { ...hero, on: et > -H, snap: true, rz: 0, rev: sy >= sLand ? 1 : 0 };
     if (top(K.trials) <= 0) return { on: false }; // the small ball is on its path
     if (top(K.goal) < H) return shot(line(tp), now);
     if (hp < 1) { // black panels first, then the film plays in the white ones, then leather
@@ -236,19 +245,23 @@
   };
 
   const cur = { roll: 0, mx: 0, my: 0 }, m = { x: 0, y: 0 };
-  let first = true, last = 0, spin = 0, hop = 0, vy = 0, slow = 0, live = false, t0 = performance.now(), was = sy, warm = 0;
-  const box0 = $('#lightbox') || {};
+  let first = true, last = 0, spin = 0, hop = 0, vy = 0, live = false, idle = 0, wasSc = -1, haze = 0, avg = 16, cut = null, tune = true, was = sy, warm = 0;
+  const box0 = $('#lightbox') || {}, full = ball ? ball.scale : 1;
   const step = (now) => {
     requestAnimationFrame(step);
     if (document.hidden || box0.open) { last = 0; return; }
     const raw = last ? now - last : 16, dt = Math.min(0.05, raw / 1000); last = now; sc = scrollY;
+    /* Nothing is drawn while nothing moves: six seconds after the last scroll, kick or mouse move the ball comes to rest and the page goes quiet. */
+    if (sc !== wasSc || sy !== sc || vy || hop || Math.abs(spin) > 0.01 || busy) idle = 0; else idle += dt; wasSc = sc; busy = false;
+    if (idle > 6 && warm !== 1 && Math.hypot(w3.x, w3.y, w3.z) < 0.004) return;
     if (glide(dt)) page();
+    const out = top(K.trials) <= 0, gg = G0.get(K.goal), ge = G0.get(K.end); lay2(rail, out ? ge.t : 0, out ? ge.h : gg.t + gg.h); // first screen to the goal, then the last screen
     if (warm === 1) { warm = 2; mini.fit(side0[0], side0[0]); M0.box = 0; mini.draw({ ...MINI, m: pose() }); ball.draw({ x: 0, y: 0, z: 0, r: 0.2, m: pose(), floor: 1, lit: 1, mx: 0, my: 0, t: 0, glow: 1, goal: [0, 2, -5, 1], yaw: 0.5, net: [0, 0, 0], rev: 1 }); } // draw every kind of scene once, unseen, before it is needed
     follow(dt); const g = target(now), v = (sy - was) / dt; was = sy;
     if (!g.on) { if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
     if (!live) { live = true; canvas.style.visibility = ''; }
     const lag = 1 - Math.exp(-dt * 3.7); cur.mx = mix(cur.mx, m.x, lag); cur.my = mix(cur.my, m.y, lag);
-    const eye = { m: 0, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000 };
+    const eye = { m: 0, lit: 1, mx: cur.mx, my: cur.my, t: haze += dt };
     if (g.world) { // the goal scene works in real 3D positions
       if (!g.gone) { spinTo.x = g.sx; spinTo.y = 0.1; spinTo.z = 0; turn(dt); }
       ball.draw({ ...g.world, ...eye, m: pose(), ox: 0, oy: g.oy, floor: g.f, glow: 1, dim: 1, goal: g.goal, yaw: g.yaw, net: g.net, rev: g.gone ? 0 : 1 });
@@ -256,16 +269,19 @@
     } else {
       if (vy || hop) { vy -= 7.4 * dt; hop += vy * dt; if (hop <= 0) { hop = 0; vy = Math.abs(vy) > 0.7 ? Math.abs(vy) * 0.56 : 0; } }
       spin *= Math.exp(-dt * 1.1); const roll = g.roll || 0;
-      if (g.rev !== 0) { spinTo.x = cap((v / H) * 0.5) + spin; spinTo.y = 0.2 + spin * 0.6; spinTo.z = roll && cur.roll ? cap(-(roll - cur.roll) / dt) : 0; turn(dt); } cur.roll = roll;
+      if (g.rev !== 0) { spinTo.x = cap((v / H) * 0.5) + spin; spinTo.y = (idle > 6 ? 0 : 0.2) + spin * 0.6; spinTo.z = roll && cur.roll ? cap(-(roll - cur.roll) / dt) : 0; turn(dt); } cur.roll = roll;
       const r = world(g.r), f = g.f < 0.002 ? 0 : g.f, lift = f > 0 ? hop : 0, wy = -1 + r, ny = H / 2 - natural(wy) * (H / 2);
       const lp = lift ? (natural(wy) - natural(wy + lift)) * (H / 2) : 0;
       ball.draw({ x: 0, y: wy + lift, z: 0, r, ...eye, m: pose(), ox: ((g.x - W / 2) * 2) / H, oy: -((g.y - ny) * 2) / H, floor: f, glow: 1 + (1 - g.d) * 0.5, dim: g.d, rev: g.rev, hole: g.hole && g.hole.R ? [0, ((ny - g.hole.y) * 2) / H + natural(wy), ((g.hole.R - 1) * 2) / H] : null, box: { x: g.x, y: g.y + lp, r: g.r * 1.12 + 3 } });
     }
     if (first) { first = false; stage.classList.add('on'); }
-    slow = Math.max(0, slow + (raw > 25 ? 2 : -0.5)); if (slow > 24 && ball.scale > 0.7) { ball.setScale(ball.scale * 0.82); slow = 0; } // a slower device gets fewer pixels, never fewer frames
+    /* a slower phone gets fewer pixels, never fewer frames; if fewer pixels do not help, it gets them back */
+    avg += (Math.min(raw, 80) - avg) * 0.06;
+    if (cut && now - cut.t > 900) { if (avg > cut.avg * 0.93) { ball.setScale(cut.s); tune = false; } cut = null; }
+    if (tune && !cut && avg > 20 && warm === 2 && ball.scale > full * 0.55) { cut = { t: now, avg, s: ball.scale }; ball.setScale(ball.scale * 0.8); }
   };
 
-  const all = () => { sc = scrollY; if (!ball) sy = sc; measure(); page(); };
+  const all = () => { idle = 0; sc = scrollY; if (!ball) sy = sc; measure(); page(); };
   all(); addEventListener('resize', () => { if (root.clientWidth !== W || (canvas.clientHeight || innerHeight) !== H) all(); }); addEventListener('load', () => { all(); setTimeout(() => { warm = 1; }, 600); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   if (ball && window.ResizeObserver) { let h = 0; new ResizeObserver(() => { const n = document.documentElement.scrollHeight; if (Math.abs(n - h) > 2) { h = n; survey(); layPath(); } }).observe(document.body); }
@@ -275,7 +291,7 @@
   jump(); addEventListener('load', () => { jump(); setTimeout(() => { jump(); touched = true; }, 700); });
   let tick = false; addEventListener('scroll', () => { if (!ball && !tick) { tick = true; requestAnimationFrame(() => { tick = false; sy = sc = scrollY; page(); }); } }, { passive: true });
   if (ball) {
-    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { m.x = (e.clientX / W) * 2 - 1; m.y = 1 - (e.clientY / H) * 2; } }, { passive: true });
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { idle = 0; m.x = (e.clientX / W) * 2 - 1; m.y = 1 - (e.clientY / H) * 2; } }, { passive: true });
     canvas.addEventListener('webglcontextlost', () => { stage.classList.remove('on'); });
     requestAnimationFrame(step);
   }

@@ -1,7 +1,12 @@
 /* Homepage. Black, white and one accent: the yellow of a referee's card. */
 :root{--k:#ffd21f}
 .k{background:#000}
-.k-stage{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+/* The canvases are part of the page. A rail is as tall as the scenes it serves and its canvas sticks inside it, so the browser scrolls them together with everything else.
+   100svh, not the visible height: that one changes each time a phone hides its address bar, and every scene would jump. */
+.k-rail{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:1;pointer-events:none}
+.k-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.k-rail--mini{height:0;z-index:4}
+.k-pin{position:sticky;top:0;height:0}
 .k-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .btn--k{background:var(--k);border-color:var(--k);color:#000}
 .btn--k:hover{background:#fff;border-color:#fff;color:#000}
@@ -90,7 +95,7 @@
 .is-poster .k-goal__cta,.k-goal__cta:focus-within{opacity:1;transform:none}
 
 /* the ball's path between the big scenes */
-.k-mini{position:fixed;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform}
+.k-mini{position:absolute;left:0;top:0;visibility:hidden;transform-origin:0 0;will-change:transform}
 .k-path{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none}
 .k-path i,.k-path b{position:absolute;background:#fff}.k-path .ink{background:#000}
 .k-path i{opacity:.2}.k-path b{opacity:.9;transform:scale(0);will-change:transform}
@@ -174,7 +179,7 @@
 .js .k-say p[data-kw]:not(.on){color:#858585}
 
 /* first visit: the toss. Two halves of a pitch, one with music and one without. They open like doors. */
-:root:has(.toss[open]){overflow:hidden}
+.is-toss{overflow:hidden}
 .toss{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden auto;outline:0}
 .toss::backdrop{background:rgba(0,0,0,.8)}
 .toss[open]{display:grid}
