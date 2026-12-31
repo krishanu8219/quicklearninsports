@@ -9,11 +9,11 @@
   const K = Object.fromEntries($$('[data-k]').map((e) => [e.dataset.k, e]));
   const stage = $('[data-stage]'), canvas = $('[data-ball]'), row = $('[data-row]');
   let W = innerWidth, H = innerHeight, run = 0;
-  /* `sc` is the real scroll position. On a touch screen the scenes follow it exactly: the finger is already smooth, and anything that trails behind it feels broken.
-     A mouse wheel moves in steps, so there `sy` rounds them off, never more than a few dozen pixels behind. */
+  /* `sc` is the real scroll position and `sy` the one the scenes were last drawn for. They follow it exactly, down and up, on every device:
+     anything that trails behind the page feels broken. */
   const touch = matchMedia('(pointer: coarse)').matches;
   let sy = scrollY, sc = sy; // sc: the real scroll position, read once at the start of a frame
-  const glide = (dt) => { const d = sc - sy; if (!d) return false; const e = touch ? 0 : clamp(d, -H * 0.08, H * 0.08) * Math.exp(-dt * 16); sy = Math.abs(e) < 0.3 ? sc : sc - e; return true; };
+  const glide = () => { if (sy === sc) return false; sy = sc; return true; }; // the browser already smooths a wheel, a trackpad and a finger; a second glide on top made the ball trail behind the page
   /* One football, one orientation for the whole page. Every scene only asks for a spin, in radians a second, and the ball
      eases towards it like something with weight, so it never snaps, and never turns faster than the eye can follow. */
   const cap = (v) => 4 * Math.tanh(v / 4);
@@ -38,7 +38,7 @@
   const rail = $('[data-rail]'), railMini = $('[data-rail-mini]'), at0 = new Map();
   const lay2 = (el, t, h) => { const k = `${Math.round(t)},${Math.round(h)}`; if (at0.get(el) !== k) { at0.set(el, k); el.style.top = `${t}px`; el.style.height = `${h}px`; } }; // where a rail starts, how far it runs
   const slots = $$('[data-slot]'), sets = $$('[data-words]').map((h) => $$('span', h)), all2 = sets.flat();
-  let rowAnim = null, rowRun = -1, from = [], to = [], hp = 0, hole = { R: 0, y: 0 };
+  let lineY = 0, from = [], to = [], hp = 0, hole = { R: 0, y: 0 };
 
   const G0 = new Map(); let kg = {}, land0 = [], cityH = 0, wasHp = -1; // where everything sits on the page, measured once, not in every frame
   const survey = () => {
@@ -55,10 +55,8 @@
       from = slots.map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - u.left, y: r.top - u.top, h: r.height }; });
       to = sets[0].map((s) => { const r = s.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, h: r.height }; });
     }
-    if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); if (window.ViewTimeline && row.animate && rowRun !== run) { // the browser itself ties the row to the scroll
-      rowRun = run; if (rowAnim) rowAnim.cancel(); rowAnim = null; try { rowAnim = row.animate({ transform: ['translate3d(0,0,0)', `translate3d(${-run}px,0,0)`] }, { timeline: new ViewTimeline({ subject: K.track, inset: '0px' }), rangeStart: 'contain 0%', rangeEnd: 'contain 100%', fill: 'both' }); } catch (e) { /* the script moves it instead */ }
-    } }
-    survey();
+    if (!reduce) { run = Math.max(0, row.scrollWidth - W); K.track.style.setProperty('--run', `${run}px`); }
+    lineY = $('.k-line').offsetTop; survey();
     if (ball) { // the word TRIALS: from the horizon to the poster
       word.style.transform = ''; const a = word.getBoundingClientRect(), b = wordEnd.getBoundingClientRect(), la = $('.k-lay--word').getBoundingClientRect(), lb = $('.k-poster').getBoundingClientRect();
       wordTo = { x: b.left - lb.left - (a.left - la.left), y: b.top - lb.top - (a.top - la.top), k: b.width / a.width };
@@ -102,11 +100,12 @@
     if (ball) opening();
     say.forEach((w, i) => w.classList.toggle('on', a > 0.06 + i * 0.16));
     if (!mini) city.forEach((w, i) => w.classList.toggle('on', b > 0.02 + (i / city.length) * 0.82));
-    if (!rowAnim) row.style.transform = `translate3d(${-tp * run}px,0,0)`;
+    row.style.transform = `translate3d(${-tp * run}px,0,0)`;
     par.forEach((p) => { const g = G0.get(p), t = g.t - sy; if (t + g.h > -H * 0.3 && t < H * 1.3) p.style.transform = `translate3d(0,${(t * +p.dataset.par * -1).toFixed(1)}px,0)`; });
   };
 
-  /* ---------- trials: the ball drops, the player volleys it, it goes in. Real time, not scroll. ---------- */
+  /* ---------- trials: the ball drops, the player volleys it, it goes in. The scroll drives it, with no clock of its own, so it plays backwards just as well:
+     the same place on the page is always the same picture, also in the middle of a swipe. At about 65% of a screen a second it runs in real time. ---------- */
   const kicker = $('[data-kicker]'), kickImg = $('img', kicker), g0 = 11.7, FR = 24;
   const FRAMES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 19, 20, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // the swing back is the step after the kick, played in reverse; 19 and 20 are in-betweens
   const HIT = 13 / FR, FLY = 0.62;
@@ -125,64 +124,63 @@
     k2.clearRect(0, 0, 355, KH + RH); put(); k2.globalCompositeOperation = 'lighter'; k2.globalAlpha = 0.28; put(); k2.globalCompositeOperation = 'source-over'; k2.globalAlpha = 1;
     k2.save(); k2.beginPath(); k2.rect(0, KH, 355, RH); k2.clip(); k2.setTransform(1, 0, 0, -1, 0, 2 * KH - 5); put(); k2.setTransform(1, 0, 0, 1, 0, 0); k2.globalCompositeOperation = 'destination-in'; k2.fillStyle = wet; k2.fillRect(0, KH, 355, RH); k2.restore();
   };
-  let busy = false, clock = null, fade = 0, wasT = 0, kickOk = false;
+  let kt = 0, fade = 0, wasT = 0, kickOk = false; // kt: seconds into the shot
   const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };
   const spot = () => { // the ball at the end of the poster: rolled out of the net, close to the viewer
     const uy = wide() ? -0.6 : -0.45, D = (1.32 - RB) / (TILT - FOV * uy); return { x: ((W * (wide() ? 0.86 : 0.85) - W / 2) * 2 / H) * FOV * D, y: -1 + RB, z: CAM - D, r: RB };
   };
   const shot = (from, now) => {
     const g0t = G0.get(K.goal), b = { top: g0t.t - sc, bottom: g0t.t + g0t.h - sc }, dy = Math.max(0, b.top), G = goalAt(); // on the way out the canvas leaves with its section by itself
-    if (b.top > H * 0.55) clock = null; else if (clock === null && b.top <= H * 0.12) clock = now;
-    if (sy > sOut && clock !== null) clock = Math.min(clock, now - 12000); // gone past: the goal has been scored
-    const T = clock === null ? -1 : ((now - clock) / 1000) * 0.8; // a touch of slow motion
-    const done = HIT + FLY + 0.25, want = T < done ? 0 : Math.max(clamp((T - 2.5) / 1.1), clamp((prog(K.goal) - 0.3) / 0.35), sy > sOut ? 1 : 0), sec = Math.min(0.05, (now - wasT) / 1000); wasT = now;
-    fade += clamp(want - fade, -sec * 3, sec * (sy > sOut ? 4 : 1.1)); if (T < 0) fade = Math.max(0, fade - sec * 4);
+    const sec = Math.min(0.05, (now - wasT) / 1000), past = sy > sOut, p = prog(K.goal), END = HIT + FLY + 1.4, t1 = kt, f1 = fade; wasT = now;
+    kt = past ? END : clamp((p - 0.03) / 0.5) * END; fade = past ? 1 : clamp((p - 0.57) / 0.28);
+    const T = kt, dir = sec ? clamp((kt - t1) / sec, -2, 2) : 0, dirF = sec ? clamp((fade - f1) / sec, -1, 1) : 0;
     const F = ease(fade); 
     const { w: kw, h: kh, x: kx, y: ky } = kg, u = (p) => (p * 2) / H;
     const D = 1.32 / (TILT - FOV * (1 - u(ky + kh * 0.993))); // how far away the feet are
     const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
     const P0 = at(kx + kw * 0.866, ky + kh * 0.682 + dy, kh * 0.0622), up = 0.5 * g0 * HIT * HIT;
-    const e = clamp((H + sy - g0t.t) / (H * 0.88)), L = at(from.x, from.y, from.r); let w, give = 0, sx = -0.6; // sx: how fast it should turn
-    if (T < 0) { const k = ease(e); w = { x: mix(L.x, P0.x, k), y: mix(L.y, P0.y + up, k) + Math.sin(k * Math.PI) * 0.35, z: P0.z, r: mix(L.r, P0.r, k) }; }
-    else if (T < HIT) { w = { ...P0, y: P0.y + up - 0.5 * g0 * T * T }; sx = -2.4; }
+    const e = clamp((H + sy - g0t.t) / (H * 0.88)), L = at(from.x, from.y, from.r); const k0 = ease(e); let w, give = 0, sx = -0.6; // sx: how fast it should turn
+    if (T < HIT) { // rolls in from the line, then drops
+      const o = 1 - clamp(T / 0.3); w = { x: P0.x + (L.x - P0.x) * (1 - k0) * o, y: P0.y + up - 0.5 * g0 * T * T + ((L.y - P0.y - up) * (1 - k0) + Math.sin(k0 * Math.PI) * 0.35) * o, z: P0.z, r: P0.r + (L.r - P0.r) * (1 - k0) * o }; if (T) sx = -2.4 * dir;
+    }
     else {
       const n0 = clamp((T - HIT) / FLY), f = 1 - Math.pow(1 - n0, 1.25), v = T - HIT - FLY;
       if (v > 0) give = v < 0.07 ? v / 0.07 : v < 0.16 ? 1 : 0.1 + 0.9 * Math.exp(-(v - 0.16) * 5) * Math.cos((v - 0.16) * 7);
       const h = v > 0.2 ? -1 + RB + bounce(HY + 1 - RB, v - 0.2) : HY, out = ease(clamp((v - 0.2) / 0.7));
       const P1 = fromGoal(G, HX, h, mix(netZ(HY), netZ(-1 + RB) + 0.32, out) + RB - give * 0.62 * (1 - out));
       w = n0 < 1 ? { x: mix(P0.x, P1.x, f), y: mix(P0.y, HY, f) + Math.sin(n0 * Math.PI) * 0.5, z: mix(P0.z, P1.z, f), r: mix(P0.r, RB, f) } : { ...P1, r: RB };
-      sx = n0 < 1 ? -7 : -2.6 * (1 - out);
+      sx = (n0 < 1 ? -7 : -2.6 * (1 - out)) * dir;
     }
-    if (F > 0) { const S = spot(); w = { x: mix(w.x, S.x, F), y: mix(w.y, S.y, F), z: mix(w.z, S.z, F), r: RB }; sx = fade < 1 ? 3 : 0; }
+    if (F > 0) { const S = spot(); w = { x: mix(w.x, S.x, F), y: mix(w.y, S.y, F), z: mix(w.z, S.z, F), r: RB }; sx = 3 * dirF; }
     word.style.transform = F ? `translate3d(${(wordTo.x * F).toFixed(1)}px,${(wordTo.y * F).toFixed(1)}px,0) scale(${mix(1, wordTo.k, F).toFixed(4)})` : '';
     kicker.style.opacity = kickOk ? clamp(1 - fade * 1.9) : 0;
     const t3 = ease(clamp((fade - 0.38) / 0.62)); three.style.opacity = t3; three.style.transform = `translate3d(0,${((1 - t3) * 7).toFixed(2)}%,0)`;
     K.goal.classList.toggle('is-poster', fade > 0.72);
-    const i = T < 0 ? 0 : Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
+    const i = Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
     kickFrame(n);
     K.goal.classList.toggle('is-goal', T > HIT + FLY);
-    busy = (T >= 0 && T < HIT + FLY + 4) || fade !== want;
     return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, sx, f: clamp(1 - fade * 1.45), on: true, snap: true, gone: sy > sOut };
   };
 
   /* ---------- the path: out of the net, between the photos and cards, over the cities, past the stories, onto the centre spot ---------- */
   const path = $('[data-path]'), mc = $('[data-mini]');
   const mini = ball && window.QLSBall(mc, { strict: true, scale: Math.min(devicePixelRatio || 1, 2) });
-  let A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [], seq = [], hopAt = [], side0 = [66, 160, 420];
+  let lit = [], A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [], seq = [], hopAt = [], side0 = [66, 160, 420];
   const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
   const layPath = () => {
-    const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
-    const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(spot()), top = rest();
-    const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
-    // the ball snakes through the city names, right along one row and left along the next; a longer hop gets more scroll
+    const G = abs(K.goal), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
+    const xr = W - Math.max(W < 768 ? 13 : 9, abs($('.k-trials__g figure')).l / 2), r = W < 768 ? 13 : 21, end = px(spot()), top = rest();
+    // the ball snakes through the city names, left along one row and right along the next; a longer hop gets more scroll. On a phone it touches each row once
     const rows = [], cr = city.map((w) => w.getBoundingClientRect()); cr.forEach((b, i) => { const l = rows[rows.length - 1]; if (l && Math.abs(l.t - b.top) < b.height / 2) l.a.push(i); else rows.push({ t: b.top, a: [i] }); });
-    seq = rows.flatMap((l, k) => (k % 2 ? l.a.reverse() : l.a)); let far = 0; hopAt = seq.map((c, i) => { if (i) { const a = cr[seq[i - 1]], b = cr[c]; far += W * 0.18 + Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top - b.top); } return far; }).map((v) => (v / far) * 0.8);
-    sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
-    A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.24, r], [xr, gap, gap - H * 0.74, r], [xl, gap, gap - H * 0.34, r], [xl, C.t, C.t - H * 0.76, r], [xr, C.t, C.t - H * 0.34, r], [xr, D.b - 18, D.b - H * 0.76, r], [word.left + word.width / 2, D.b - 18, D.b - H * 0.36, r]];
-    Z = [[xr, S.t - H * 0.52, S.t - H, r], [xr, V.t, V.t - H * 0.76, r], [xl, V.t, V.t - H * 0.34, r], [xl, yS, yS - H * 0.78, r], [W / 2, yS, yS - H * 0.46, r], [W / 2, E.t + top.y, sLand, top.r]];
-    [A, Z].forEach((P) => { for (let i = 1; i < P.length; i++) P[i][2] = Math.max(P[i][2], P[i - 1][2] + 24); }); sLand = Z[5][2];
+    lit = W < 768 ? rows.map((l) => l.a) : rows.flatMap((l, k) => (k % 2 ? l.a : l.a.reverse())).map((c) => [c]); seq = lit.map((a, k) => a[k % 2 ? a.length - 1 : 0]); let far = 0; hopAt = seq.map((c, i) => { if (i) { const a = cr[seq[i - 1]], b = cr[c]; far += W * 0.18 + Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top - b.top); } return far; }).map((v) => (v / far) * 0.76);
+    /* Pace: the ball keeps its place on the screen while the page rolls by, like the first scene. It runs down the right edge and crosses the page only
+       where it must: to the first city, and to the centre spot. Each crossing takes about half a screen of scroll. */
+    sOut = G.b - H; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2, x0 = cr[seq[0]].left + cr[seq[0]].width / 2, yD = D.b - 18, z0 = S.t - H * 0.52, sV = mix(S.t - H, yS - H * 0.86, (V.t - z0) / (yS - z0));
+    A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.3, r], [xr, yD, yD - H * 0.84, r], [x0, yD, yD - H * 0.36, r]];
+    Z = [[xr, z0, S.t - H, r], [xr, V.t, sV, r], [xr, yS, yS - H * 0.86, r], [W / 2, yS, yS - H * 0.3, r], [W / 2, E.t + top.y, E.t, top.r]];
+    [A, Z].forEach((P) => { for (let i = 1; i < P.length; i++) P[i][2] = Math.max(P[i][2], P[i - 1][2] + 24); }); sLand = Z.at(-1)[2];
     path.replaceChildren(); lines = [];
-    [A, Z.slice(0, 5)].forEach((P) => { // a faint line shows the way, chalk is laid behind the ball
+    [A, Z.slice(0, -1)].forEach((P) => { // a faint line shows the way, chalk is laid behind the ball
       const Q = P === A ? P : [[P[0][0], S.t, 0], ...P.slice(1)], L = [0], bars = [];
       for (let i = 1; i < Q.length; i++) {
         const [x0, a0] = Q[i - 1], [x1, a1] = Q[i], flat = Math.abs(x1 - x0) > Math.abs(a1 - a0), ink = (a0 + a1) / 2 > V.t + 1; L.push(L[i - 1] + Math.hypot(x1 - x0, a1 - a0));
@@ -202,7 +200,7 @@
     if (!mini || !lines.length) return;
     const y = sy, Y = sc; let p = null; // y: how far along the path, Y: where the page really is
     if (y <= sOut) { chalk(0, 0); chalk(1, 0); }
-    const gc = G0.get(K.city), cb = { top: gc.t - Y, height: gc.h }, n = city.length, prg = clamp((y - gc.t) / Math.max(1, gc.h - H)), inTop = cb.top > 0 ? cb.top : Math.min(0, cb.top + gc.h - cityH), t0 = 0.03, hd = prg - t0;
+    const gc = G0.get(K.city), cb = { top: gc.t - Y, height: gc.h }, n = seq.length, zl = Z.length - 1, prg = clamp((y - gc.t) / Math.max(1, gc.h - H)), inTop = cb.top > 0 ? cb.top : Math.min(0, cb.top + gc.h - cityH), t0 = 0.03, hd = prg - t0;
     let at = -1; while (at < n - 1 && hd + 1e-6 >= hopAt[at + 1]) at++; // the city it last touched
     const land = (i) => { const l = land0[seq[i]]; return { x: l.x, y: l.y + inTop }; };
     if (y > sOut && y < sLand) {
@@ -211,14 +209,14 @@
       else if (y < cityS + t0 * (cb.height - H)) { // falls onto the first city
         const k = clamp((y - lastA) / (cityS + t0 * (cb.height - H) - lastA)), a = A[A.length - 1], q = land(0), R = mix(a[3], big, k); chalk(0, lines[0].all);
         p = { x: mix(a[0], q.x, k), y: mix(a[1] - Y, q.y - R, k * k), r: R };
-      } else if (at < n - 1) { const i = Math.max(0, at), t = clamp((hd - hopAt[i]) / (hopAt[i + 1] - hopAt[i])), a = land(i), b = land(i + 1); p = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - big - Math.sin(t * Math.PI) * H * 0.115, r: big }; }
-      else if (y < Z[0][2]) { const t = clamp((hd - hopAt[n - 1]) / (1 - t0 - hopAt[n - 1])), a = land(n - 1); p = { x: mix(a.x, Z[0][0], t), y: mix(a.y - big, Z[0][1] - Z[0][2] + y - Y, t) - Math.sin(t * Math.PI) * H * 0.14, r: mix(big, Z[0][3], t) }; }
+      } else if (at < n - 1) { const i = Math.max(0, at), t = clamp((hd - hopAt[i]) / (hopAt[i + 1] - hopAt[i])), a = land(i), b = land(i + 1); p = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - big - Math.sin(t * Math.PI) * H * 0.075, r: big }; }
+      else if (y < Z[0][2]) { const t = clamp((hd - hopAt[n - 1]) / (1 - t0 - hopAt[n - 1])), a = land(n - 1); p = { x: mix(a.x, Z[0][0], t), y: mix(a.y - big, Z[0][1] - Z[0][2] + y - Y, t) - Math.sin(t * Math.PI) * H * 0.1, r: mix(big, Z[0][3], t) }; }
       else {
-        const q = along(Z, y); p = q; if (q.i === 5) { const k = q.t * q.t; p.y = mix(Z[4][1], Z[5][1], k); p.r = mix(Z[4][3], Z[5][3], k); }
-        const l = lines[1]; let len = l.all; if (q.i < 5) { const a = l.P[q.i - 1], b = l.P[q.i]; len = l.L[q.i - 1] + Math.abs(q.x - a[0]) + Math.max(0, p.y - a[1]) * (a[0] === b[0] ? 1 : 0); } chalk(1, Math.min(l.all, len)); p.y -= Y;
+        const q = along(Z, y); p = q; if (q.i === zl) { const k = q.t * q.t; p.y = mix(Z[zl - 1][1], Z[zl][1], k); p.r = mix(Z[zl - 1][3], Z[zl][3], k); }
+        const l = lines[1]; let len = l.all; if (q.i < zl) { const a = l.P[q.i - 1], b = l.P[q.i]; len = l.L[q.i - 1] + Math.abs(q.x - a[0]) + Math.max(0, p.y - a[1]) * (a[0] === b[0] ? 1 : 0); } chalk(1, Math.min(l.all, len)); p.y -= Y;
       }
     } else if (y >= sLand) { chalk(0, lines[0].all); chalk(1, lines[1].all); }
-    seq.forEach((c, i) => { const w = city[c]; w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); });
+    lit.forEach((a, i) => a.forEach((c) => { const w = city[c]; w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); }));
     if (!p) { if (M0.on) { M0.on = false; mc.style.visibility = 'hidden'; } return; }
     const pinned = y >= A[A.length - 1][2] && y < Z[0][2]; if (pinned) lay2(railMini, gc.t, gc.h - cityH); else lay2(railMini, 0, 0); p.y += pinned ? -inTop : Y; const abY = p.y + (pinned ? gc.t : 0);
     if (M0.on && sec && pinned === M0.pin) { spinTo.x = cap((abY - M0.y) / p.r / sec); spinTo.y = 0; spinTo.z = cap(-(p.x - M0.x) / p.r / sec); } M0.x = p.x; M0.y = abY; M0.pin = pinned; // it rolls the way it moves
@@ -234,12 +232,12 @@
   const target = (now) => {
     const narrow = W < 768, hero = { ...rest(), f: 1, d: 1 };
     const st = { x: W / 2, y: H * 0.5, r: Math.min(H * 0.38, W * 0.44), f: 0, d: 0.075 };
-    const lr = narrow ? 24 : clamp(H * 0.05, 30, 48), pad = narrow ? 20 : 64, ly = H * (narrow ? 0.91 : 0.938) - 3;
+    const lr = narrow ? 24 : clamp(H * 0.05, 30, 48), pad = narrow ? 20 : 64, ly = lineY;
     const len = W - 2 * pad - 2 * lr, line = (p) => ({ x: pad + lr + p * len, y: ly - lr, r: lr, f: 0, d: 1 });
     const M = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), r: mix(p.r, q.r, t), f: mix(p.f, q.f, t), d: mix(p.d, q.d, t) });
     const et = top(K.end);
     if (et < H * 1.3) return { ...hero, on: et > -H, snap: true, rz: 0, rev: sy >= sLand ? 1 : 0 };
-    if (top(K.trials) <= 0) return { on: false }; // the small ball is on its path
+    if (top(K.trials) <= -H) return { on: false }; // the small ball is on its path; the goal stays ready for one more screen, so it is already there on the way back up
     if (top(K.goal) < H) return shot(line(tp), now);
     if (hp < 1) { // black panels first, then the film plays in the white ones, then leather
       const rev = hp < 0.8 ? 0.45 * span(0.48, 0.58) : 0.45 + 0.55 * span(0.8, 0.95);
@@ -251,24 +249,25 @@
   };
 
   const cur = { roll: 0, mx: 0, my: 0 }, m = { x: 0, y: 0 };
-  let first = true, last = 0, spin = 0, hop = 0, vy = 0, live = false, idle = 0, wasSc = -1, haze = 0, avg = 16, cut = null, tune = true, was = sy, warm = 0;
+  let still = false, first = true, last = 0, spin = 0, hop = 0, vy = 0, live = false, idle = 0, wasSc = -1, haze = 0, avg = 16, cut = null, tune = true, was = sy, warm = 0;
   const box0 = $('#lightbox') || {}, full = ball ? ball.scale : 1;
   const step = (now) => {
     requestAnimationFrame(step);
     if (document.hidden || box0.open) { last = 0; return; }
     const raw = last ? now - last : 16, dt = Math.min(0.05, raw / 1000); last = now; sc = scrollY;
     /* Nothing is drawn while nothing moves: six seconds after the last scroll, kick or mouse move the ball comes to rest and the page goes quiet. */
-    if (sc !== wasSc || sy !== sc || vy || hop || Math.abs(spin) > 0.01 || busy) idle = 0; else idle += dt; wasSc = sc; busy = false;
+    if (sc !== wasSc || sy !== sc || vy || hop || Math.abs(spin) > 0.01) idle = 0; else idle += dt; wasSc = sc;
     if (idle > 6 && warm !== 1 && Math.hypot(w3.x, w3.y, w3.z) < 0.004) return;
-    if (glide(dt)) page();
-    const out = top(K.trials) <= 0, gg = G0.get(K.goal), ge = G0.get(K.end); lay2(rail, out ? ge.t : 0, out ? ge.h : gg.t + gg.h); // first screen to the goal, then the last screen
+    if (glide()) page();
+    const out = top(K.trials) <= -H, gg = G0.get(K.goal), ge = G0.get(K.end); lay2(rail, out ? ge.t : 0, out ? ge.h : gg.t + gg.h); // first screen to the goal, then the last screen
     if (warm === 1) { warm = 2; const pre = document.createElement('canvas'); pre.width = pre.height = 4; pre.getContext('2d').drawImage(kc, 0, 0, 4, 4); pre.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:.02;z-index:99;pointer-events:none;will-change:opacity'; document.body.append(pre); setTimeout(() => pre.remove(), 500); // a see-through picture layer, like the player's
       mini.fit(side0[0], side0[0]); M0.box = 0; mini.draw({ ...MINI, m: pose() }); ball.draw({ x: 0, y: 0, z: 0, r: 0.2, m: pose(), floor: 1, lit: 1, mx: 0, my: 0, t: 0, glow: 1, goal: [0, 2, -5, 1], yaw: 0.5, net: [0, 0, 0], rev: 1 }); } // draw every kind of scene once, unseen, before it is needed
     follow(dt); const g = target(now), v = (sy - was) / dt; was = sy;
-    if (!g.on) { if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
+    if (!g.on) { still = false; if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
     if (!live) { live = true; canvas.style.visibility = ''; }
     const lag = 1 - Math.exp(-dt * 3.7); cur.mx = mix(cur.mx, m.x, lag); cur.my = mix(cur.my, m.y, lag);
     const eye = { m: 0, lit: 1, mx: cur.mx, my: cur.my, t: haze += dt };
+    if (g.gone && still) return; still = g.gone; // off the screen: one picture is enough
     if (g.world) { // the goal scene works in real 3D positions
       if (!g.gone) { spinTo.x = g.sx; spinTo.y = 0.1; spinTo.z = 0; turn(dt); }
       ball.draw({ ...g.world, ...eye, m: pose(), ox: 0, oy: g.oy, floor: g.f, glow: 1, dim: 1, goal: g.goal, yaw: g.yaw, net: g.net, rev: g.gone ? 0 : 1 });

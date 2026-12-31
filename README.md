@@ -25,12 +25,14 @@ Replaced on 24 Dec 2026. It is saved under the git tag `homepage-nov-2026`. `/ne
 
 ## How the football moves
 
-`assets/js/next.js` keeps one ball with one orientation for the whole homepage. Each scene asks for a spin (`spinTo`, radians a second) and the ball eases towards it; `cap` limits rolling to 4. On a touch screen the scenes follow the finger exactly; with a mouse `glide` rounds off the steps of the wheel. To change how long a scene lasts, change its height in `assets/css/next.css` (`.k-open`, `.k-say`, `.k-city`, `.k-goal`, and the `1.35` in `.k-track`).
+`assets/js/next.js` keeps one ball with one orientation for the whole homepage. Each scene asks for a spin (`spinTo`, radians a second) and the ball eases towards it; `cap` limits rolling to 4. The scenes follow the scroll exactly, down and up, on every device; the browser already smooths a wheel or a finger, so nothing is smoothed twice. To change how long a scene lasts, change its height in `assets/css/next.css` (`.k-open`, `.k-say`, `.k-city`, `.k-goal`, and the `1.35` in `.k-track`).
 
 Keep it smooth:
 
 - The two canvases are part of the page (`.k-rail`), never `position: fixed` and moved by script. A phone scrolls the page and runs the script separately, so a fixed ball shakes against everything around it.
-- Scene heights use `svh`. The visible height changes whenever a phone hides its address bar, and the scenes would jump.
+- Pinned scenes are `100vh`, which on a phone never changes. `--bar` is the part the address bar can cover: anything a visitor must read or tap stays above it.
+- No scene has a clock of its own. The shot at the goal follows the scroll too, so the same place on the page is the same picture in both directions.
+- The ball stays at the edge and crosses the page only where it must. Faster than about one and a half screens of ball for one screen of scroll feels rushed.
 - Nothing is drawn while nothing moves (`idle`).
 - `/?plain` shows the page without the 3D ball. If a phone is smooth there and rough on `/`, the ball is too heavy for it.
 

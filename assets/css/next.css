@@ -2,9 +2,11 @@
 :root{--k:#ffd21f}
 .k{background:#000}
 /* The canvases are part of the page. A rail is as tall as the scenes it serves and its canvas sticks inside it, so the browser scrolls them together with everything else.
-   100svh, not the visible height: that one changes each time a phone hides its address bar, and every scene would jump. */
-.k-rail{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:1;pointer-events:none}
-.k-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+   Every pinned layer is 100vh: on a phone that is the height without the address bar. It never changes, so nothing jumps when the bar comes back on the way up,
+   and no black strip shows when it is gone. --bar is the part the bar can cover; anything a visitor must read stays above it. */
+:root{--bar:0px}@supports(height:100svh){:root{--bar:calc(100vh - 100svh)}}
+.k-rail{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:1;pointer-events:none}
+.k-stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .k-rail--mini{height:0;z-index:4}
 .k-pin{position:sticky;top:0;height:0}
 .k-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
@@ -17,41 +19,41 @@
 .k-stage.is-still{display:none}
 
 /* opening: the film fills the screen, then closes into the ball. The headline grows to the horizon behind it. */
-.k-lay{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.k-lay{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
 .k-lay--film{z-index:0;background:#000}
-.k-lay--ui{z-index:3;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.k-lay--ui{z-index:3;margin-top:-100vh;pointer-events:none}
 .k-lay--ui a,.k-lay--ui button{pointer-events:auto}
 .k-film,.k-film__in{position:absolute;inset:0}
 .k-film__in{will-change:transform}
 .k-lay--film .k-hero__h span{transform-origin:0 0;will-change:transform}
 .k-lay--film .k-hero__h{opacity:0}
-.k-open__in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(24px,4vh,44px)}
+.k-open__in{position:absolute;inset:0 0 var(--bar);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(24px,4vh,44px)}
 .k-open__w{display:block}
 .k-open__w span{display:inline-block;line-height:.8}
 .k-open__h .out{display:block}
 .k-open .k-kick{display:none}
-.k-live .k-hero.k-open{height:430vh;height:430svh}
+.k-live .k-hero.k-open{height:430vh}
 .k-live .k-lay--film .k-hero__h{opacity:1}
 .k-live .k-open__w{visibility:hidden}
 .k-live .k-open.is-ball .k-kick{display:block}
 
 /* the words stand on the horizon, the ball sits in front */
-.k-hero,.k-end{position:relative;height:100vh;height:100svh;min-height:560px}
+.k-hero,.k-end{position:relative;height:100vh;min-height:560px}
 .k-hero__h{position:absolute;left:0;right:0;bottom:55.5%;z-index:0;display:flex;justify-content:center;gap:.2em;font-size:min(21.4vw,39svh);line-height:.8;white-space:nowrap;letter-spacing:-.012em}
 .k-hero__h span{display:block}
-.k-hero__row{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;align-items:flex-end;gap:28px}
+.k-hero__row{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:calc(clamp(22px,4vh,44px) + var(--bar));display:flex;align-items:flex-end;gap:28px}
 .k-hero__p{font:600 clamp(19px,1.7vw,28px)/1.15 var(--b);letter-spacing:-.02em;margin-right:auto;max-width:12em;text-wrap:balance}
 .k-kick{position:absolute;z-index:3;left:50%;top:58%;width:min(46svh,80vw);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;transform:translate(-50%,-50%);cursor:pointer}
 .k-kick:focus-visible{outline:2px solid var(--k)}
 
 /* statement and cities: words light up as you scroll, the ball behind them drops to its rim light */
-.k-say{position:relative;height:270vh}
-.k-say__in,.k-city__in{position:sticky;top:0;height:100vh;height:100svh;z-index:2;display:flex;align-items:center;justify-content:center;padding:76px var(--pad) 24px}
+.k-say{position:relative;height:340vh}
+.k-say__in,.k-city__in{position:sticky;top:0;height:100vh;z-index:2;display:flex;align-items:center;justify-content:center;padding:76px var(--pad) calc(24px + var(--bar))}
 .k-say h2{font-size:min(15.6vw,27svh);line-height:.92;text-align:center;max-width:8.4em}
 .k-sub{font:600 clamp(20px,1.9vw,32px)/1.15 var(--b);letter-spacing:-.02em}
 .k-say__in{flex-direction:column;gap:clamp(18px,3.2svh,34px)}
 .k-say p{font:600 clamp(20px,2.2vw,38px)/1.2 var(--b);letter-spacing:-.02em;text-align:center}
-.k-city{position:relative;height:400vh}
+.k-city{position:relative;height:640vh}
 .k-city__in{flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6svh,30px)}
 .k-city__h{color:var(--k);font-size:clamp(34px,4.3vw,84px)}
 .k-city p{font-size:min(10.4vw,15.6svh);line-height:.98;text-wrap:wrap}
@@ -59,8 +61,8 @@
 .js [data-kw]:not(.on){color:#5f5f5f}
 
 /* one Sunday morning */
-.k-track{position:relative;height:calc(100vh + var(--run,300vw)*1.35)}
-.k-track__stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:#000}
+.k-track{position:relative;height:calc(100vh + var(--run,300vw)*1.9)}
+.k-track__stick{position:sticky;top:0;height:100vh;overflow:hidden;z-index:0;background:#000}
 .k-track__row{display:flex;align-items:flex-start;gap:clamp(20px,3.4vw,64px);height:100%;width:max-content;padding:92px var(--pad) 0;will-change:transform}
 .k-track__hd{align-self:center;width:min(78vw,560px);padding-bottom:12vh}
 .k-track__hd h2{font-size:clamp(64px,8.6vw,150px);line-height:.92}
@@ -72,18 +74,19 @@
 .k-shot--w>div{aspect-ratio:12/7}
 .k-shot img{width:100%;height:100%;object-fit:cover;filter:var(--tone);transition:filter .8s}
 .k-shot figcaption{position:absolute;left:-.04em;bottom:-.36em;font-size:clamp(64px,8vw,132px);line-height:1;color:var(--k);letter-spacing:-.02em}
-.k-line{position:absolute;left:0;right:0;bottom:calc(6.2svh);height:3px;background:#fff;opacity:.9;-webkit-mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px);mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px)}
+.k-line{position:absolute;left:0;right:0;bottom:calc(6.2svh + var(--bar));height:3px;background:#fff;opacity:.9;-webkit-mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px);mask:repeating-linear-gradient(90deg,#000 0 17px,rgba(0,0,0,.55) 17px 23px,#000 23px 61px,rgba(0,0,0,.35) 61px 64px)}
 
 /* trials open with a goal: the player is cut out of the film, the ball and goal are 3D */
 .k-anchor{display:block;position:relative;top:-1px}
 .k-goal{position:relative;display:none}
-.k-live .k-goal{display:block;height:280vh;height:280svh}
+.k-live .k-goal{display:block;height:440vh}
 .k-live .k-trials__top{display:none}
+.k-live .k-anchor{top:310vh} /* the Trials link opens on the poster, not on the start of the shot */
 .k-live .k-trials__g{padding-top:var(--sec)}
 .k-lay--word{z-index:0;background:#000}
 .k-lay--word .k-hero__h{font-size:min(35vw,41svh);color:#5f5f5f;transition:color .3s}
 .is-goal .k-lay--word .k-hero__h{color:var(--k)}
-.k-kicker{position:absolute;left:15%;bottom:11svh;height:62svh;aspect-ratio:355/691;overflow:hidden;filter:var(--tone);opacity:0;transition:filter .8s}.k-kicker.is-ready{overflow:visible}
+.k-kicker{position:absolute;left:15%;bottom:calc(11svh + var(--bar));height:62svh;aspect-ratio:355/691;overflow:hidden;filter:var(--tone);opacity:0;transition:filter .8s}.k-kicker.is-ready{overflow:visible}
 .k-kicker img{position:absolute;left:0;top:0;width:700%;height:300%;max-width:none}.k-kicker img[hidden]{display:none}.k-kicker canvas{display:block;width:100%;height:134.01%}
 /* after the goal: the word grows, the goal fades, three trialists step in front of it */
 .k-lay--word [data-word]{display:inline-block;transform-origin:0 0;will-change:transform}
@@ -91,7 +94,7 @@
 .k-poster__h{position:absolute;left:0;right:0;top:clamp(84px,13svh,150px);text-align:center;font-size:min(38vw,86svh);line-height:.86;letter-spacing:-.02em;white-space:nowrap;opacity:0}
 .k-poster__h span{display:inline-block}
 .k-poster img{position:absolute;left:0;right:0;bottom:-3%;height:86%;width:auto;max-width:none;margin-inline:auto;opacity:0;filter:var(--tone);will-change:opacity,transform}
-.k-goal__cta{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,56px);display:grid;gap:16px;justify-items:start;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ez)}
+.k-goal__cta{position:absolute;left:var(--pad);bottom:calc(clamp(24px,5vh,56px) + var(--bar));display:grid;gap:16px;justify-items:start;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ez)}
 .is-poster .k-goal__cta,.k-goal__cta:focus-within{opacity:1;transform:none}
 
 /* the ball's path between the big scenes */
@@ -149,6 +152,7 @@
 .is-home .ftr{position:relative;z-index:2;background:#000}
 
 @media(max-width:767px){
+  .k-city{height:520vh}
   .k-hero__h{flex-direction:column;align-items:center;gap:.03em;font-size:min(43vw,20svh);bottom:56.5%}
   .k-hero__row{flex-wrap:wrap;gap:16px 18px}
   .k-hero__p{width:100%}
@@ -158,16 +162,16 @@
   .k-trials__top{height:auto;min-height:0;aspect-ratio:1/1.42}
   .k-trials__h{font-size:41vw;top:88px}
   .k-lay--word .k-hero__h{font-size:min(35vw,24svh)}
-  .k-kicker{left:2%;bottom:23svh;height:44svh}
-  .k-goal__cta{right:var(--pad);justify-items:stretch;gap:12px;bottom:3svh}
+  .k-kicker{left:2%;bottom:calc(23svh + var(--bar));height:44svh}
+  .k-goal__cta{right:var(--pad);justify-items:stretch;gap:12px;bottom:calc(3svh + var(--bar))}
   .k-poster__h{font-size:41vw;top:19svh}
-  .k-poster img{height:auto;width:112vw;left:-6vw;right:auto;bottom:25.5svh;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+  .k-poster img{height:auto;width:112vw;left:-6vw;right:auto;bottom:calc(25.5svh + var(--bar));-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
   .k-trials__six{height:66%;left:-3%;right:-3%;bottom:112px}
   .k-trials__cta{left:var(--pad);right:var(--pad);bottom:0;gap:14px;justify-items:stretch}
   .k-shot>div{height:auto;width:72vw}.k-shot--w>div{width:112vw}
   .k-shot--lo{margin-top:5svh}
   .k-track__row{padding-top:104px}
-  .k-line{bottom:9svh}
+  .k-line{bottom:calc(9svh + var(--bar))}
 }
 /* no motion, or no WebGL: a still ball in the hero, a normal sideways row for the morning */
 .k-flat .k-say{height:auto}.k-flat .k-city{height:auto}
