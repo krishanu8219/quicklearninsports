@@ -131,12 +131,15 @@
   /* ---------- the path: out of the net, between the photos and cards, over the cities, past the stories, onto the centre spot ---------- */
   const svg = $('[data-path]'), mc = $('[data-mini]');
   const mini = ball && window.QLSBall(mc, { strict: true, scale: Math.min(devicePixelRatio || 1, 2) });
-  let A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [];
+  let A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [], seq = [], hopAt = [];
   const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
   const layPath = () => {
     const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
     const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(spot()), top = rest();
     const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
+    // the ball snakes through the city names, right along one row and left along the next; a longer hop gets more scroll
+    const rows = [], cr = city.map((w) => w.getBoundingClientRect()); cr.forEach((b, i) => { const l = rows[rows.length - 1]; if (l && Math.abs(l.t - b.top) < b.height / 2) l.a.push(i); else rows.push({ t: b.top, a: [i] }); });
+    seq = rows.flatMap((l, k) => (k % 2 ? l.a.reverse() : l.a)); let far = 0; hopAt = seq.map((c, i) => { if (i) { const a = cr[seq[i - 1]], b = cr[c]; far += W * 0.18 + Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top - b.top); } return far; }).map((v) => (v / far) * 0.8);
     sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
     A = [[end.x, y0, sOut, end.r], [xr, y0, sOut + H * 0.24, r], [xr, gap, gap - H * 0.74, r], [xl, gap, gap - H * 0.34, r], [xl, C.t, C.t - H * 0.76, r], [xr, C.t, C.t - H * 0.34, r], [xr, D.b - 18, D.b - H * 0.76, r], [word.left + word.width / 2, D.b - 18, D.b - H * 0.36, r]];
     Z = [[xr, S.t - H * 0.52, S.t - H, r], [xr, V.t, V.t - H * 0.76, r], [xl, V.t, V.t - H * 0.34, r], [xl, yS, yS - H * 0.78, r], [W / 2, yS, yS - H * 0.46, r], [W / 2, E.t + top.y, sLand, top.r]];
@@ -156,22 +159,23 @@
     if (!mini || !lines.length) return;
     const y = sy, Y = scrollY; let p = null; // y: how far along the path, Y: where the page really is
     if (y <= sOut) { chalk(0, 0); chalk(1, 0); }
-    const cb = K.city.getBoundingClientRect(), n = city.length, prg = clamp((y - Y - cb.top) / Math.max(1, cb.height - H)), t0 = 0.03, dt = 0.078;
-    const land = (i) => { const r = city[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.09 }; };
+    const cb = K.city.getBoundingClientRect(), n = city.length, prg = clamp((y - Y - cb.top) / Math.max(1, cb.height - H)), t0 = 0.03, hd = prg - t0;
+    let at = -1; while (at < n - 1 && hd + 1e-6 >= hopAt[at + 1]) at++; // the city it last touched
+    const land = (i) => { const r = city[seq[i]].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.09 }; };
     if (y > sOut && y < sLand) {
       const big = W < 768 ? 18 : 28, lastA = A[A.length - 1][2], cityS = Y + cb.top; // scroll at which the cities pin
       if (y < lastA) { p = along(A, y); p.y -= Y; chalk(0, lines[0].L[p.i - 1] + (lines[0].L[p.i] - lines[0].L[p.i - 1]) * p.t); }
       else if (y < cityS + t0 * (cb.height - H)) { // falls onto the first city
         const k = clamp((y - lastA) / (cityS + t0 * (cb.height - H) - lastA)), a = A[A.length - 1], q = land(0), R = mix(a[3], big, k); chalk(0, lines[0].all);
         p = { x: mix(a[0], q.x, k), y: mix(a[1] - Y, q.y - R, k * k), r: R };
-      } else if (prg < t0 + dt * (n - 1)) { const f = (prg - t0) / dt, i = Math.floor(f), t = f - i, a = land(i), b = land(i + 1); p = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - big - Math.sin(t * Math.PI) * H * 0.115, r: big }; }
-      else if (y < Z[0][2]) { const t = clamp((prg - t0 - dt * (n - 1)) / (1 - t0 - dt * (n - 1))), a = land(n - 1); p = { x: mix(a.x, Z[0][0], t), y: mix(a.y - big, Z[0][1] - Z[0][2] + y - Y, t) - Math.sin(t * Math.PI) * H * 0.14, r: mix(big, Z[0][3], t) }; }
+      } else if (at < n - 1) { const i = Math.max(0, at), t = clamp((hd - hopAt[i]) / (hopAt[i + 1] - hopAt[i])), a = land(i), b = land(i + 1); p = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - big - Math.sin(t * Math.PI) * H * 0.115, r: big }; }
+      else if (y < Z[0][2]) { const t = clamp((hd - hopAt[n - 1]) / (1 - t0 - hopAt[n - 1])), a = land(n - 1); p = { x: mix(a.x, Z[0][0], t), y: mix(a.y - big, Z[0][1] - Z[0][2] + y - Y, t) - Math.sin(t * Math.PI) * H * 0.14, r: mix(big, Z[0][3], t) }; }
       else {
         const q = along(Z, y); p = q; if (q.i === 5) { const k = q.t * q.t; p.y = mix(Z[4][1], Z[5][1], k); p.r = mix(Z[4][3], Z[5][3], k); }
         const l = lines[1]; let len = l.all; if (q.i < 5) { const a = l.P[q.i - 1], b = l.P[q.i]; len = l.L[q.i - 1] + Math.abs(q.x - a[0]) + Math.max(0, p.y - a[1]) * (a[0] === b[0] ? 1 : 0); } chalk(1, Math.min(l.all, len)); p.y -= Y;
       }
     } else if (y >= sLand) { chalk(0, lines[0].all); chalk(1, lines[1].all); }
-    const at = Math.floor((prg - t0) / dt + 1e-6); city.forEach((w, i) => { w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); });
+    seq.forEach((c, i) => { const w = city[c]; w.classList.toggle('on', i <= at); w.classList.toggle('now', i === at && prg < 0.98); });
     if (!p) { if (M0.on) { M0.on = false; mc.style.visibility = 'hidden'; } return; }
     const side = (p.r * 2) / 0.86, sig = `${p.x.toFixed(1)},${p.y.toFixed(1)},${p.r.toFixed(1)}`;
     if (sig === M0.sig && M0.on) return; M0.sig = sig;
