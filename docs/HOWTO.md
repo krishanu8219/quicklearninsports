@@ -49,6 +49,10 @@ Trials opens with a goal, then fades into the poster of three trialists (`c-six.
 
 Upload photos in colour. The site opens in colour, and the B&W button in the header switches every photo and the film to black and white. The visitor's choice is remembered.
 
+## Search on the blog
+
+Nothing to do: search reads every post by itself (`blog/search.json`, `assets/js/blog.js`). Each post needs a Subject and "Who is talking" for the filters. A search can be shared as a link, for example `/blog/?q=trials&who=scouts`.
+
 ## Music
 
 Music is on by default on the homepage. Browsers do not allow sound before the visitor's first tap, click or key, so it starts then. It stops when a video opens or the tab is hidden, and a visitor who turns it off is not played to again.

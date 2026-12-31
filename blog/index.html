@@ -20,8 +20,8 @@ blog_search: true
     <div class="find__s">
       <div><label class="lab" for="blog-who">Who is talking</label><select id="blog-who" name="who"><option value="">Anyone</option>{% for g in groups %}{% assign kv = g | split: ":" %}<option value="{{ kv[0] }}">{{ kv[1] }}</option>{% endfor %}</select></div>
       <div><label class="lab" for="blog-year">Year</label><select id="blog-year" name="year"><option value="">Any year</option>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></div>
-      <p class="lab find__n"><span role="status" data-count></span> <button type="button" class="lab lnk" data-clear hidden>Clear all</button></p>
+      <p class="lab find__n"><span role="status" data-count></span> <button type="button" class="lab" data-clear hidden>Clear all</button></p>
     </div>
   </form>
 </section>
-<section class="wrap pb"><div class="cards" data-posts data-page="12">{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-none hidden>Nothing found. Try one shorter word, or press Clear all.</p><button class="btn btn--l more" type="button" data-more hidden>Show more</button></section>
+<section class="wrap pb"><div class="cards" data-posts data-page="12">{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-none hidden>Nothing found. Try one short word in English, or press Clear all.</p><button class="btn btn--l more" type="button" data-more hidden>Show more</button></section>
