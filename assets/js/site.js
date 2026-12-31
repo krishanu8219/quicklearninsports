@@ -56,12 +56,12 @@
   let onTone = () => {};
   toneBtn.addEventListener('click', () => {
     if (inColour()) delete root.dataset.tone; else root.dataset.tone = 'colour';
-    try { localStorage.setItem('qls-tone', inColour() ? 'colour' : 'bw'); } catch (e) { /* private mode */ }
+    try { localStorage.setItem('qls-look', inColour() ? 'colour' : 'bw'); } catch (e) { /* private mode */ }
     toneUi(); onTone();
     ev('tone_change', { tone: inColour() ? 'colour' : 'bw' });
   });
   addEventListener('storage', (e) => { // keep other open tabs in step
-    if (e.key !== 'qls-tone') return;
+    if (e.key !== 'qls-look') return;
     if (e.newValue === 'bw') delete root.dataset.tone; else root.dataset.tone = 'colour';
     toneUi(); onTone();
   });
