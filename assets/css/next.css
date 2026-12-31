@@ -90,9 +90,10 @@
 .is-poster .k-goal__cta,.k-goal__cta:focus-within{opacity:1;transform:none}
 
 /* the ball's path between the big scenes */
-.k-mini{position:fixed;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;will-change:transform}
-.k-path{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:visible}
-.k-path polyline{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.k-mini{position:fixed;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform}
+.k-path{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none}
+.k-path i,.k-path b{position:absolute;background:#fff}.k-path .ink{background:#000}
+.k-path i{opacity:.2}.k-path b{opacity:.9;transform:scale(0);will-change:transform}
 .k-city [data-kw]{transition:color .2s}
 .js .k-city [data-kw].now{color:var(--k)}
 

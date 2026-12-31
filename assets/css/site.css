@@ -7,7 +7,7 @@
   --b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --m:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
   --ez:cubic-bezier(.2,.7,.1,1);
-  --full:grayscale(0) brightness(1) contrast(1);
+  --full: ; /* nothing at all: even a neutral filter costs a pass for every photo */
   --tone:grayscale(1) brightness(1.1) contrast(1.15);
 }
 :root[data-tone=colour]{--tone:var(--full)}

@@ -154,24 +154,23 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {}; ['uRes', 'uOff', 'uBall', 'uRad', 'uRot', 'uFloor', 'uLit', 'uMouse', 'uT', 'uAcc', 'uGlow', 'uDim', 'uRev', 'uHole', 'uGoal', 'uYaw', 'uNet'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
-    let scale = opt.scale || 1;
+    let scale = opt.scale || 1, cw = canvas.clientWidth, ch = canvas.clientHeight; // the size is passed in, so no frame has to measure the page
     const size = () => {
-      const w = Math.max(2, Math.round(canvas.clientWidth * scale)), h = Math.max(2, Math.round(canvas.clientHeight * scale));
+      const w = Math.max(2, Math.round(cw * scale)), h = Math.max(2, Math.round(ch * scale));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     };
     return {
-      setScale(s) { scale = s; }, get scale() { return scale; },
+      setScale(s) { scale = s; }, fit(w, h) { cw = w; ch = h; }, get scale() { return scale; },
       draw(s) {
         size();
         gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uOff, s.ox || 0, s.oy || 0);
         gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         if (s.floor < 0.001 && s.box) { // only the square around the ball is shaded
-          const k = canvas.width / canvas.clientWidth, b = s.box;
-          gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor((b.x - b.r) * k), Math.floor((canvas.clientHeight - b.y - b.r) * k), Math.ceil(b.r * 2 * k), Math.ceil(b.r * 2 * k));
+          const k = canvas.width / cw, b = s.box;
+          gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor((b.x - b.r) * k), Math.floor((ch - b.y - b.r) * k), Math.ceil(b.r * 2 * k), Math.ceil(b.r * 2 * k));
         }
         gl.uniform3f(U.uBall, s.x, s.y, s.z); gl.uniform1f(U.uRad, s.r);
-        const cx = Math.cos(s.rx), sx = Math.sin(s.rx), cy = Math.cos(s.ry), sy = Math.sin(s.ry), cz = Math.cos(s.rz), sz = Math.sin(s.rz);
-        gl.uniformMatrix3fv(U.uRot, false, [cy * cz, cy * sz, -sy, sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy, cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy]);
+        gl.uniformMatrix3fv(U.uRot, false, s.m);
         gl.uniform1f(U.uFloor, s.floor); gl.uniform1f(U.uLit, s.lit); gl.uniform2f(U.uMouse, s.mx, s.my);
         gl.uniform1f(U.uT, s.t); gl.uniform3f(U.uAcc, 1.0, 0.64, 0.02); gl.uniform1f(U.uGlow, s.glow); gl.uniform1f(U.uDim, s.dim === undefined ? 1 : s.dim); gl.uniform1f(U.uRev, s.rev === undefined ? 1 : s.rev);
         const o = s.hole || [0, 0, 0]; gl.uniform3f(U.uHole, o[0], o[1], o[2]);
