@@ -117,8 +117,14 @@
   const HX = 1.55, HY = 1.0, RB = 0.2; // where it hits the net, in the goal's own space
   const netZ = (y) => -(2.1 + (0.95 - 2.1) * ((y + 1) / 2.9));
   /* the strip of 21 pictures is large, so only the one that is needed is drawn, on a canvas the size of the player */
-  const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; kc.width = 355; kc.height = 691; let sheet = null;
-  const kickFrame = (n) => { if (n === kickN || !sheet) return; kickN = n; k2.clearRect(0, 0, 355, 691); k2.drawImage(sheet, (n % 7) * 355, Math.floor(n / 7) * 691, 355, 691, 0, 0, 355, 691); };
+  const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; const KH = 691, RH = 235; kc.width = 355; kc.height = KH + RH; let sheet = null;
+  const wet = k2.createLinearGradient(0, KH, 0, KH + RH); wet.addColorStop(0, 'rgba(0,0,0,.26)'); wet.addColorStop(1, 'rgba(0,0,0,0)');
+  /* the extra light and the reflection on the wet ground are painted here too: as CSS effects they froze the page for up to a second the first time they appeared */
+  const kickFrame = (n) => {
+    if (n === kickN || !sheet) return; kickN = n; const put = () => k2.drawImage(sheet, (n % 7) * 355, Math.floor(n / 7) * KH, 355, KH, 0, 0, 355, KH);
+    k2.clearRect(0, 0, 355, KH + RH); put(); k2.globalCompositeOperation = 'lighter'; k2.globalAlpha = 0.28; put(); k2.globalCompositeOperation = 'source-over'; k2.globalAlpha = 1;
+    k2.save(); k2.beginPath(); k2.rect(0, KH, 355, RH); k2.clip(); k2.setTransform(1, 0, 0, -1, 0, 2 * KH - 5); put(); k2.setTransform(1, 0, 0, 1, 0, 0); k2.globalCompositeOperation = 'destination-in'; k2.fillStyle = wet; k2.fillRect(0, KH, 355, RH); k2.restore();
+  };
   let busy = false, clock = null, fade = 0, wasT = 0, kickOk = false;
   const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };
   const spot = () => { // the ball at the end of the poster: rolled out of the net, close to the viewer
@@ -256,7 +262,8 @@
     if (idle > 6 && warm !== 1 && Math.hypot(w3.x, w3.y, w3.z) < 0.004) return;
     if (glide(dt)) page();
     const out = top(K.trials) <= 0, gg = G0.get(K.goal), ge = G0.get(K.end); lay2(rail, out ? ge.t : 0, out ? ge.h : gg.t + gg.h); // first screen to the goal, then the last screen
-    if (warm === 1) { warm = 2; mini.fit(side0[0], side0[0]); M0.box = 0; mini.draw({ ...MINI, m: pose() }); ball.draw({ x: 0, y: 0, z: 0, r: 0.2, m: pose(), floor: 1, lit: 1, mx: 0, my: 0, t: 0, glow: 1, goal: [0, 2, -5, 1], yaw: 0.5, net: [0, 0, 0], rev: 1 }); } // draw every kind of scene once, unseen, before it is needed
+    if (warm === 1) { warm = 2; const pre = document.createElement('canvas'); pre.width = pre.height = 4; pre.getContext('2d').drawImage(kc, 0, 0, 4, 4); pre.style.cssText = 'position:fixed;left:0;top:0;width:4px;height:4px;opacity:.02;z-index:99;pointer-events:none;will-change:opacity'; document.body.append(pre); setTimeout(() => pre.remove(), 500); // a see-through picture layer, like the player's
+      mini.fit(side0[0], side0[0]); M0.box = 0; mini.draw({ ...MINI, m: pose() }); ball.draw({ x: 0, y: 0, z: 0, r: 0.2, m: pose(), floor: 1, lit: 1, mx: 0, my: 0, t: 0, glow: 1, goal: [0, 2, -5, 1], yaw: 0.5, net: [0, 0, 0], rev: 1 }); } // draw every kind of scene once, unseen, before it is needed
     follow(dt); const g = target(now), v = (sy - was) / dt; was = sy;
     if (!g.on) { if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
     if (!live) { live = true; canvas.style.visibility = ''; }
