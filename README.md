@@ -25,9 +25,16 @@ Replaced on 24 Dec 2026. It is saved under the git tag `homepage-nov-2026`. `/ne
 
 ## How the football moves
 
-`assets/js/next.js` keeps one ball with one orientation for the whole homepage. Each scene asks for a spin (`spinTo`, radians a second) and the ball eases towards it; `cap` limits rolling to 4. `glide` lets the scenes follow the scroll softly. To change how long a scene lasts, change its height in `assets/css/next.css` (`.k-open`, `.k-say`, `.k-city`, `.k-goal`, and the `1.35` in `.k-track`).
+`assets/js/next.js` keeps one ball with one orientation for the whole homepage. Each scene asks for a spin (`spinTo`, radians a second) and the ball eases towards it; `cap` limits rolling to 4. On a touch screen the scenes follow the finger exactly; with a mouse `glide` rounds off the steps of the wheel. To change how long a scene lasts, change its height in `assets/css/next.css` (`.k-open`, `.k-say`, `.k-city`, `.k-goal`, and the `1.35` in `.k-track`).
 
-Keep it smooth: positions are measured in `survey` and `measure`, never inside a frame, and `warm` draws every scene once after loading. The drawing has a pixel budget and drops resolution by itself on a slow device.
+Keep it smooth:
+
+- The two canvases are part of the page (`.k-rail`), never `position: fixed` and moved by script. A phone scrolls the page and runs the script separately, so a fixed ball shakes against everything around it.
+- Scene heights use `svh`. The visible height changes whenever a phone hides its address bar, and the scenes would jump.
+- Nothing is drawn while nothing moves (`idle`).
+- `/?plain` shows the page without the 3D ball. If a phone is smooth there and rough on `/`, the ball is too heavy for it.
+
+Positions are measured in `survey` and `measure`, never inside a frame, and `warm` draws every scene once after loading. The drawing has a pixel budget and drops resolution by itself on a slow device.
 
 ## Media
 

@@ -219,15 +219,15 @@
     const saver = !!(navigator.connection && navigator.connection.saveData);
     /* First visit: "You won the toss" asks for music or no music. The answer is a click, so the browser lets the music start with it. /?kickoff shows the question again. */
     const toss = $('[data-toss]'), again = /[?&]kickoff\b/.test(location.search);
-    if (AC && toss && toss.showModal && again) {
+    if (AC && toss && toss.showModal && (again || (saved === null && !saver && !location.hash))) {
       const pick = (on) => {
         if (chosen) return;
         chosen = true; wanted = soft = on; sync(); save(); ev('sound_choice', { choice: on ? 'music' : 'no_music' });
-        toss.classList.add('is-out'); setTimeout(() => toss.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+        toss.classList.add('is-out'); root.classList.remove('is-toss'); setTimeout(() => toss.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
       };
       $$('[data-side]', toss).forEach((b) => b.addEventListener('click', () => pick(b.dataset.side === 'on')));
       toss.addEventListener('cancel', (e) => { e.preventDefault(); pick(false); }); // Esc: carry on without music
-      root.classList.add('is-toss'); toss.addEventListener('close', () => root.classList.remove('is-toss')); toss.showModal();
+      root.classList.add('is-toss'); toss.showModal();
       addEventListener('load', () => { make(); load().catch(() => { bufP = null; }); }); // ready before they choose
     } else if (AC && saved !== 'off' && !saver) {
       EV.forEach((n) => addEventListener(n, auto, true));

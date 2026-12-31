@@ -55,7 +55,7 @@ Nothing to do: search reads every post by itself (`blog/search.json`, `assets/js
 
 ## Music
 
-Music is on by default on the homepage. Browsers do not allow sound before the visitor's first tap, click or key, so it starts then. It stops when a video opens or the tab is hidden, and a visitor who turns it off is not played to again.
+The first visit to the homepage opens with a question, "You won the toss": Full stadium (music) or Closed doors (no music). Browsers do not allow sound before a visitor's click, and the answer is that click, so the music starts right away. It is asked once; to see it again open `/?kickoff`. The words are in `_includes/toss.html`. Someone who arrives at a section link such as `/#trials` is not asked, and the music starts with their first tap. It stops when a video opens or the tab is hidden, and a visitor who turns it off is not played to again.
 
 ## Connect the forms
 

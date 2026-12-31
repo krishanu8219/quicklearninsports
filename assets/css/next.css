@@ -180,8 +180,10 @@
 
 /* first visit: the toss. Two halves of a pitch, one with music and one without. They open like doors. */
 .is-toss{overflow:hidden}
+.is-home .hdr{transition:background .3s,opacity .5s}.k-hero .k-lay--ui{transition:opacity .5s}
+.is-toss :is(.hdr,.k-hero .k-lay--ui){opacity:0}.is-toss .k-hero .k-hero__h{visibility:hidden}
 .toss{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden auto;outline:0}
-.toss::backdrop{background:rgba(0,0,0,.8)}
+.toss::backdrop{background:rgba(0,0,0,.74)}
 .toss[open]{display:grid}
 .toss__in{margin:auto;width:min(100%,980px);padding:16px var(--pad)}
 .toss__h{font-size:clamp(46px,min(9vw,13svh),112px)}
@@ -203,7 +205,7 @@
 @media(hover:hover){.toss__side:hover{background:#fff;color:#000;border-color:#fff}}
 @media(max-width:699px) and (orientation:portrait){
   .toss__pitch{grid-template-columns:none;grid-template-rows:1fr 1fr;height:clamp(330px,60svh,520px)}
-  .toss__side--b{border-left:2px solid;border-top:0}
+  .toss__side{justify-content:center}.toss__side--b{border-left:2px solid;border-top:0}
   .toss__side .toss__box{width:60%;height:31%;left:20%;right:auto;top:-2px}.toss__side .toss__six{width:28%;height:11%;left:36%;right:auto;top:-2px}
   .toss__side--b .toss__box,.toss__side--b .toss__six{top:auto;bottom:-2px}
   .toss__side .toss__c{width:28%;left:50%;right:auto;top:auto;bottom:-1px;transform:translate(-50%,50%)}
