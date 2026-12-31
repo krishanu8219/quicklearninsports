@@ -35,10 +35,10 @@ Edit `_data/players.yml`. Yellow cards are club players, white cards are para at
 
 - Each of the four first cards needs a name, position, shirt number, foot, level and six ratings from 1 to 99: Pace, Finish, Vision, Touch, Press, Engine. The big number is their average.
 - The four yellow cards (The Winger, The Captain, The Playmaker, The Engine) are roles, not named players. Do not put a real name on one of them without the ratings the coaches gave that player.
-- The More section is the `more` list: real players with the coaches' own scores out of 5. `scores` are the four averages in the coaches' sheet (Physical, Technical, Tactical, Mental) and `overall` is the average of all 22 scores. When a coach changes the sheet, change these too.
+- The Our Players page (`/players/`) is the `squad` list: real players with the coaches' own scores out of 5. `scores` are the four averages in the coaches' sheet (Physical, Technical, Tactical, Mental) and `overall` is the average of all 22 scores. When a coach changes the sheet, change these too.
 - Never copy ID numbers, phone numbers, birth dates or parents' names from the sheet. This repository is public.
 - Leave `ratings` out for a player who has not been assessed yet.
-- For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough. Keep the parents' written yes for everyone in the More section, and take a card down if a parent asks.
+- For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough. Keep the parents' written yes for everyone on Our Players, and take a card down if a parent asks.
 - A new photo needs its background removed and saved as `assets/img/cut/<name>.webp`, with its size in `_data/images.json`.
 
 All headlines are in `_data/next.yml` and read as one story from top to bottom, so change them together. City names and timestamps are there too. If you change the number of cities, change "Ten cities" too. The times come from the photo files.

@@ -10,7 +10,7 @@
       <a href="{% if page.home %}#stories{% else %}{{ "/stories/" | relative_url }}{% endif %}">Stories</a>
       <a href="{{ "/blog/" | relative_url }}">Blog</a>
       <a href="{% unless page.home %}{{ home }}{% endunless %}#trials">Trials</a>
-      <a href="{% unless page.home %}{{ home }}{% endunless %}#players">Players</a>
+      <a href="{{ "/players/" | relative_url }}">Players</a>
       <a href="{% unless page.home %}{{ home }}{% endunless %}#services">Work with us</a>
     </nav>
     <div class="hdr__act">
@@ -33,7 +33,7 @@
     <a href="{% if page.home %}#stories{% else %}{{ "/stories/" | relative_url }}{% endif %}">Stories</a>
     <a href="{{ "/blog/" | relative_url }}">Blog</a>
     <a href="{% unless page.home %}{{ home }}{% endunless %}#trials">Trials</a>
-    <a href="{% unless page.home %}{{ home }}{% endunless %}#players">Players</a>
+    <a href="{{ "/players/" | relative_url }}">Players</a>
     <a href="{% unless page.home %}{{ home }}{% endunless %}#services">Work with us</a>
     <a class="btn btn--w" href="{{ s.social.youtube }}" target="_blank" rel="noopener" data-ev="youtube_click">Watch on YouTube</a>
   </nav>

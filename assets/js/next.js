@@ -130,7 +130,7 @@
   let A = [], Z = [], sOut = 1e9, sLand = 1e9, lines = [];
   const abs = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY }; };
   const layPath = () => {
-    const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($$('.k-deck').pop()), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
+    const G = abs(K.goal), figs = $$('.k-trials__g figure').map(abs), C = abs(K.cards), D = abs($('.k-deck')), T = abs(K.city), S = abs(K.stories), V = abs(K.services), E = abs(K.end), vl = abs($('.k-svc__l'));
     const xl = Math.max(W < 768 ? 13 : 9, figs[0].l / 2), xr = W - xl, r = W < 768 ? 13 : 21, end = px(spot()), top = rest();
     const gap = W < 700 ? (figs[1].b + figs[2].t) / 2 : (figs[0].b + figs[2].t) / 2, word = city[0].getBoundingClientRect();
     sOut = G.b - H; sLand = E.t - H * 0.1; const y0 = sOut + end.y, yS = (vl.b + V.b) / 2;
@@ -247,24 +247,4 @@
   [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
   addEventListener('load', () => { kickImg.loading = three.loading = 'eager'; }); // the shot and the poster need their players ready
   const ready = () => kickImg.decode().catch(() => {}).then(() => { kickOk = true; kicker.classList.add('is-ready'); if (fade === 0) kicker.style.opacity = 1; }); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
-
-  /* ---------- player cards ---------- */
-  const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
-  $$('[data-radar]').forEach((svg) => { // six ratings on a hexagon, the same shape as a panel of the ball; the coaches' four scores out of 5 on a square
-    const v = svg.dataset.radar.split(',').map(Number), n = svg.dataset.names.split(','), max = Number(svg.dataset.max), N = v.length, sq = N === 4, k = sq ? 1.36 : 1; // the square has room to be bigger
-    const pt = (i, r) => { const a = ((Math.PI * 2) / N) * i - (sq ? Math.PI * 0.75 : Math.PI / 2); return `${(Math.cos(a) * r * k).toFixed(1)},${(Math.sin(a) * r * k).toFixed(1)}`; };
-    (max ? [18, 36, 54, 72, 90] : [30, 60, 90]).forEach((r) => el('polygon', { points: v.map((_, i) => pt(i, r)).join(' '), fill: 'none', stroke: '#444' }, svg));
-    el('polygon', { points: v.map((x, i) => pt(i, 90 * clamp(max ? x / max : (x - 40) / 60))).join(' '), fill: '#ffd21f' }, svg);
-    v.forEach((x, i) => { const [a, b] = pt(i, 107).split(',').map(Number); el('text', { x: sq ? Math.sign(a) * 80 : a * 1.02, y: b + 4 }, svg).textContent = `${n[i]} ${x}`; });
-  });
-  $$('[data-card]').forEach((c) => {
-    const b = $('[data-flip]', c), back = $('.pc__k', c), front = $('.pc__f', c);
-    b.addEventListener('click', () => { const on = c.classList.toggle('is-back'); b.setAttribute('aria-pressed', String(on)); back.inert = !on; front.inert = on; });
-    if (reduce || !matchMedia('(hover: hover)').matches) return;
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width), y = clamp((e.clientY - r.top) / r.height);
-      c.classList.add('is-live'); c.style.setProperty('--ry', `${(x - 0.5) * 20}deg`); c.style.setProperty('--rx', `${(0.5 - y) * 14}deg`); c.style.setProperty('--sh', String(Math.round(x * 220 - 110)));
-    });
-    c.addEventListener('pointerleave', () => { c.classList.remove('is-live'); ['--rx', '--ry', '--sh'].forEach((p) => c.style.removeProperty(p)); });
-  });
 })();

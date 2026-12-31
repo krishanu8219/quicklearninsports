@@ -7,6 +7,7 @@ Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll
 | Where | What |
 | --- | --- |
 | `index.html`, `_data/next.yml`, `_data/players.yml`, `assets/js/ball.js`, `next.js`, `assets/css/next.css` | Home: opens on the film, which closes into a 3D football; a player from the film volleys it into a 3D goal; the ball then follows one path to the end of the page; player cards. `next` is only its working name. |
+| `players/`, `_data/players.yml`, `assets/css/cards.css`, `assets/js/cards.js` | Our Players: real players, scored out of 5 by their coaches. The homepage cards use the same files. |
 | `_stories/`, `_athletes/`, `_services/` | Content the team edits |
 | `_watch/` | Topic pages for search, built from the YouTube channel. Answers come from the channel's own videos |
 | `_blog/`, `blog/` | Podcast episodes written as articles. Rules and steps: [docs/BLOG.md](docs/BLOG.md) |

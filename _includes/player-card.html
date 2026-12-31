@@ -7,7 +7,7 @@
       <img src="{{ "/assets/img/cut/" | append: p.cut | append: ".webp" | relative_url }}" width="{{ im.ow }}" height="{{ im.oh }}" alt="{{ p.alt | default: p.name | escape }}" loading="lazy" decoding="async">
       <p class="pc__ov h">{% if p.ratings %}{{ ov }}<small>{{ p.pos }}</small>{% elsif p.scores %}{{ p.overall }}<i>/5</i><small>{{ p.pos }}</small>{% else %}<small>{{ a.sport }}</small>{% endif %}</p>
       <span class="pc__q h" aria-hidden="true">QLS</span>
-      <div class="pc__b"><h3 class="h">{{ p.name }}</h3>
+      <div class="pc__b"><h{{ include.h | default: 3 }} class="h">{{ p.name }}</h{{ include.h | default: 3 }}>
         {%- assign nums = p.ratings | default: p.scores -%}{%- if nums %}<ul>{% for r in nums %}<li><b>{{ r }}</b><span>{{ include.attrs[forloop.index0] }}</span></li>{% endfor %}</ul>
         {%- else %}<p class="pc__a"><b class="h">{{ p.big }}</b><span>{{ p.line }}</span></p>{% endif %}</div>
     </div>

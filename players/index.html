@@ -1,0 +1,23 @@
+---
+layout: default
+title: Our Players
+seo_title: "Our Players: Young Footballers in Mathura"
+description: "Meet the young footballers of Braj Sports Foundation in Mathura. Each card shows a player's position and the scores their coaches gave."
+permalink: /players/
+solid_header: true
+cards: true
+---
+{%- assign pl = site.data.players -%}
+<section class="phead wrap"><p class="lab lab--n">Braj Sports Foundation, Mathura</p><h1 class="h h--1">Our Players</h1>
+  <p class="lead">Young footballers and the scores their coaches gave them. Tap a card to turn it over.</p></section>
+<section class="wrap pb" aria-label="Player cards"><div class="squad">
+  {%- for p in pl.squad %}{% include player-card.html p=p attrs=pl.squad_attributes h=2 %}{% endfor %}
+</div></section>
+<section class="sec sec--line"><div class="wrap skey">
+  <div><h2 class="h h--3">How the scores work</h2>
+    <p class="lead">Coaches score 22 skills from 1 to 5. A 3 is good, a 4 is very good, a 5 is excellent. The big number is the average.</p></div>
+  <dl>
+    {%- for x in pl.squad_key %}
+    <div><dt class="h">{{ x.name }}</dt><dd>{{ x.what }}</dd></div>{% endfor %}
+  </dl>
+</div></section>

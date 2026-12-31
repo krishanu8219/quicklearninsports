@@ -219,8 +219,7 @@ content:
       - { name: what, label: Line under We build sports culture, type: string }
       - { name: players, label: Player cards headline, type: string }
       - { name: players_note, label: Player cards note, type: string }
-      - { name: more, label: More players headline, type: string }
-      - { name: more_note, label: More players note, type: string }
+      - { name: players_btn, label: Player cards button, type: string }
       - { name: cities_title, label: "Cities headline (keep the number right)", type: string }
       - { name: stories, label: "Stories headline (one item per line)", type: string, list: true }
       - { name: work, label: "Services headline (one item per line)", type: string, list: true }

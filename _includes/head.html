@@ -34,6 +34,10 @@
 <script defer src="{{ "/assets/js/ball.js" | relative_url }}?v={{ v }}"></script>
 <script defer src="{{ "/assets/js/next.js" | relative_url }}?v={{ v }}"></script>
 {%- endif %}
+{%- if page.home or page.cards %}
+<link rel="stylesheet" href="{{ "/assets/css/cards.css" | relative_url }}?v={{ v }}">
+<script defer src="{{ "/assets/js/cards.js" | relative_url }}?v={{ v }}"></script>
+{%- endif %}
 {%- if page.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
