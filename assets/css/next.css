@@ -25,7 +25,7 @@
 .k-open__w span{display:inline-block;line-height:.8}
 .k-open__h .out{display:block}
 .k-open .k-kick{display:none}
-.k-live .k-hero.k-open{height:340vh;height:340svh}
+.k-live .k-hero.k-open{height:430vh;height:430svh}
 .k-live .k-lay--film .k-hero__h{opacity:1}
 .k-live .k-open__w{visibility:hidden}
 .k-live .k-open.is-ball .k-kick{display:block}
@@ -40,13 +40,13 @@
 .k-kick:focus-visible{outline:2px solid var(--k)}
 
 /* statement and cities: words light up as you scroll, the ball behind them drops to its rim light */
-.k-say{position:relative;height:230vh}
+.k-say{position:relative;height:270vh}
 .k-say__in,.k-city__in{position:sticky;top:0;height:100vh;height:100svh;z-index:2;display:flex;align-items:center;justify-content:center;padding:76px var(--pad) 24px}
 .k-say h2{font-size:min(15.6vw,27svh);line-height:.92;text-align:center;max-width:8.4em}
 .k-sub{font:600 clamp(20px,1.9vw,32px)/1.15 var(--b);letter-spacing:-.02em}
 .k-say__in{flex-direction:column;gap:clamp(18px,3.2svh,34px)}
 .k-say p{font:600 clamp(20px,2.2vw,38px)/1.2 var(--b);letter-spacing:-.02em;text-align:center}
-.k-city{position:relative;height:240vh}
+.k-city{position:relative;height:320vh}
 .k-city__in{flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6svh,30px)}
 .k-city__h{color:var(--k);font-size:clamp(34px,4.3vw,84px)}
 .k-city p{font-size:min(10.4vw,15.6svh);line-height:.98;text-wrap:wrap}
@@ -54,7 +54,7 @@
 .js [data-kw]:not(.on){color:#5f5f5f}
 
 /* one Sunday morning */
-.k-track{position:relative;height:calc(100vh + var(--run,300vw))}
+.k-track{position:relative;height:calc(100vh + var(--run,300vw)*1.35)}
 .k-track__stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:#000}
 .k-track__row{display:flex;align-items:flex-start;gap:clamp(20px,3.4vw,64px);height:100%;width:max-content;padding:92px var(--pad) 0;will-change:transform}
 .k-track__hd{align-self:center;width:min(78vw,560px);padding-bottom:12vh}
@@ -72,7 +72,7 @@
 /* trials open with a goal: the player is cut out of the film, the ball and goal are 3D */
 .k-anchor{display:block;position:relative;top:-1px}
 .k-goal{position:relative;display:none}
-.k-live .k-goal{display:block;height:240vh;height:240svh}
+.k-live .k-goal{display:block;height:280vh;height:280svh}
 .k-live .k-trials__top{display:none}
 .k-live .k-trials__g{padding-top:var(--sec)}
 .k-lay--word{z-index:0;background:#000}

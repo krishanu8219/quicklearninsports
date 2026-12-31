@@ -62,18 +62,18 @@
   });
   addEventListener('storage', (e) => { // keep other open tabs in step
     if (e.key !== 'qls-tone') return;
-    if (e.newValue === 'colour') root.dataset.tone = 'colour'; else delete root.dataset.tone;
+    if (e.newValue === 'bw') delete root.dataset.tone; else root.dataset.tone = 'colour';
     toneUi(); onTone();
   });
 
-  /* ---------- hero + culture video: a black-and-white cut, and a colour cut loaded only on request ---------- */
+  /* ---------- hero + culture video: a colour cut, and a black-and-white cut that loads only on request ---------- */
   const hero = $('[data-hero]'), hv = $('[data-hero-video]'), cv = $('[data-culture-video]');
   const pauseBtn = $('[data-pause]'), tc = $('[data-tc]');
   let userPaused = still, boxOpen = false;
   const go = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   if (hv) {
     const tall = matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
-    const stages = [hv, cv].filter(Boolean).map((bw) => ({ bw, c: null, seen: false, poster: tall ? bw.dataset.posterM : bw.getAttribute('poster') }));
+    const stages = [hv, cv].filter(Boolean).map((bw) => ({ bw, c: null, seen: false, poster: tall ? bw.dataset.posterM : bw.dataset.poster }));
     const posters = () => stages.forEach((s) => {
       s.bw.poster = inColour() ? (tall ? s.bw.dataset.colourPosterM : s.bw.dataset.colourPoster) : s.poster;
     });
@@ -157,27 +157,27 @@
     const SRC = mb.dataset.music, VOL = 0.85;
     const AC = window.AudioContext || window.webkitAudioContext;
     let ctx = null, gain = null, src = null, bufP = null, el = null;
-    let wanted = false, ducked = false, offset = 0, startedAt = 0;
+    let wanted = false, ducked = false, offset = 0, startedAt = 0, soft = false, chosen = false;
+    const quiet = () => ducked || document.hidden;
     const ui = (on) => { mb.setAttribute('aria-pressed', String(on)); };
     const load = () => bufP || (bufP = fetch(SRC)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
       .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej))));
+    const make = () => { if (!ctx) { ctx = new AC(); gain = ctx.createGain(); gain.connect(ctx.destination); } };
     const play = async () => {
       if (AC) {
         try {
-          if (!ctx) {
-            // iPhone: keep playing even when the ring/silent switch is on
-            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older iOS */ }
-            ctx = new AC(); gain = ctx.createGain(); gain.connect(ctx.destination);
-          }
+          make();
+          // iPhone: someone who pressed Music hears it even with the silent switch on; music that started by itself respects the switch
+          if (chosen) try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older iOS */ }
           if (ctx.state !== 'running') await ctx.resume();
           const buf = await load();
-          if (!wanted || ducked || src) return;
+          if (!wanted || quiet() || src) return;
           src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
           const t = ctx.currentTime;
           gain.gain.cancelScheduledValues(t);
           gain.gain.setValueAtTime(0, t);
-          gain.gain.linearRampToValueAtTime(VOL, t + 0.8);
+          gain.gain.linearRampToValueAtTime(VOL, t + (soft ? 2.5 : 0.8)); soft = false;
           src.start(t, offset % buf.duration);
           startedAt = t - offset;
           return;
@@ -199,10 +199,31 @@
       if (el) el.pause();
     };
     const sync = async () => {
-      if (wanted && !ducked) { ui(true); try { await play(); } catch (e) { wanted = false; ui(false); } }
+      if (wanted && !quiet()) { ui(true); try { await play(); } catch (e) { wanted = false; ui(false); } }
       else { stop(); ui(wanted); }
     };
-    mb.addEventListener('click', () => { wanted = !wanted; sync(); });
+    /* On by default. Browsers only allow sound after a visitor's first tap, click or key, so it starts then, or at once where that is allowed. */
+    const EV = ['pointerup', 'click', 'keydown'], off = () => EV.forEach((n) => removeEventListener(n, auto, true));
+    let trying = false;
+    const auto = async (e) => {
+      if (e && e.target.closest && e.target.closest('[data-music]')) return; // the button decides for itself
+      if (wanted || chosen || trying) return;
+      trying = true; make();
+      if (ctx.state !== 'running') await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => { setTimeout(r, 400); })]);
+      trying = false;
+      if (ctx.state !== 'running' || wanted || chosen) return;
+      off(); wanted = soft = true; sync();
+    };
+    let saved = null; try { saved = localStorage.getItem('qls-music'); } catch (e) { /* private mode */ }
+    if (AC && saved !== 'off' && !(navigator.connection && navigator.connection.saveData)) {
+      EV.forEach((n) => addEventListener(n, auto, true));
+      addEventListener('load', () => { auto(); load().catch(() => { bufP = null; }); });
+    }
+    mb.addEventListener('click', () => {
+      chosen = true; off(); wanted = !wanted; sync();
+      try { localStorage.setItem('qls-music', wanted ? 'on' : 'off'); } catch (e) { /* private mode */ }
+    });
+    document.addEventListener('visibilitychange', () => { if (wanted) sync(); }); // silent in a tab nobody is looking at
     return { duck(on) { ducked = on; if (wanted) sync(); } };
   })();
 

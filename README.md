@@ -31,7 +31,7 @@ Photos are stored in colour and toned to black and white in CSS (`--tone`). The 
 | --- | --- |
 | `assets/video/hero-1080.mp4` / `.webm` | 14 s, 1920x1080, 4.9 MB each |
 | `assets/video/hero-720.mp4` / `.webm` | 14 s, 720x1280, 3.0 / 2.2 MB |
-| `assets/video/hero-colour-1080.mp4` / `-720.mp4` | Colour cut, loaded only in Colour mode, 4.9 / 3.1 MB |
+| `assets/video/hero-colour-1080.mp4` / `-720.mp4` | Colour cut, the one the site opens with, 4.9 / 3.1 MB. The other cuts load only in B&W mode |
 | `assets/audio/hero-music.m4a` | 16 s loop for the Music button |
 
 Hero cuts, in seconds of `final.mp4`: 24.16-25.66, 9.96-11.06, 30.84-31.36, 31.45-32.10, 33.03-33.75, 9.32-9.74, 8.92-9.24, 7.55-8.85, 17.10-18.66, 4.10-5.50, 33.84-34.68, 34.90-36.90, 37.50-39.40. Black-and-white grade: `hue=s=0,curves=all='0/0 0.1/0.065 0.5/0.57 0.82/0.94 1/1'`.

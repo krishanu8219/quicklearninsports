@@ -47,7 +47,11 @@ Trials opens with a goal, then fades into the poster of three trialists (`c-six.
 
 ## Black and white, or colour
 
-Upload photos in colour. The site shows them in black and white, and the Colour button in the header switches every photo and the film to colour. The visitor's choice is remembered.
+Upload photos in colour. The site opens in colour, and the B&W button in the header switches every photo and the film to black and white. The visitor's choice is remembered.
+
+## Music
+
+Music is on by default on the homepage. Browsers do not allow sound before the visitor's first tap, click or key, so it starts then. It stops when a video opens or the tab is hidden, and a visitor who turns it off is not played to again.
 
 ## Connect the forms
 
