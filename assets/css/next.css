@@ -129,8 +129,8 @@
 .pc--p .pc__no,.pc--s .pc__no{font-size:clamp(130px,12vw,186px)}
 .pc__f>img{position:absolute;left:50%;bottom:23%;height:70%;width:auto;max-width:none;transform:translateX(-46%);filter:var(--tone)}
 .pc--p .pc__f>img{height:66%;transform:translateX(-50%)}
-.pc--s .pc__f>img{height:68%;transform:translateX(-46%)}
-.pc--s .pc__ov i{font-style:normal;font-size:.36em;margin-left:.08em}
+.pc--s .pc__f>img{height:68%;transform:translateX(-42.5%)}
+.pc--s .pc__ov i{font-style:normal;font-size:.29em;margin-left:.1em}
 .pc--s .pc__b ul{grid-template-columns:repeat(4,1fr)}.pc--s .pc__b li{font-size:12px}
 .pc__ov{position:absolute;left:20px;top:18px;font-size:clamp(62px,5.6vw,86px);line-height:.86}
 .pc__ov small{display:block;font:600 17px/1 var(--b);margin-top:9px;text-transform:none;letter-spacing:-.01em;max-width:5em}

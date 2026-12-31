@@ -251,11 +251,11 @@
   /* ---------- player cards ---------- */
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
   $$('[data-radar]').forEach((svg) => { // six ratings on a hexagon, the same shape as a panel of the ball; the coaches' four scores out of 5 on a square
-    const v = svg.dataset.radar.split(',').map(Number), n = svg.dataset.names.split(','), max = Number(svg.dataset.max), N = v.length;
-    const pt = (i, r) => { const a = ((Math.PI * 2) / N) * i - (N === 4 ? Math.PI * 0.75 : Math.PI / 2); return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; };
+    const v = svg.dataset.radar.split(',').map(Number), n = svg.dataset.names.split(','), max = Number(svg.dataset.max), N = v.length, sq = N === 4, k = sq ? 1.36 : 1; // the square has room to be bigger
+    const pt = (i, r) => { const a = ((Math.PI * 2) / N) * i - (sq ? Math.PI * 0.75 : Math.PI / 2); return `${(Math.cos(a) * r * k).toFixed(1)},${(Math.sin(a) * r * k).toFixed(1)}`; };
     (max ? [18, 36, 54, 72, 90] : [30, 60, 90]).forEach((r) => el('polygon', { points: v.map((_, i) => pt(i, r)).join(' '), fill: 'none', stroke: '#444' }, svg));
     el('polygon', { points: v.map((x, i) => pt(i, 90 * clamp(max ? x / max : (x - 40) / 60))).join(' '), fill: '#ffd21f' }, svg);
-    v.forEach((x, i) => { const [a, b] = pt(i, 107).split(',').map(Number); el('text', { x: a * 1.02, y: b + 4 }, svg).textContent = `${n[i]} ${x}`; });
+    v.forEach((x, i) => { const [a, b] = pt(i, 107).split(',').map(Number); el('text', { x: sq ? Math.sign(a) * 80 : a * 1.02, y: b + 4 }, svg).textContent = `${n[i]} ${x}`; });
   });
   $$('[data-card]').forEach((c) => {
     const b = $('[data-flip]', c), back = $('.pc__k', c), front = $('.pc__f', c);
