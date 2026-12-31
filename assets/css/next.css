@@ -199,6 +199,7 @@
   .k-track__row{padding-top:104px}
   .k-line{bottom:9svh}
   .pc{width:74vw;max-width:330px}
+  .pc--s .pc__b li{font-size:min(12px,3vw)}
 }
 /* no motion, or no WebGL: a still ball in the hero, a normal sideways row for the morning */
 .k-flat .k-say{height:auto}.k-flat .k-city{height:auto}
