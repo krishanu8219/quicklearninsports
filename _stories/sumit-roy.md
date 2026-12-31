@@ -7,6 +7,7 @@ region: "Kolkata"
 sport: "Rugby"
 guest: "Sumit Kumar Roy"
 role: "India rugby player, Hyderabad Heroes"
+who: [players]
 pull_quote: "The rugby ball felt a bit strange to hold because it was shaped like an egg."
 video: pDHva6tgj9E
 description: "Sumit Kumar Roy finds rugby at 10 in Kolkata because the camp gives out a free jersey. Long walks to training lead to the India team."

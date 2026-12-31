@@ -11,6 +11,7 @@ video_date: 2025-06-25
 length: "58:10"
 guest: "Coach Massimo"
 role: "Founder, MV8 Madrid International Football Academy"
+who: [coaches, founders]
 lead: "Only one or two in a hundred young players reach the top, says Coach Massimo. The others can still work in football as coaches, physios, agents or club staff."
 points:
   - "Be honest with yourself about your level, and look at other roles in time."

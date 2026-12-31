@@ -11,6 +11,7 @@ video_date: 2024-10-08
 length: "49:04"
 guest: "Kuldeep Vedwan"
 role: "Archery coach"
+who: [coaches]
 lead: "You do not need an expensive bow to begin archery in India. Coach Kuldeep Vedwan says beginners start with a wooden bow called the Indian Round, and that medals won with it count too."
 points:
   - "Start with the Indian Round, a wooden bow, at an academy near you."

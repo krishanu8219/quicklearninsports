@@ -11,6 +11,7 @@ video_date: 2024-11-20
 length: "1:00:51"
 guest: "Nimesh Pitale"
 role: "Technical Head of Scouting, India Khelo Football"
+who: [scouts]
 lead: "Technique comes first at every age, says scout Nimesh Pitale. Then come game sense, physical ability and character, in that order."
 points:
   - "Your first touch, control and passing are checked before anything else."

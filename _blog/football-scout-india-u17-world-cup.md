@@ -11,6 +11,7 @@ video_date: 2026-12-12
 length: "55:19"
 guest: "Rohit Parashar"
 role: "Football coach and talent scout"
+who: [coaches, scouts]
 lead: "Before the 2017 U-17 World Cup in India, coach Rohit Parashar and colleagues scouted at 151 places. They looked for players who would be good later, not only the best on the day."
 points:
   - "Scouting began in 2015, two years before the World Cup."

@@ -11,6 +11,7 @@ video_date: 2024-08-24
 length: "35:18"
 guest: "Sohail Khan"
 role: "Kudo athlete from Sagar, Madhya Pradesh"
+who: [players]
 lead: "Kudo is a full contact martial art from Japan that joins punches, kicks, throws and ground fighting in one sport. Sohail Khan won a junior world title in it, and later a government job."
 points:
   - "Kudo uses skills from boxing, taekwondo, karate, judo, wrestling and jiu-jitsu."

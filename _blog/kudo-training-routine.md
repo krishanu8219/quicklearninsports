@@ -11,6 +11,7 @@ video_date: 2025-09-10
 length: "44:05"
 guest: "Shitanshu Sheth"
 role: "Kudo athlete from Ahmedabad"
+who: [players]
 lead: "At school or before a big championship, the plan has the same parts: gym, class, food and sleep. Shitanshu Sheth, who has 21 kudo gold medals at age 21, explains each one."
 points:
   - "In the off season, five to six hours a day is already a lot."

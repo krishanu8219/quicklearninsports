@@ -11,6 +11,7 @@ video_date: 2024-09-05
 length: "32:57"
 guest: "Jyoti Chouhan"
 role: "Striker, India"
+who: [players]
 lead: "Jyoti Chouhan scored a hat-trick in a friendly match during a one week trial in Croatia, without knowing the language. It led to two years at Dinamo Zagreb."
 points:
   - "Jyoti trained without boots in class 4 and 5."

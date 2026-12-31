@@ -11,6 +11,7 @@ video_date: 2025-02-04
 length: "8:11"
 guest: "Yugal"
 role: "Partner scout, India Khelo Football"
+who: [scouts]
 lead: "You can be a student and a football scout at the same time. Yugal, in the third year of college, works at trials on weekends."
 points:
   - "Yugal wrote reports on players before taking any course. You can start there too."

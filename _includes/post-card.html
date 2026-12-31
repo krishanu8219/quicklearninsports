@@ -1,6 +1,6 @@
 {%- comment -%} A podcast post, or a story that has a video_date. The picture is the video's own thumbnail. {%- endcomment -%}
 {%- assign p = include.p -%}{%- assign key = "v/" | append: p.video -%}{%- assign cat = p.category | default: p.sport -%}{%- assign says = p.points.first | default: p.description -%}
-<a class="card card--w" href="{{ p.url | relative_url }}" data-sport="{{ cat | slugify }}" data-r>
+<a class="card card--w" href="{{ p.url | relative_url }}" data-sport="{{ cat | slugify }}" data-who="{{ p.who | join: " " }}" data-year="{{ p.video_date | date: "%Y" }}" data-r>
   <span class="card__img">{% include pic.html name=key alt="" sizes="(min-width: 900px) 30vw, (min-width: 620px) 45vw, 90vw" %}</span>
   <span class="lab">{{ cat }} / {{ p.guest }}</span><span class="card__t">{{ p.title }}</span><span class="card__q">{{ says }}</span>
 </a>

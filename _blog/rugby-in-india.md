@@ -11,6 +11,7 @@ video_date: 2025-02-15
 length: "44:32"
 guest: "Paul Walsh"
 role: "Founder of Khelo Rugby, co-founder of Jungle Crows"
+who: [founders]
 lead: "When Paul Walsh started a rugby club in Kolkata in 2004, the hardest part was finding a rugby ball. Khelo Rugby grew from that club, and its winter camp now brings in thousands of children."
 points:
   - "Start with fun. Children come back to a game they enjoy."

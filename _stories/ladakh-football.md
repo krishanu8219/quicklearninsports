@@ -7,6 +7,7 @@ region: "Ladakh"
 sport: "Football"
 guest: "Tsering Angmo"
 role: "General Secretary, Ladakh Football Association"
+who: [founders]
 pull_quote: "Some girls were sitting in a plane and flying for the first time with me."
 video: YmVSSXjwYDA
 description: "Tsering Angmo grows up watching football below Leh Palace, then builds a game for Ladakh's girls, its 64 clubs and a Climate Cup."

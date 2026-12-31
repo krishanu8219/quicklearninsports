@@ -11,6 +11,7 @@ video_date: 2025-01-14
 length: "8:29"
 guest: "Payal Nag"
 role: "Para archer"
+who: [players]
 lead: "After two years of training, Payal Nag entered a first para archery event, the national championship, and came first."
 points:
   - "Payal's first event was the para archery nationals, and it ended in first place."

@@ -11,6 +11,7 @@ video_date: 2025-07-10
 length: "49:12"
 guest: "Siddharth"
 role: "Co-founder, Community Football Club of India"
+who: [founders]
 lead: "Many young players in Mumbai stop at about 15, when school football ends. Siddharth of CFCI explains what the club does to keep them in the game."
 points:
   - "Ask if the academy has teams for players over 15."

@@ -11,6 +11,7 @@ video_date: 2026-06-07
 length: "45:34"
 guest: "Taiki Yoshida"
 role: "Founder and coach, Samurai Bangalore"
+who: [coaches, founders]
 lead: "Coach Taiki Yoshida's under-15 team could hardly win a match for two or three years. This year it finished in the top five in Karnataka, and Yoshida still calls that a middle step."
 points:
   - "Teach technique and tactics first, and leave most physical training until about age 15."

@@ -11,6 +11,7 @@ video_date: 2025-04-11
 length: "32:55"
 guest: "Ravi Dixit"
 role: "Squash player and founder of Squfit"
+who: [players, founders]
 lead: "Ravi Dixit first picked up a squash racket at about eight or nine and could not hit the wall properly. Within two and a half years Dixit was India number two in the under-11 group."
 points:
   - "Try the game before you judge it. Squash looks easy until you play."

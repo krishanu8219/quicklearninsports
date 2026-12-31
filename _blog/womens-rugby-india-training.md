@@ -11,6 +11,7 @@ video_date: 2025-05-18
 length: "47:18"
 guest: "Gomti Thakur"
 role: "India rugby player from Delhi"
+who: [players]
 lead: "One month before a tournament, Gomti Thakur trains with heavy load in the first week. As the matches come closer, the work gets lighter and faster, so the body is fresh on the day."
 points:
   - "Train hard early in the month, then go lighter and quicker before matches."

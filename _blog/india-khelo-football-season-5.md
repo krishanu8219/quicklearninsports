@@ -11,6 +11,7 @@ video_date: 2025-02-08
 length: "38:06"
 guest: "Hitesh Joshi"
 role: "Co-founder and head of strategy and partnerships, India Khelo Football"
+who: [founders]
 lead: "No trial can promise you a club, says Hitesh Joshi of India Khelo Football. It can put you in front of about 25 clubs in one place, which could take two years if you visited each club alone."
 points:
   - "A trial raises your chance of being seen. It does not guarantee selection."

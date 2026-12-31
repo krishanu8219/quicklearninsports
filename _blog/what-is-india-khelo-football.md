@@ -11,6 +11,7 @@ video_date: 2024-09-01
 length: "47:51"
 guest: "Hitesh Joshi"
 role: "Founding member, India Khelo Football"
+who: [founders]
 lead: "India Khelo Football is a not-for-profit platform that holds trials across India and shows the best players to clubs. Founding member Hitesh Joshi says it takes no money from a player who is chosen, or from the club."
 points:
   - "The path has three steps: city trial, zonal finals, national finals."

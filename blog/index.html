@@ -5,11 +5,23 @@ seo_title: "Indian Sports Blog: Coaches and Athletes"
 description: "Our podcasts, written down. Coaches, scouts and athletes on trials, training, age rules, para sport and the way into Indian sport."
 permalink: /blog/
 solid_header: true
+blog_search: true
 ---
 {%- assign tales = site.stories | where_exp: "x", "x.video_date" -%}
 {%- assign all = site.blog | concat: tales | sort: "video_date" | reverse -%}
 {%- assign cats = all | map: "category" | uniq | sort -%}
-<section class="phead wrap"><p class="lab lab--n">Our podcasts, written down</p><h1 class="h h--1">Blog</h1>
-  <div class="filt" data-filter="sport" role="group" aria-label="Filter by subject"><button type="button" class="lab" data-f="all" aria-pressed="true">All</button>{% for c in cats %}<button type="button" class="lab" data-f="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>{% endfor %}</div>
+{%- assign groups = "players:Players and athletes|coaches:Coaches|scouts:Scouts and agents|founders:Founders and officials|experts:Experts and media" | split: "|" -%}
+{%- assign years = "" -%}{%- for p in all -%}{%- assign y = p.video_date | date: "%Y" -%}{%- unless years contains y -%}{%- assign years = years | append: y | append: "," -%}{%- endunless -%}{%- endfor -%}{%- assign years = years | split: "," -%}
+<section class="phead phead--s wrap"><p class="lab lab--n">Our podcasts, written down</p><h1 class="h h--1">Blog</h1>
+  <form class="find" role="search" data-find action="{{ "/blog/" | relative_url }}" hidden>
+    <div class="find__q"><label class="lab" for="blog-q">Search all {{ all.size }} posts</label>
+      <input id="blog-q" name="q" type="search" placeholder="Trials, scouts, scholarship" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-index="{{ "/blog/search.json" | relative_url }}?v={{ site.time | date: "%s" }}"></div>
+    <div class="filt" role="group" aria-label="Subject"><button type="button" class="lab" data-c="" aria-pressed="true">All <span data-n></span></button>{% for c in cats %}<button type="button" class="lab" data-c="{{ c | slugify }}" aria-pressed="false">{{ c }} <span data-n></span></button>{% endfor %}</div>
+    <div class="find__s">
+      <div><label class="lab" for="blog-who">Who is talking</label><select id="blog-who" name="who"><option value="">Anyone</option>{% for g in groups %}{% assign kv = g | split: ":" %}<option value="{{ kv[0] }}">{{ kv[1] }}</option>{% endfor %}</select></div>
+      <div><label class="lab" for="blog-year">Year</label><select id="blog-year" name="year"><option value="">Any year</option>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select></div>
+      <p class="lab find__n"><span role="status" data-count></span> <button type="button" class="lab lnk" data-clear hidden>Clear all</button></p>
+    </div>
+  </form>
 </section>
-<section class="wrap pb"><div class="cards" data-items data-page="12">{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-empty hidden>No posts here yet.</p><button class="btn btn--l more" type="button" data-more hidden>Show more</button></section>
+<section class="wrap pb"><div class="cards" data-posts data-page="12">{% for p in all %}{% include post-card.html p=p %}{% endfor %}</div><p class="lead" data-none hidden>Nothing found. Try one shorter word, or press Clear all.</p><button class="btn btn--l more" type="button" data-more hidden>Show more</button></section>

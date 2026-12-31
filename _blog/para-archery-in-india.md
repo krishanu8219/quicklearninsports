@@ -11,6 +11,7 @@ video_date: 2025-01-15
 length: "10:23"
 guest: "Abhilasha Chaudhary"
 role: "Archery coach, Indian para archery team"
+who: [coaches]
 lead: "Archery equipment costs a lot, but coach Abhilasha Chaudhary says a new para archer in India no longer has to pay for everything alone. Government schemes, foundations and academies now help."
 points:
   - "TOPS and Khelo India support para archers with equipment and training."

@@ -11,6 +11,7 @@ video_date: 2025-01-07
 length: "46:39"
 guest: "Nirja Shekhawat"
 role: "Head of Operations, India Khelo Football"
+who: [founders]
 lead: "A sports management degree will not bring you a job by itself, says Nirja Shekhawat, who began at India Khelo Football as an intern. Shekhawat's advice is to get close to the work early."
 points:
   - "Take an internship while you study, not after the course ends."

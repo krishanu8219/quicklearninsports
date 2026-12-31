@@ -11,6 +11,7 @@ video_date: 2024-11-26
 length: "31:03"
 guest: "Julia Farr"
 role: "Head of Asia Pacific, Borussia Dortmund"
+who: [founders]
 lead: "Young players in Rajasthan had the skills and understood the game, says Julia Farr of Borussia Dortmund. When the match began, they were too nice. Farr's answer is more competition, every week."
 points:
   - "Skill is not the gap. Regular, serious matches are."

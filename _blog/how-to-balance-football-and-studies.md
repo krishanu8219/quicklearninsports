@@ -11,6 +11,7 @@ video_date: 2025-06-15
 length: "55:07"
 guest: "Mahesh Rao and Sanju Nair"
 role: "Prose Edu, schooling for young athletes"
+who: [experts]
 lead: "Finish class 12, even if college has to wait. Mahesh Rao of Prose Edu says a degree can come at any time later, but going back for class 12 at 25 or 28 is very hard."
 points:
   - "Class 10 and class 12 come at the age when athletes must show their talent."

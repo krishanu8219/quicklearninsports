@@ -11,6 +11,7 @@ video_date: 2025-07-03
 length: "35:52"
 guest: "Amit Gadkari"
 role: "Founder, Nudge Sports"
+who: [founders]
 lead: "Amit Gadkari was outstanding in practice and held back in matches. The former Mumbai under-19 cricketer now tells young athletes to train the mind as early as they train the body."
 points:
   - "Fear of failure is common. It does not mean something is wrong with you."

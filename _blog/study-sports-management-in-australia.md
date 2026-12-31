@@ -11,6 +11,7 @@ video_date: 2024-12-24
 length: "28:23"
 guest: "Pratik Bhatia"
 role: "Founder of Finspo, former footballer"
+who: [founders, players]
 lead: "Pratik Bhatia went to Melbourne to study sports management and play football. The degree showed Bhatia the business side of sport, and the club showed what a professional team expects every day."
 points:
   - "Decide first if you want a job, your own business, or social impact."

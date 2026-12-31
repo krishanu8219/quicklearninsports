@@ -11,6 +11,7 @@ video_date: 2024-12-30
 length: "36:26"
 guest: "Ankur Dhama"
 role: "Para athlete and coach"
+who: [players, coaches]
 lead: "A blind distance runner does not race alone. Ankur Dhama, who won the 1500 and 5000 metres at the 2022 Asian Para Games, says the athlete and the guide runner complete one race together."
 points:
   - "A guide runner and a blind athlete must share the same goal."

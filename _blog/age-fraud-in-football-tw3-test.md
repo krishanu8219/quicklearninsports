@@ -11,6 +11,7 @@ video_date: 2025-10-17
 length: "21:56"
 guest: "Ram Diya Attri"
 role: "Parent and fair play campaigner"
+who: [none]
 lead: "A bone test called TW3 can estimate a young player's age to within about six months, says Ram Diya Attri. Attri is a parent who went to court to get players tested before a tournament."
 points:
   - "Older hospital reports could leave a gap of six years, from 12 to 18."

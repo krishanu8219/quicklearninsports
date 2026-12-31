@@ -11,6 +11,7 @@ video_date: 2025-01-23
 length: "41:53"
 guest: "Karthik Yanamandra"
 role: "Co-founder and CEO, 360D Sports"
+who: [founders]
 lead: "Karthik Yanamandra worked in sport for three to four years before the first rupee came in. It came from one school tournament, after another school had recommended the work."
 points:
   - "Expect slow years at the start, and plan how you will live through them."

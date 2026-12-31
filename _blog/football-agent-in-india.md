@@ -11,6 +11,7 @@ video_date: 2026-11-30
 length: "1:11:17"
 guest: "Sonu Lamba"
 role: "FIFA-licensed football agent, founder of Four Flags"
+who: [scouts, founders]
 lead: "A player's contract with an agent cannot be longer than two years under FIFA rules, says agent Sonu Lamba. Lamba says some young players in India still sign for five, because they do not know the rule."
 points:
   - "The coach works on the pitch. The agent handles everything outside it."

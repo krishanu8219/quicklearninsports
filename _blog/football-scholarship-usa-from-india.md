@@ -11,6 +11,7 @@ video_date: 2025-04-20
 length: "46:25"
 guest: "Aryaman Trehan"
 role: "Founder, Aperio Sports, and former player in Portugal"
+who: [founders, players]
 lead: "US universities offered one Indian player scholarships of 50 to 80 percent. The player needed a full one. Aryaman Trehan explains how about a year of work with college coaches made it happen."
 points:
   - "Write to many coaches, then get on a call to see if both sides fit."

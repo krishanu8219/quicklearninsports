@@ -11,6 +11,7 @@ video_date: 2024-07-08
 length: "39:27"
 guest: "Rabia J"
 role: "Researcher on the film Maidaan and AIFF grassroots coach"
+who: [experts, coaches]
 lead: "Syed Abdul Rahim told players that football is two small words, lo and do: take the ball, give the ball. Rabia J, who researched Rahim's life for ten years, says the rest of the game sits between them."
 points:
   - "Keep football simple. Receive the ball, pass the ball."

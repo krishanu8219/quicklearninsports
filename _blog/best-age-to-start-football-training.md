@@ -11,6 +11,7 @@ video_date: 2025-12-24
 length: "32:02"
 guest: "Indu Sharma"
 role: "AFC A licence coach and AIFF coach educator"
+who: [coaches]
 lead: "Coach Indu Sharma says five is the best age to start football. That gives a child six or seven years of training before serious competition begins at about 12."
 points:
   - "Start at about five, with ball feeling and one against one skills."

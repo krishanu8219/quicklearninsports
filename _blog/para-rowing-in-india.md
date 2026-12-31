@@ -11,6 +11,7 @@ video_date: 2024-11-11
 length: "1:01:35"
 guest: "K Narayana"
 role: "Para rower"
+who: [players]
 lead: "K Narayana had never raced at a national rowing event before a first race abroad in 2019. It ended in a bronze medal, and five years later Narayana rowed at the Paris Paralympics."
 points:
   - "A para rowing race is 2 km, and India has few places to practise it."

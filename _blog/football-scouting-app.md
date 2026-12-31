@@ -11,6 +11,7 @@ video_date: 2025-08-26
 length: "29:52"
 guest: "Jonas Sela"
 role: "Founder of the Daryse football app, former goalkeeper"
+who: [founders, players]
 lead: "Film one short clip every week, from training or a match, and keep going. Do not send 100 videos once and then wait, says Jonas Sela, founder of the Daryse scouting app."
 points:
   - "Talent needs a network. Someone has to see you play."

@@ -11,6 +11,7 @@ video_date: 2024-10-16
 length: "39:36"
 guest: "Neelkanth"
 role: "Co-founder, Salience Foundation"
+who: [founders]
 lead: "More than 500 children came to one football trial in Ranchi. Neelkanth of Salience Foundation now takes trials to smaller towns, so that village players have a shorter way to travel."
 points:
   - "Trials have stages: city, zone and national final, then a possible club offer."

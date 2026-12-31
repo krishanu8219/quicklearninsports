@@ -11,6 +11,7 @@ video_date: 2024-12-04
 length: "1:00:12"
 guest: "Anju Turambekar"
 role: "Coach and founder, AT Foundation"
+who: [coaches, founders]
 lead: "On the first day of football, Anju Turambekar had no boots and did not know how many players were in a team. Later, Turambekar taught India's grassroots coaches for the national federation."
 points:
   - "Start coaching children near you. Turambekar began with community girls in Mumbai, before any licence."

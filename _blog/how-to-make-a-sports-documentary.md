@@ -11,6 +11,7 @@ video_date: 2023-02-25
 length: "34:20"
 guest: "Siddharth Tiwari and Abhishek Sachidanandan"
 role: "Makers of The Lost Heroes"
+who: [experts]
 lead: "Five days, five places and a 15-minute film. The makers of The Lost Heroes explain how they found athletes in Mathura and turned many stories into one."
 points:
   - "Start in a place where people already know you."

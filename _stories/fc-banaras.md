@@ -7,6 +7,7 @@ region: "Varanasi"
 sport: "Football"
 guest: "Coach Vivek"
 role: "Head Coach, FC Banaras"
+who: [coaches]
 pull_quote: "I didn't feel like playing after Dad. Because I was playing for him."
 video: 50UbXeKvUnI
 description: "Coach Vivek goes to more than 50 trials on a father's railway pass, then helps buy FC Banaras and coaches the club to the I-League 3 title."

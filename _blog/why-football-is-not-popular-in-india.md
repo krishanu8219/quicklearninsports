@@ -11,6 +11,7 @@ video_date: 2024-10-25
 length: "1:05:32"
 guest: "Sarthak and Harsh, The OffsideMen"
 role: "Football storytellers"
+who: [experts]
 lead: "Children play football on almost every ground in India, yet few people watch Indian clubs. The OffsideMen say the missing parts are a watching culture, known heroes and one big moment."
 points:
   - "Many Indian fans follow European clubs and miss Indian matches played at an easier hour."

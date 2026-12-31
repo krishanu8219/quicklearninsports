@@ -11,6 +11,7 @@ video_date: 2024-09-27
 length: "34:40"
 guest: "Dr Kanishka Pandey"
 role: "Founder, Sports A Way of Life, and head of sports research at IMT Ghaziabad"
+who: [founders, experts]
 lead: "In a 2017 survey at Delhi's railway stations, only 5.56 percent of people counted as sports literate. Dr Kanishka Pandey thinks this explains more about India's medals than the size of its population."
 points:
   - "Sports literacy means you know about sports or have a positive view of them."

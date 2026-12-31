@@ -11,6 +11,7 @@ video_date: 2026-07-11
 length: "38:16"
 guest: "Chandresh Narayanan"
 role: "Cricket journalist, author and CEO of Apostrophe Content & Entertainment"
+who: [experts]
 lead: "IPL teams are companies with paid, qualified staff. Chandresh Narayanan says most Indian sports bodies still rely on unpaid officials, and that is why India underachieves in sport."
 points:
   - "Loving a sport does not qualify a person to run it."

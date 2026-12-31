@@ -11,6 +11,7 @@ video_date: 2025-05-28
 length: "47:18"
 guest: "Dipankur Sharma"
 role: "AFC A licence coach, former head coach of Chanmari FC"
+who: [coaches]
 lead: "Dipankur Sharma had a law degree and a job when coaching began as part-time work. Only after several months of testing it did Sharma leave law and coach full time."
 points:
   - "Try coaching part time before you leave your job or studies."

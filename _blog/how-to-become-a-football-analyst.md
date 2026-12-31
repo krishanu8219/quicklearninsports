@@ -11,6 +11,7 @@ video_date: 2025-10-01
 length: "1:01:07"
 guest: "Pulkitveer"
 role: "Football data student, coach and former I-League player"
+who: [coaches, players]
 lead: "The basic coding for football data takes about two months to learn, says Pulkitveer. An analyst also has to turn the numbers into advice that a coach can use."
 points:
   - "Start with basic Python and two libraries, pandas and Matplotlib."

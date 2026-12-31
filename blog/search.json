@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /blog/search.json
+sitemap: false
+---
+{%- comment -%} The words the blog search looks through. Made by itself from every post; the page loads it when someone starts to search. {%- endcomment -%}
+{%- assign tales = site.stories | where_exp: "x", "x.video_date" -%}
+{%- assign all = site.blog | concat: tales -%}
+{ {%- for p in all -%}
+{{ p.url | relative_url | jsonify }}:{"r":{{ p.role | default: "" | jsonify }},"s":{{ p.points | join: " " | append: " " | append: p.lead | append: " " | append: p.description | strip_html | normalize_whitespace | jsonify }},"b":{{ p.content | markdownify | strip_html | normalize_whitespace | jsonify }},"q":{%- assign qa = "" -%}{%- for x in p.faq -%}{%- assign qa = qa | append: x.q | append: " " | append: x.a | append: " " -%}{%- endfor -%}{{ qa | strip_html | normalize_whitespace | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%} }

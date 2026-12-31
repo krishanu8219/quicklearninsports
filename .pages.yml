@@ -118,6 +118,7 @@ content:
       - { name: length, label: "Video length, e.g. 45:34", type: string }
       - { name: guest, label: Guest, type: string }
       - { name: role, label: Guest role, type: string }
+      - { name: who, label: "Who is talking (blog filter)", type: select, options: { multiple: true, values: [players, coaches, scouts, founders, experts] } }
       - { name: lead, label: Opening line, type: text }
       - { name: points, label: In short, type: string, list: true }
       - name: faq

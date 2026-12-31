@@ -11,6 +11,7 @@ video_date: 2024-12-14
 length: "41:05"
 guest: "Akash Balmiki"
 role: "India rugby player and Khelo Rugby coach"
+who: [players, coaches]
 lead: "A child's first rugby session does not need tackling. Akash Balmiki, who plays for India and coaches with Khelo Rugby, starts beginners with touch, flag or tag rugby."
 points:
   - "Sevens has seven players a side. Fifteens has 15 a side and lasts 80 minutes."

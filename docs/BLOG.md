@@ -33,6 +33,9 @@ On that Mac use `.venv/bin/python` instead of `python3`: it has the picture tool
 
 ### Shape
 Copy the top part of any file in `_blog/`. Category is one of: Pathways, Training, Indian football, Para sport, Mind, Other sports.
+`who` says who is talking, for the filter on the blog page: one or more of players, coaches, scouts, founders, experts, as in `who: [coaches, founders]`,
+or `who: [none]` if nothing fits. Go by the guest's `role`. Players covers athletes, scouts covers agents, founders covers officials, experts covers media.
+Search needs nothing: it reads the whole post by itself.
 Topic is a file name from `_watch/` without `.md`. `date` is the day of publishing, `video_date` the day of the video.
 
 ### Writing rules

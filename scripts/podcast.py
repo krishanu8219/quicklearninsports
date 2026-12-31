@@ -21,6 +21,7 @@ SKIP = {
     "1G8p16a9Vjc",   # GESP: stays off the site
     "jXgHCLBmMYM", "fs9nYC4Wnww", "kU8K3tXpmLU",   # films, not conversations
 }
+WHO = {"players", "coaches", "scouts", "founders", "experts"}
 CATS = ["Pathways", "Training", "Indian football", "Para sport", "Mind", "Other sports"]
 
 
@@ -156,6 +157,9 @@ def check(files, capdir):
                 e.append(k + " is missing")
         if field(fm, "category") not in CATS:
             e.append("unknown category")
+        who = set(re.findall(r"[a-z]+", field(fm, "who")))
+        if not who or who - WHO - {"none"}:
+            e.append("who must be one or more of: " + ", ".join(sorted(WHO)) + " (or none)")
         if field(fm, "topic") not in topics:
             e.append("topic is not a page in _watch/")
         if not re.fullmatch(r"[\w-]{11}", vid):

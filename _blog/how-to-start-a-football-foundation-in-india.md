@@ -11,6 +11,7 @@ video_date: 2025-07-26
 length: "50:10"
 guest: "Minlun Sat"
 role: "Founder, Tribal Football Foundation"
+who: [founders]
 lead: "Minlun Sat gave about 15 children free coaching for around a year and a half before registering a foundation. By July 2025 it had two centres and more than 55 players."
 points:
   - "Start with one problem you have seen yourself, and test your idea with one player."

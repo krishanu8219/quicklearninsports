@@ -11,6 +11,7 @@ video_date: 2025-03-29
 length: "1:04:39"
 guest: "Eric Benny"
 role: "Founder of Eric Benny Sports Management, former India team manager"
+who: [scouts, founders]
 lead: "Before you send a child to a football academy abroad, Eric Benny says, check the person who offers it, visit the place, look at the school, and ask what comes after."
 points:
   - "Check the background of the person who offers the programme, starting with their football experience."

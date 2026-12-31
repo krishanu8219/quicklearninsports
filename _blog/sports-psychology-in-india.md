@@ -11,6 +11,7 @@ video_date: 2025-08-22
 length: "34:25"
 guest: "Gayatri Bhushan and Akash Prasad"
 role: "Founders, Mind Matter Performance"
+who: [experts, founders]
 lead: "You do not need a problem to see a sports psychologist. Most of the work is mental skills training, say Gayatri Bhushan and Akash Prasad, and a master's degree alone does not make someone qualified."
 points:
   - "Sports psychology trains mental skills. It is not only for people with a problem."

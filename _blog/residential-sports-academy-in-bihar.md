@@ -11,6 +11,7 @@ video_date: 2025-05-02
 length: "35:42"
 guest: "Sumit Prakash"
 role: "Founder and Director, Alpha Sports Academy"
+who: [founders]
 lead: "At Alpha Sports Academy in Bihar, a normal day has morning fitness, school, field training, free time and lights out by about 9:45. Founder Sumit Prakash wants 30 children a year to leave with a next step."
 points:
   - "A day at Alpha has fixed time for school, training, food, rest and sleep."

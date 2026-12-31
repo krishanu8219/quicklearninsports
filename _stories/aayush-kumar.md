@@ -7,6 +7,7 @@ region: "Delhi to Madrid"
 sport: "Football"
 guest: "Aayush Kumar"
 role: "International sports lawyer and founder, Origin Sports Management"
+who: [experts, founders]
 pull_quote: "The moment I landed here it felt like, okay, now you're on a different path."
 video: TRegdhqeY3U
 description: "Aayush Kumar leaves the courts of Delhi for sports law in Spain, then turns up at matches offering players help with contracts."

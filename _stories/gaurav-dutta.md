@@ -7,6 +7,7 @@ region: "India"
 sport: "Para sport"
 guest: "Col. Gaurav Dutta"
 role: "Indian Army veteran, para triathlete and founder, Personfirst Foundation"
+who: [players, founders]
 pull_quote: "I'm not here to make money. I'm just here to live my passion."
 video: ZvEnEC0juuE
 description: "Col. Gaurav Dutta returns to golf after an injury, watches a para rower return to the water, and starts the Personfirst Foundation in 2025."

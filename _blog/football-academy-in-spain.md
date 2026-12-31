@@ -11,6 +11,7 @@ video_date: 2025-09-05
 length: "27:05"
 guest: "Jayden Jack Welch"
 role: "Head of football, Iconic Football Academy, Málaga"
+who: [coaches]
 lead: "Speed and stamina can be built later, says coach Jayden Jack Welch. What you can do with the ball is what this academy in Spain looks at first."
 points:
   - "Work on dribbling, passing, first touch and receiving before you worry about speed."

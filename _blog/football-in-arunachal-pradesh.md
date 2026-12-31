@@ -11,6 +11,7 @@ video_date: 2025-07-19
 length: "41:14"
 guest: "Halyi Nani"
 role: "Technical Coordinator, Arunachal Pradesh Football Association"
+who: [founders]
 lead: "Arunachal Pradesh has just over 100 football coaches for about 28 districts, says Halyi Nani. That is three or four for each district, so training more coaches comes first."
 points:
   - "The state needs more trained coaches, with courses held in the districts."

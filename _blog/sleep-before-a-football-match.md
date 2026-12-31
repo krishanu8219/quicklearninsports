@@ -11,6 +11,7 @@ video_date: 2025-08-13
 length: "42:12"
 guest: "Naveen Varshneya"
 role: "Founder, Saanjh AI"
+who: [founders]
 lead: "Settle the feelings of the day before you go to bed, says Naveen Varshneya. If your mind is still stuck in the past, it is not ready to move on to tomorrow's match."
 points:
   - "Let go of the day before you sleep, or your mind stays in the past."

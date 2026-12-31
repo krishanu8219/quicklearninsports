@@ -11,6 +11,7 @@ video_date: 2025-09-20
 length: "23:53"
 guest: "Minlun Sat, Karan Saha and Souvik"
 role: "Founder and coaches, Tribal Football Foundation"
+who: [coaches, founders]
 lead: "Between 50 and 60 children train with the Tribal Football Foundation in Gurgaon and Delhi, and coach Karan Saha says every place is free."
 points:
   - "Children in the foundation train free all year, with a ground, food and jerseys provided."
