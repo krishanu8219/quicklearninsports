@@ -110,7 +110,7 @@
   const HX = 1.55, HY = 1.0, RB = 0.2; // where it hits the net, in the goal's own space
   const netZ = (y) => -(2.1 + (0.95 - 2.1) * ((y + 1) / 2.9));
   /* the strip of 21 pictures is large, so only the one that is needed is drawn, on a canvas the size of the player */
-  const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; kc.width = 355; kc.height = 691; kc.setAttribute('role', 'img'); kc.setAttribute('aria-label', kickImg.alt); let sheet = null;
+  const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; kc.width = 355; kc.height = 691; let sheet = null;
   const kickFrame = (n) => { if (n === kickN || !sheet) return; kickN = n; k2.clearRect(0, 0, 355, 691); k2.drawImage(sheet, (n % 7) * 355, Math.floor(n / 7) * 691, 355, 691, 0, 0, 355, 691); };
   let clock = null, fade = 0, wasT = 0, kickOk = false;
   const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };

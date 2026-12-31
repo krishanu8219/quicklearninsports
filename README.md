@@ -23,6 +23,12 @@ Black-and-white site built from the team's Developer Brief (29 Nov 2026). Jekyll
 
 Replaced on 24 Dec 2026. It is saved under the git tag `homepage-nov-2026`. `/next/`, the preview link, now forwards to the homepage. The old homepage's Next Gen, Beyond Limits and Journey blocks in `_data/settings.yml` and `_data/journeys.yml` are no longer shown there.
 
+## How the football moves
+
+`assets/js/next.js` keeps one ball with one orientation for the whole homepage. Each scene asks for a spin (`spinTo`, radians a second) and the ball eases towards it; `cap` limits rolling to 4. `glide` lets the scenes follow the scroll softly. To change how long a scene lasts, change its height in `assets/css/next.css` (`.k-open`, `.k-say`, `.k-city`, `.k-goal`, and the `1.35` in `.k-track`).
+
+Keep it smooth: positions are measured in `survey` and `measure`, never inside a frame, and `warm` draws every scene once after loading. The drawing has a pixel budget and drops resolution by itself on a slow device.
+
 ## Media
 
 Photos are stored in colour and toned to black and white in CSS (`--tone`). The film has a cut for each mode, from `final.mp4` (Lafangey Parindey):
