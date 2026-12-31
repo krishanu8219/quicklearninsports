@@ -26,7 +26,7 @@
   const pose = () => { const [w, x, y, z] = q; return [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y), 2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x), 2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]; }; // columns, as the shader reads them
 
   /* ---------- the ball ---------- */
-  const ball = !reduce && !save && window.QLSBall ? window.QLSBall(canvas, { strict: true, scale: Math.min(devicePixelRatio || 1, 1.5) }) : null;
+  const ball = !reduce && !save && window.QLSBall ? window.QLSBall(canvas, { strict: true, scale: Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2.3e6 / (innerWidth * innerHeight))) }) : null;
   if (reduce) root.classList.add('k-flat');
   if (!ball) { stage.classList.add('is-still'); root.classList.add('k-nogl'); } else root.classList.add('k-live');
   canvas.style.visibility = 'hidden';
@@ -109,7 +109,10 @@
   const px = (w) => { const d = CAM - w.z; return { x: W / 2 + (w.x / d / FOV) * (H / 2), y: H / 2 - (((w.y - CY) / d + TILT) / FOV) * (H / 2), r: (w.r / d / FOV) * (H / 2) }; };
   const HX = 1.55, HY = 1.0, RB = 0.2; // where it hits the net, in the goal's own space
   const netZ = (y) => -(2.1 + (0.95 - 2.1) * ((y + 1) / 2.9));
-  let clock = null, busy = false, fade = 0, wasT = 0, kickOk = false;
+  /* the strip of 21 pictures is large, so only the one that is needed is drawn, on a canvas the size of the player */
+  const kc = document.createElement('canvas'), k2 = kc.getContext('2d'); let kickN = -1; kc.width = 355; kc.height = 691; kc.setAttribute('role', 'img'); kc.setAttribute('aria-label', kickImg.alt); let sheet = null;
+  const kickFrame = (n) => { if (n === kickN || !sheet) return; kickN = n; k2.clearRect(0, 0, 355, 691); k2.drawImage(sheet, (n % 7) * 355, Math.floor(n / 7) * 691, 355, 691, 0, 0, 355, 691); };
+  let clock = null, fade = 0, wasT = 0, kickOk = false;
   const word = $('[data-word]'), wordEnd = $('[data-word-end]'), three = $('[data-three]'); let wordTo = { x: 0, y: 0, k: 1 };
   const spot = () => { // the ball at the end of the poster: rolled out of the net, close to the viewer
     const uy = wide() ? -0.6 : -0.45, D = (1.32 - RB) / (TILT - FOV * uy); return { x: ((W * (wide() ? 0.86 : 0.85) - W / 2) * 2 / H) * FOV * D, y: -1 + RB, z: CAM - D, r: RB };
@@ -121,7 +124,7 @@
     const T = clock === null ? -1 : ((now - clock) / 1000) * 0.8; // a touch of slow motion
     const done = HIT + FLY + 0.25, want = T < done ? 0 : Math.max(clamp((T - 2.5) / 1.1), clamp((prog(K.goal) - 0.3) / 0.35), sy > sOut ? 1 : 0), sec = Math.min(0.05, (now - wasT) / 1000); wasT = now;
     fade += clamp(want - fade, -sec * 3, sec * (sy > sOut ? 4 : 1.1)); if (T < 0) fade = Math.max(0, fade - sec * 4);
-    const F = ease(fade); busy = (T >= 0 && T < 3.8) || (fade > 0 && fade < 1);
+    const F = ease(fade); 
     const { w: kw, h: kh, x: kx, y: ky } = kg, u = (p) => (p * 2) / H;
     const D = 1.32 / (TILT - FOV * (1 - u(ky + kh * 0.993))); // how far away the feet are
     const at = (x, y, r) => ({ x: (u(x) - W / H) * FOV * D, y: CY + ((1 - u(y - dy)) * FOV - TILT) * D, z: CAM - D, r: u(r) * FOV * D });
@@ -143,7 +146,7 @@
     const t3 = ease(clamp((fade - 0.38) / 0.62)); three.style.opacity = t3; three.style.transform = `translate3d(0,${((1 - t3) * 7).toFixed(2)}%,0)`;
     K.goal.classList.toggle('is-poster', fade > 0.72);
     const i = T < 0 ? 0 : Math.min(FRAMES.length - 1, Math.floor(T * FR)), n = FRAMES[i];
-    kickImg.style.transform = `translate3d(${(-(n % 7) * 100) / 7}%,${(-Math.floor(n / 7) * 100) / 3}%,0)`;
+    kickFrame(n);
     K.goal.classList.toggle('is-goal', T > HIT + FLY);
     return { world: w, goal: [G.x, G.w, G.z, 1], yaw: G.a, net: [HX, HY, give], oy: -(dy * 2) / H, sx, f: clamp(1 - fade * 1.45), on: true, snap: true, gone: sy > sOut };
   };
@@ -244,7 +247,7 @@
     follow(dt); const g = target(now), v = (sy - was) / dt; was = sy;
     if (!g.on) { if (live) { live = false; canvas.style.visibility = 'hidden'; } first = true; return; }
     if (!live) { live = true; canvas.style.visibility = ''; }
-    cur.mx = mix(cur.mx, m.x, 0.06); cur.my = mix(cur.my, m.y, 0.06);
+    const lag = 1 - Math.exp(-dt * 3.7); cur.mx = mix(cur.mx, m.x, lag); cur.my = mix(cur.my, m.y, lag);
     const eye = { m: 0, lit: 1, mx: cur.mx, my: cur.my, t: (now - t0) / 1000 };
     if (g.world) { // the goal scene works in real 3D positions
       if (!g.gone) { spinTo.x = g.sx; spinTo.y = 0.1; spinTo.z = 0; turn(dt); }
@@ -282,5 +285,5 @@
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); $$('img', e.target).forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}); }); } }), { rootMargin: '220% 0px' });
   [K.track, K.goal, K.trials, K.cards].forEach((e) => near.observe(e));
   addEventListener('load', () => { kickImg.loading = three.loading = 'eager'; three.decode().catch(() => {}); }); // the shot and the poster need their players ready
-  const ready = () => kickImg.decode().catch(() => {}).then(() => { kickOk = true; kicker.classList.add('is-ready'); if (fade === 0) kicker.style.opacity = 1; }); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
+  const ready = () => (window.createImageBitmap ? createImageBitmap(kickImg) : kickImg.decode().then(() => kickImg)).catch(() => kickImg).then((b) => { sheet = b; kickFrame(FRAMES[0]); kicker.append(kc); kickImg.hidden = true; kickOk = true; kicker.classList.add('is-ready'); if (fade === 0) kicker.style.opacity = 1; }); if (kickImg.complete && kickImg.naturalWidth) ready(); else kickImg.addEventListener('load', ready, { once: true });
 })();
