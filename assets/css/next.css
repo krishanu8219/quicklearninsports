@@ -172,3 +172,46 @@
 .k-flat .k-track__row{height:auto;padding-bottom:90px}.k-flat .k-line{display:none}
 .k-nogl .k-end{background:url(../img/cut/ball-still.webp) center/auto 100% no-repeat}
 .js .k-say p[data-kw]:not(.on){color:#858585}
+
+/* first visit: the toss. Two halves of a pitch, one with music and one without. They open like doors. */
+:root:has(.toss[open]){overflow:hidden}
+.toss{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden auto;outline:0}
+.toss::backdrop{background:rgba(0,0,0,.8)}
+.toss[open]{display:grid}
+.toss__in{margin:auto;width:min(100%,980px);padding:16px var(--pad)}
+.toss__h{font-size:clamp(46px,min(9vw,13svh),112px)}
+.toss__p{font:600 clamp(17px,1.6vw,22px)/1.3 var(--b);margin:clamp(6px,1.4svh,14px) 0 clamp(14px,3svh,28px)}
+.toss__pitch{display:grid;grid-template-columns:1fr 1fr;height:clamp(170px,52svh,460px)}
+.toss__side{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;padding:clamp(14px,2.4vw,28px);border:2px solid;text-align:left;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .7s cubic-bezier(.7,0,.2,1)}
+.toss__side--a{background:var(--k);color:#000;border-color:var(--k)}
+.toss__side--b{background:#0b0b0b;color:#fff;border-color:#fff;border-left:0}
+.toss__side>i{position:absolute;border:2px solid currentColor;opacity:.2;pointer-events:none}
+.toss__box{width:31%;height:60%;top:20%}.toss__six{width:11%;height:28%;top:36%}
+.toss__side--a :is(.toss__box,.toss__six){left:-2px}.toss__side--b :is(.toss__box,.toss__six){right:-2px}
+.toss__c{width:36%;aspect-ratio:1;border-radius:50%;top:50%;transform:translate(50%,-50%)}
+.toss__side--a .toss__c{right:-1px}.toss__side--b .toss__c{left:-1px;transform:translate(-50%,-50%)}
+.toss__k{position:absolute;top:clamp(12px,2vw,24px);left:clamp(14px,2.4vw,28px);font:500 14px/1 var(--m)}
+.toss__n{font-size:clamp(34px,min(5.2vw,11svh),68px)}
+.toss__t{font:400 clamp(15px,1.2vw,17px)/1.4 var(--b);margin-top:8px;max-width:27ch}.toss__t b{font-weight:600}
+.toss__s{font:400 15px/1.4 var(--b);color:#bdbdbd;margin-top:clamp(10px,2svh,18px)}
+.toss__side:focus-visible{outline:3px solid #fff;outline-offset:4px;z-index:1}
+@media(hover:hover){.toss__side:hover{background:#fff;color:#000;border-color:#fff}}
+@media(max-width:699px) and (orientation:portrait){
+  .toss__pitch{grid-template-columns:none;grid-template-rows:1fr 1fr;height:clamp(330px,60svh,520px)}
+  .toss__side--b{border-left:2px solid;border-top:0}
+  .toss__side .toss__box{width:60%;height:31%;left:20%;right:auto;top:-2px}.toss__side .toss__six{width:28%;height:11%;left:36%;right:auto;top:-2px}
+  .toss__side--b .toss__box,.toss__side--b .toss__six{top:auto;bottom:-2px}
+  .toss__side .toss__c{width:28%;left:50%;right:auto;top:auto;bottom:-1px;transform:translate(-50%,50%)}
+  .toss__side--b .toss__c{bottom:auto;top:-1px;transform:translate(-50%,-50%)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .toss[open]::backdrop{animation:toss-bg .6s both}
+  .toss[open] .toss__in{animation:toss-in .7s .1s var(--ez) both}
+  .toss.is-out{pointer-events:none;overflow:hidden}
+  .toss.is-out::backdrop{opacity:0;animation:none;transition:opacity .7s}
+  .toss.is-out :is(.toss__h,.toss__p,.toss__s){opacity:0;transition:opacity .2s}
+  .toss.is-out .toss__side--a{transform:translateX(-100vw)}.toss.is-out .toss__side--b{transform:translateX(100vw)}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:699px) and (orientation:portrait){.toss.is-out .toss__side--a{transform:translateY(-100vh)}.toss.is-out .toss__side--b{transform:translateY(100vh)}}
+@keyframes toss-bg{from{opacity:0}}
+@keyframes toss-in{from{opacity:0;transform:translateY(20px)}}
