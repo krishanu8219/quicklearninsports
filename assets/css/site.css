@@ -466,6 +466,7 @@ a:hover>.play,a:hover .play--s,.play--l:hover{transform:scale(1.06)}
 .js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
 .js [data-r].in{opacity:1;transform:none}
 .js .beyond__img[data-r]{transform:none}
+.js .cards--now [data-r]{opacity:1;transform:none;transition:none}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

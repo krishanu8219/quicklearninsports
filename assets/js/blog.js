@@ -70,12 +70,13 @@
     return on;
   };
   const url = () => { const u = new URLSearchParams(); [['q', input.value.trim()], ['sport', cat], ['who', who.value], ['year', year.value]].forEach(([k, v]) => v && u.set(k, v)); const s = u.toString(); history.replaceState(null, '', s ? `?${s}` : location.pathname); };
-  const act = () => { show(); url(); };
+  const now = () => grid.classList.add('cards--now'); // results appear at once, without the slow fade
+  const act = () => { now(); show(); url(); };
   let wait = 0; input.addEventListener('focus', load); input.addEventListener('input', () => { load(); clearTimeout(wait); wait = setTimeout(act, 120); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(wait); act(); input.blur(); if (window.gtag && input.value.trim()) window.gtag('event', 'search', { search_term: input.value.trim() }); });
   chips.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.c; act(); })); [who, year].forEach((s) => s.addEventListener('change', act));
   clear.addEventListener('click', () => { input.value = who.value = year.value = cat = ''; act(); input.focus(); });
-  more.addEventListener('click', () => { const from = cap; cap += page; const on = show(true); if (on[from]) on[from].p.el.focus({ preventScroll: true }); });
-  const start = () => { const u = new URLSearchParams(location.search); input.value = u.get('q') || ''; cat = chips.some((b) => b.dataset.c === u.get('sport')) ? u.get('sport') : ''; who.value = u.get('who') || ''; if (who.selectedIndex < 0) who.value = ''; year.value = u.get('year') || ''; if (year.selectedIndex < 0) year.value = ''; if (input.value) load(); form.hidden = false; show(); };
+  more.addEventListener('click', () => { now(); const from = cap; cap += page; const on = show(true); if (on[from]) on[from].p.el.focus({ preventScroll: true }); });
+  const start = () => { const u = new URLSearchParams(location.search); input.value = u.get('q') || ''; cat = chips.some((b) => b.dataset.c === u.get('sport')) ? u.get('sport') : ''; who.value = u.get('who') || ''; if (who.selectedIndex < 0) who.value = ''; year.value = u.get('year') || ''; if (year.selectedIndex < 0) year.value = ''; if (input.value) load(); if (location.search) now(); form.hidden = false; show(); };
   start();
 })();
