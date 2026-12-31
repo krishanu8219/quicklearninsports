@@ -4,6 +4,8 @@
 what: "Films / Podcasts / Career pathways"
 players: "Now you know their names"
 players_note: "Tap a card. Yellow for the roles every team needs, white for our para athletes."
+more: "More players"
+more_note: "Players from Braj Sports Foundation. Scores are out of 5, given by their coaches."
 cities_title: "Ten cities. One game."   # change the number if the list below changes
 stories: ["Every ground", "has a story"]
 work: ["Help the next", "one play"]

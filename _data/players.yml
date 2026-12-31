@@ -1,5 +1,5 @@
 # Player cards. The cards are yellow for club players, white for para athletes.
-# Overall = the average of the six ratings. Leave `ratings` out and the card shows facts only.
+# Overall = the average of the six ratings on the first cards. Leave `ratings` out and the card shows facts only.
 # The four yellow cards are roles, not named players. A real player gets their own card, with the ratings the coaches gave.
 attributes: [Pace, Finish, Vision, Touch, Press, Engine]
 players:
@@ -7,6 +7,16 @@ players:
   - { name: "The Captain", pos: "CB", num: 4, cut: c-captain, alt: "Player in a Braj Sports Foundation shirt lifting a knee", ratings: [74, 58, 80, 76, 91, 89], foot: Right, age: Senior }
   - { name: "The Playmaker", pos: "CM", num: 8, cut: c-playmaker, alt: "Player in blue balancing a ball on the thigh", ratings: [77, 79, 92, 90, 73, 81], foot: Right, age: U21 }
   - { name: "The Engine", pos: "DM", num: 6, cut: c-engine, alt: "Player in a cap striking a ball at night", ratings: [81, 70, 78, 75, 88, 94], foot: Right, age: Senior }
+# The More section: real players, scored out of 5 by their coaches. scores = the four averages in the coaches' sheet, overall = the average of all 22 scores.
+# First name, position and age group only. Under-18s need a parent's written yes for the photo, name and scores.
+more_attributes: [Physical, Technical, Tactical, Mental]
+more:
+  - { name: "Dheeraj", pos: "LW", positions: "LW", cut: c-dheeraj, alt: "Dheeraj with arms crossed and both thumbs up", scores: [2, 2.5, 2.75, 2.75], overall: "2.5", age: U14 }
+  - { name: "Nikhil", pos: "CM", positions: "CM, RB", cut: c-nikhil, alt: "Nikhil smiling with hands on hips", scores: [3, 3.3, 3, 3.5], overall: "3.2", age: U18 }
+  - { name: "Aditya", pos: "DM", positions: "DM, CM", cut: c-aditya, alt: "Aditya in a blue cap with a yellow ball under one arm", scores: [3, 2.95, 3, 3], overall: "3.0", age: U18 }
+  - { name: "Shivam", pos: "LW", positions: "LW, ST", cut: c-shivam, alt: "Shivam smiling with arms crossed", scores: [3.25, 3.2, 3, 3.5], overall: "3.2", age: U18 }
+  - { name: "Mayank", pos: "CM", positions: "CM", cut: c-mayank, alt: "Mayank in a Braj Sports Foundation shirt, both hands raised", scores: [2, 2.4, 2.5, 2.75], overall: "2.4", age: U14 }
+  - { name: "Santosh", pos: "CB", positions: "CB", cut: c-santosh, alt: "Santosh in a green bib with both thumbs up", scores: [3, 3, 3, 3], overall: "3.0", age: U14 }
 para:
   - { name: "Rakesh Kumar", cut: c-rakesh-kumar, big: "Bronze", line: "Paralympics", athlete: rakesh-kumar }
   - { name: "Ankur Dhama", cut: c-ankur-dhama, big: "2 Golds", line: "Asian Para Games", athlete: ankur-dhama }

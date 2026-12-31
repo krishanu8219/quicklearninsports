@@ -83,6 +83,10 @@ description: Films, podcasts and football trials from the streets and grounds wh
     {%- for p in pl.players %}{% include player-card.html p=p attrs=pl.attributes %}{% endfor %}
     {%- for p in pl.para %}{% assign a = nil %}{% for x in site.athletes %}{% if x.slug == p.athlete %}{% assign a = x %}{% endif %}{% endfor %}{% include player-card.html p=p a=a %}{% endfor %}
   </div>
+  <div class="wrap k-cards__hd k-cards__hd--m" id="more-players"><h2 class="h h--2">{{ n.more }}</h2><p>{{ n.more_note }}</p></div>
+  <div class="k-deck" tabindex="0" role="group" aria-label="More player cards, scroll sideways">
+    {%- for p in pl.more %}{% include player-card.html p=p attrs=pl.more_attributes %}{% endfor %}
+  </div>
 </section>
 
 <section class="k-city" data-k="city">
