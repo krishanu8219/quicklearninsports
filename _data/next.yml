@@ -3,7 +3,7 @@
 # Ten cities. One game. Every ground has a story. Help the next one play. Your turn.
 what: "Films / Podcasts / Career pathways"
 players: "Now you know their names"
-players_note: "Tap a card. Yellow for the roles every team needs, white for our para athletes."
+players_note: "Tap a card. Coaches score our young players out of 5. White cards are our para athletes."
 players_btn: "Meet our players"
 cities_title: "Ten cities. One game."   # change the number if the list below changes
 stories: ["Every ground", "has a story"]
