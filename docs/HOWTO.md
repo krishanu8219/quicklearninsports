@@ -31,9 +31,9 @@ Watch topics → pick one → Written guide. Each step needs a title and a few s
 
 ## Homepage and player cards
 
-Edit `_data/players.yml`. Yellow cards are our young players, white cards are para athletes. The homepage shows both, in that order, with The Winger between them.
+Edit `_data/players.yml`. Yellow cards are our young players, white cards are para athletes. The homepage shows both, in that order, with The Captain between them.
 
-- The Winger is a role card the team asked to keep. Its six ratings are samples out of 99, so do not put a real name on it without the coaches' scores.
+- The Captain is a role card the team asked to keep. Its six ratings are samples out of 99, so do not put a real name on it without the coaches' scores.
 - `squad` is the list of real players, also shown on Our Players (`/players/`), with the coaches' own scores out of 5. `scores` are the four averages in the coaches' sheet (Physical, Technical, Tactical, Mental) and `overall` is the average of all 22 scores. When a coach changes the sheet, change these too.
 - Never copy ID numbers, phone numbers, birth dates or parents' names from the sheet. This repository is public.
 - For players under 18, get written consent from a parent for the photo, the name and the public ratings. A first name is enough. Keep the parents' written yes for everyone on Our Players, and take a card down if a parent asks.
