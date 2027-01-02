@@ -81,6 +81,7 @@ description: Films, podcasts and football trials from the streets and grounds wh
   <div class="wrap k-cards__hd"><h2 class="h h--2">{{ n.players }}</h2><div><p>{{ n.players_note }}</p><a class="btn btn--k" href="{{ "/players/" | relative_url }}">{{ n.players_btn }}</a></div></div>
   <div class="k-deck" tabindex="0" role="group" aria-label="Player cards, scroll sideways">
     {%- for p in pl.squad %}{% include player-card.html p=p attrs=pl.squad_attributes %}{% endfor %}
+    {%- for p in pl.players %}{% include player-card.html p=p attrs=pl.attributes %}{% endfor %}
     {%- for p in pl.para %}{% assign a = nil %}{% for x in site.athletes %}{% if x.slug == p.athlete %}{% assign a = x %}{% endif %}{% endfor %}{% include player-card.html p=p a=a %}{% endfor %}
   </div>
 </section>
